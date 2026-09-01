@@ -14,6 +14,7 @@ public sealed class ArticleDisplaySession : MonoBehaviour
     [Header("数据来源")]
     [SerializeField] private ArticleRepository articleRepository;
     [SerializeField] private ThemeCatalog themeCatalog;
+    [SerializeField] private ArticleStyleManager articleStyleManager;
     [SerializeField] private string defaultThemeId;
 
     [Header("正文显示文本")]
@@ -45,6 +46,8 @@ public sealed class ArticleDisplaySession : MonoBehaviour
     private GameSessionContext _subscribedSession;
     private KeyboardInputHandler _subscribedInput;
     private GameplayController _subscribedGameplayController;
+    private ArticleStyleManager _subscribedArticleStyleManager;
+    private ArticleStyleSnapshot _currentArticleStyle;
     private ArticleData _currentArticleData;
     private string _currentArticleId = string.Empty;
     private string _loadedOriginalText = string.Empty;
@@ -80,6 +83,7 @@ public sealed class ArticleDisplaySession : MonoBehaviour
         SubscribeToSession();
         SubscribeToInput();
         SubscribeToGameplayController();
+        SubscribeToArticleStyleManager();
         ReloadFromCurrentSession();
     }
 
@@ -88,11 +92,13 @@ public sealed class ArticleDisplaySession : MonoBehaviour
         UnsubscribeFromSession();
         UnsubscribeFromInput();
         UnsubscribeFromGameplayController();
+        UnsubscribeFromArticleStyleManager();
     }
 
     public bool ReloadFromCurrentSession()
     {
         ApplyDisplayThemeFromCurrentSession();
+        if (articleStyleManager != null) articleStyleManager.ApplyStyleForCurrentArticle();
         return LoadCurrentArticleFromSession();
     }
 
@@ -247,6 +253,15 @@ public sealed class ArticleDisplaySession : MonoBehaviour
 
         _layoutReady = false;
         Canvas.ForceUpdateCanvases();
+        if (_currentArticleStyle != null && _currentArticleStyle.layoutAsset != null)
+        {
+            RenderFixedLayout(target);
+            ForceLayoutUpdate(target);
+            UpdateFixedContentSize();
+            _layoutReady = true;
+            if (notify && PassedTextChanged != null) PassedTextChanged(target.text ?? string.Empty);
+            return;
+        }
         if (_activeFlowDirection == ArticleTextFlowDirection.LeftToRight)
         {
             ForceViewportLayout(horizontalScrollRect);
@@ -276,6 +291,81 @@ public sealed class ArticleDisplaySession : MonoBehaviour
         UpdateContentSize();
         _layoutReady = true;
         if (notify && PassedTextChanged != null) PassedTextChanged(target.text ?? string.Empty);
+    }
+
+    private void RenderFixedLayout(TMP_Text target)
+    {
+        ArticleLayoutAsset layout = _currentArticleStyle.layoutAsset;
+        target.textWrappingMode = TextWrappingModes.NoWrap;
+        target.overflowMode = TextOverflowModes.Overflow;
+        target.alignment = TextAlignmentOptions.TopLeft;
+        target.richText = true;
+        target.margin = new Vector4(_currentArticleStyle.safeMargin, _currentArticleStyle.safeMargin, _currentArticleStyle.safeMargin, _currentArticleStyle.safeMargin);
+        target.text = FormatFixedLayout(_approvedArticleText, layout, _verifiedArticleCharacterCount, _currentArticleStyle.verifiedTextColor);
+    }
+
+    private void UpdateFixedContentSize()
+    {
+        if (_currentArticleStyle == null || _currentArticleStyle.layoutAsset == null) return;
+        ArticleLayoutAsset layout = _currentArticleStyle.layoutAsset;
+        RectTransform content = _activeFlowDirection == ArticleTextFlowDirection.TopToBottom ? verticalContent : horizontalContent;
+        TMP_Text text = GetActiveText();
+        if (content == null || text == null) return;
+        SetTopLeftLayout(content);
+        SetTopLeftLayout(text.rectTransform);
+        float width = Mathf.Max(GetViewportWidth(_activeFlowDirection == ArticleTextFlowDirection.TopToBottom ? verticalScrollRect : horizontalScrollRect), layout.baseWidth);
+        float height = Mathf.Max(GetViewportHeight(_activeFlowDirection == ArticleTextFlowDirection.TopToBottom ? verticalScrollRect : horizontalScrollRect), layout.baseHeight);
+        content.sizeDelta = new Vector2(width, height);
+        text.rectTransform.sizeDelta = new Vector2(layout.baseWidth, layout.baseHeight);
+        text.rectTransform.anchoredPosition = Vector2.zero;
+    }
+
+    private static string FormatFixedLayout(string text, ArticleLayoutAsset layout, int verifiedLength, Color verifiedColor)
+    {
+        if (layout == null || string.IsNullOrEmpty(text)) return string.Empty;
+        int maxRow = 0;
+        int maxColumn = 0;
+        for (int i = 0; i < layout.characters.Count; i++)
+        {
+            ArticleLayoutCharacter item = layout.characters[i];
+            if (item == null || item.articleIndex < 0 || item.articleIndex >= text.Length) continue;
+            float height = Mathf.Max(1f, item.size.y);
+            float width = Mathf.Max(1f, item.size.x);
+            maxRow = Mathf.Max(maxRow, Mathf.RoundToInt(Mathf.Abs(item.position.y) / height));
+            maxColumn = Mathf.Max(maxColumn, Mathf.RoundToInt(Mathf.Abs(item.position.x) / width));
+        }
+
+        StringBuilder[] rows = new StringBuilder[maxRow + 1];
+        for (int row = 0; row < rows.Length; row++) rows[row] = new StringBuilder();
+        string colorTag = ColorUtility.ToHtmlStringRGBA(verifiedColor);
+        for (int row = 0; row <= maxRow; row++)
+        {
+            for (int column = 0; column <= maxColumn; column++)
+            {
+                ArticleLayoutCharacter match = null;
+                for (int i = 0; i < layout.characters.Count; i++)
+                {
+                    ArticleLayoutCharacter item = layout.characters[i];
+                    if (item == null || item.articleIndex < 0 || item.articleIndex >= text.Length) continue;
+                    int itemRow = Mathf.RoundToInt(Mathf.Abs(item.position.y) / Mathf.Max(1f, item.size.y));
+                    int itemColumn = Mathf.RoundToInt(Mathf.Abs(item.position.x) / Mathf.Max(1f, item.size.x));
+                    if (itemRow == row && itemColumn == column) { match = item; break; }
+                }
+                if (column > 0) rows[row].Append('\u3000');
+                if (match != null)
+                {
+                    AppendColoredCharacter(rows[row], text[match.articleIndex], match.articleIndex < verifiedLength, colorTag);
+                }
+            }
+        }
+
+        StringBuilder result = new StringBuilder();
+        for (int row = 0; row < rows.Length; row++)
+        {
+            if (row > 0) result.Append('\n');
+            result.Append(rows[row]);
+        }
+        return result.ToString();
     }
 
     private void RefreshLayoutAndScroll(bool notify)
@@ -564,6 +654,65 @@ public sealed class ArticleDisplaySession : MonoBehaviour
         _processedBatchIds.Clear();
         ResetScrollPositions();
         RenderApprovedArticleText(true);
+    }
+
+    private void SubscribeToArticleStyleManager()
+    {
+        ArticleStyleManager manager = articleStyleManager;
+        if (manager == _subscribedArticleStyleManager) return;
+        UnsubscribeFromArticleStyleManager();
+        _subscribedArticleStyleManager = manager;
+        if (_subscribedArticleStyleManager != null)
+        {
+            _subscribedArticleStyleManager.StyleChanged += HandleArticleStyleChanged;
+            if (_subscribedArticleStyleManager.CurrentStyle != null)
+            {
+                ApplyArticleStyle(_subscribedArticleStyleManager.CurrentStyle);
+            }
+        }
+    }
+
+    private void UnsubscribeFromArticleStyleManager()
+    {
+        if (_subscribedArticleStyleManager != null)
+        {
+            _subscribedArticleStyleManager.StyleChanged -= HandleArticleStyleChanged;
+        }
+        _subscribedArticleStyleManager = null;
+    }
+
+    private void HandleArticleStyleChanged(ArticleStyleSnapshot style)
+    {
+        ApplyArticleStyle(style);
+        if (_currentArticleData != null && style != null &&
+            string.Equals(style.articleId, _currentArticleId, StringComparison.Ordinal))
+        {
+            RenderApprovedArticleText(false);
+        }
+    }
+
+    /// <summary>
+    /// 接收文章样式管理器生成的运行时快照。第一阶段未配置 layoutAsset 时继续使用旧排版回退。
+    /// </summary>
+    public void ApplyArticleStyle(ArticleStyleSnapshot style)
+    {
+        _currentArticleStyle = style;
+        if (style == null) return;
+        SetActiveFlowDirection(style.flowDirection);
+        _typingDisplayColor = style.normalTextColor;
+        _typingDisplayVerifiedColor = style.verifiedTextColor;
+        ApplyTextStyle(horizontalArticleText, style);
+        ApplyTextStyle(verticalArticleText, style);
+    }
+
+    private static void ApplyTextStyle(TMP_Text target, ArticleStyleSnapshot style)
+    {
+        if (target == null || style == null) return;
+        if (style.font != null) target.font = style.font;
+        target.fontSize = Mathf.Max(1, style.fontSize);
+        target.color = style.normalTextColor;
+        target.alignment = style.alignment;
+        target.lineSpacing = Mathf.Max(0.1f, style.lineSpacing);
     }
 
     private void SubscribeToSession()
