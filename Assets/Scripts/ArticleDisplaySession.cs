@@ -774,6 +774,10 @@ public sealed class ArticleDisplaySession : MonoBehaviour
     private void HandleThemeIdChanged(string themeId)
     {
         ApplyDisplayThemeById(themeId);
+        if (articleStyleManager != null && articleStyleManager.CurrentStyle != null)
+        {
+            ApplyArticleStyle(articleStyleManager.CurrentStyle);
+        }
     }
 
     private void NotifyArticleLoadFailed(string articleId)
