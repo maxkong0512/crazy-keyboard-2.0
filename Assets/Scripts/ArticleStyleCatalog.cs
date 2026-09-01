@@ -61,6 +61,12 @@ public sealed class ArticleStyleCatalog : ScriptableObject
         get { return styles; }
     }
 
+    /// <summary>仅供 Editor 工具写入文章样式；运行时请使用 Styles 查询。</summary>
+    public List<ArticleStyleDefinition> EditableStyles
+    {
+        get { return styles; }
+    }
+
     public ArticleStyleDefinition DefaultStyle
     {
         get { return defaultStyle; }
