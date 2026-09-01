@@ -10,6 +10,7 @@ using UnityEngine;
 public sealed class ArticleStyleSnapshot
 {
     public string articleId;
+    public ArticleLayoutAsset layoutAsset;
     public TMP_FontAsset font;
     public int fontSize;
     public ArticleTextFlowDirection flowDirection;
@@ -18,6 +19,8 @@ public sealed class ArticleStyleSnapshot
     public float columnSpacing;
     public float rowSpacing;
     public float safeMargin;
+    public int baseRowsPerColumn;
+    public int baseCharactersPerRow;
     public Color normalTextColor;
     public Color verifiedTextColor;
 
@@ -40,6 +43,7 @@ public sealed class ArticleStyleSnapshot
         if (definition == null) return;
 
         articleId = definition.articleId;
+        layoutAsset = definition.layoutAsset;
         font = definition.font;
         fontSize = Mathf.Max(1, definition.fontSize);
         flowDirection = definition.flowDirection;
@@ -48,6 +52,8 @@ public sealed class ArticleStyleSnapshot
         columnSpacing = Mathf.Max(0f, definition.columnSpacing);
         rowSpacing = Mathf.Max(0f, definition.rowSpacing);
         safeMargin = Mathf.Max(0f, definition.safeMargin);
+        baseRowsPerColumn = Mathf.Max(0, definition.baseRowsPerColumn);
+        baseCharactersPerRow = Mathf.Max(0, definition.baseCharactersPerRow);
         normalTextColor = definition.normalTextColor;
         verifiedTextColor = definition.verifiedTextColor;
     }

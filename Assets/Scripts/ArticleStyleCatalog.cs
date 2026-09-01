@@ -10,6 +10,10 @@ public sealed class ArticleStyleDefinition
     [Tooltip("必须与 ArticleData.ArticleId 一致；空值仅用于默认样式。")]
     public string articleId;
 
+    [Header("固定排版")]
+    [Tooltip("可选。由排版预览工具生成的固定字符布局；为空时暂时回退到运行时排版。")]
+    public ArticleLayoutAsset layoutAsset;
+
     [Header("正文字体")]
     public TMP_FontAsset font;
 
@@ -29,6 +33,10 @@ public sealed class ArticleStyleDefinition
 
     [Min(0f)]
     public float safeMargin = 8f;
+
+    [Header("固定排版基准")]
+    [Min(0)] public int baseRowsPerColumn;
+    [Min(0)] public int baseCharactersPerRow;
 
     [Header("正文颜色")]
     public Color normalTextColor = Color.white;
