@@ -1,0 +1,29 @@
+{
+  "articles": {
+    "pipa_xing_bing_xu_001": {
+      "characterCount": 422,
+      "missingCharacters": []
+    },
+    "quan_xue_xunzi_001": {
+      "characterCount": 505,
+      "missingCharacters": [
+        "囋",
+        "滫",
+        "蜹",
+        "螣",
+        "輮",
+        "鼫"
+      ]
+    },
+    "teng_wang_ge_xu_001": {
+      "characterCount": 505,
+      "missingCharacters": [
+        "棨",
+        "襜",
+        "騑"
+      ]
+    }
+  },
+  "source": "Make Me a Hanzi graphics.txt",
+  "coordinateSize": 1024
+}

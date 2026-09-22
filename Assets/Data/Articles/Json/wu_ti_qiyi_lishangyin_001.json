@@ -1,0 +1,429 @@
+{
+  "articleId": "wu_ti_qi_yi_zuo_ye_xing_chen_zuo_ye_feng_001",
+  "contentVersion": 1,
+  "title": "无题·其一",
+  "authorId": "li_shang_yin",
+  "authorName": "李商隐",
+  "dynasty": "唐",
+  "layout": "qiyan_jueju",
+  "source": "《全唐诗》",
+  "tags": [
+    "唐诗",
+    "无题",
+    "七言律诗",
+    "爱情诗"
+  ],
+  "contentDifficulty": 3,
+  "estimatedCharacterCount": 56,
+  "estimatedDurationSeconds": 120,
+  "contentAddress": "",
+  "originalText": "昨夜星辰昨夜风，画楼西畔桂堂东。身无彩凤双飞翼，心有灵犀一点通。隔座送钩春酒暖，分曹射覆蜡灯红。嗟余听鼓应官去，走马兰台类转蓬。",
+  "contentUnits": [
+    {
+      "text": "昨",
+      "standardPinyin": "zuo",
+      "isTypeable": true,
+      "articleIndex": 0
+    },
+    {
+      "text": "夜",
+      "standardPinyin": "ye",
+      "isTypeable": true,
+      "articleIndex": 1
+    },
+    {
+      "text": "星",
+      "standardPinyin": "xing",
+      "isTypeable": true,
+      "articleIndex": 2
+    },
+    {
+      "text": "辰",
+      "standardPinyin": "chen",
+      "isTypeable": true,
+      "articleIndex": 3
+    },
+    {
+      "text": "昨",
+      "standardPinyin": "zuo",
+      "isTypeable": true,
+      "articleIndex": 4
+    },
+    {
+      "text": "夜",
+      "standardPinyin": "ye",
+      "isTypeable": true,
+      "articleIndex": 5
+    },
+    {
+      "text": "风",
+      "standardPinyin": "feng",
+      "isTypeable": true,
+      "articleIndex": 6
+    },
+    {
+      "text": "，",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 7
+    },
+    {
+      "text": "画",
+      "standardPinyin": "hua",
+      "isTypeable": true,
+      "articleIndex": 8
+    },
+    {
+      "text": "楼",
+      "standardPinyin": "lou",
+      "isTypeable": true,
+      "articleIndex": 9
+    },
+    {
+      "text": "西",
+      "standardPinyin": "xi",
+      "isTypeable": true,
+      "articleIndex": 10
+    },
+    {
+      "text": "畔",
+      "standardPinyin": "pan",
+      "isTypeable": true,
+      "articleIndex": 11
+    },
+    {
+      "text": "桂",
+      "standardPinyin": "gui",
+      "isTypeable": true,
+      "articleIndex": 12
+    },
+    {
+      "text": "堂",
+      "standardPinyin": "tang",
+      "isTypeable": true,
+      "articleIndex": 13
+    },
+    {
+      "text": "东",
+      "standardPinyin": "dong",
+      "isTypeable": true,
+      "articleIndex": 14
+    },
+    {
+      "text": "。",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 15
+    },
+    {
+      "text": "身",
+      "standardPinyin": "shen",
+      "isTypeable": true,
+      "articleIndex": 16
+    },
+    {
+      "text": "无",
+      "standardPinyin": "wu",
+      "isTypeable": true,
+      "articleIndex": 17
+    },
+    {
+      "text": "彩",
+      "standardPinyin": "cai",
+      "isTypeable": true,
+      "articleIndex": 18
+    },
+    {
+      "text": "凤",
+      "standardPinyin": "feng",
+      "isTypeable": true,
+      "articleIndex": 19
+    },
+    {
+      "text": "双",
+      "standardPinyin": "shuang",
+      "isTypeable": true,
+      "articleIndex": 20
+    },
+    {
+      "text": "飞",
+      "standardPinyin": "fei",
+      "isTypeable": true,
+      "articleIndex": 21
+    },
+    {
+      "text": "翼",
+      "standardPinyin": "yi",
+      "isTypeable": true,
+      "articleIndex": 22
+    },
+    {
+      "text": "，",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 23
+    },
+    {
+      "text": "心",
+      "standardPinyin": "xin",
+      "isTypeable": true,
+      "articleIndex": 24
+    },
+    {
+      "text": "有",
+      "standardPinyin": "you",
+      "isTypeable": true,
+      "articleIndex": 25
+    },
+    {
+      "text": "灵",
+      "standardPinyin": "ling",
+      "isTypeable": true,
+      "articleIndex": 26
+    },
+    {
+      "text": "犀",
+      "standardPinyin": "xi",
+      "isTypeable": true,
+      "articleIndex": 27
+    },
+    {
+      "text": "一",
+      "standardPinyin": "yi",
+      "isTypeable": true,
+      "articleIndex": 28
+    },
+    {
+      "text": "点",
+      "standardPinyin": "dian",
+      "isTypeable": true,
+      "articleIndex": 29
+    },
+    {
+      "text": "通",
+      "standardPinyin": "tong",
+      "isTypeable": true,
+      "articleIndex": 30
+    },
+    {
+      "text": "。",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 31
+    },
+    {
+      "text": "隔",
+      "standardPinyin": "ge",
+      "isTypeable": true,
+      "articleIndex": 32
+    },
+    {
+      "text": "座",
+      "standardPinyin": "zuo",
+      "isTypeable": true,
+      "articleIndex": 33
+    },
+    {
+      "text": "送",
+      "standardPinyin": "song",
+      "isTypeable": true,
+      "articleIndex": 34
+    },
+    {
+      "text": "钩",
+      "standardPinyin": "gou",
+      "isTypeable": true,
+      "articleIndex": 35
+    },
+    {
+      "text": "春",
+      "standardPinyin": "chun",
+      "isTypeable": true,
+      "articleIndex": 36
+    },
+    {
+      "text": "酒",
+      "standardPinyin": "jiu",
+      "isTypeable": true,
+      "articleIndex": 37
+    },
+    {
+      "text": "暖",
+      "standardPinyin": "nuan",
+      "isTypeable": true,
+      "articleIndex": 38
+    },
+    {
+      "text": "，",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 39
+    },
+    {
+      "text": "分",
+      "standardPinyin": "fen",
+      "isTypeable": true,
+      "articleIndex": 40
+    },
+    {
+      "text": "曹",
+      "standardPinyin": "cao",
+      "isTypeable": true,
+      "articleIndex": 41
+    },
+    {
+      "text": "射",
+      "standardPinyin": "she",
+      "isTypeable": true,
+      "articleIndex": 42
+    },
+    {
+      "text": "覆",
+      "standardPinyin": "fu",
+      "isTypeable": true,
+      "articleIndex": 43
+    },
+    {
+      "text": "蜡",
+      "standardPinyin": "la",
+      "isTypeable": true,
+      "articleIndex": 44
+    },
+    {
+      "text": "灯",
+      "standardPinyin": "deng",
+      "isTypeable": true,
+      "articleIndex": 45
+    },
+    {
+      "text": "红",
+      "standardPinyin": "hong",
+      "isTypeable": true,
+      "articleIndex": 46
+    },
+    {
+      "text": "。",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 47
+    },
+    {
+      "text": "嗟",
+      "standardPinyin": "jie",
+      "isTypeable": true,
+      "articleIndex": 48
+    },
+    {
+      "text": "余",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 49
+    },
+    {
+      "text": "听",
+      "standardPinyin": "ting",
+      "isTypeable": true,
+      "articleIndex": 50
+    },
+    {
+      "text": "鼓",
+      "standardPinyin": "gu",
+      "isTypeable": true,
+      "articleIndex": 51
+    },
+    {
+      "text": "应",
+      "standardPinyin": "ying",
+      "isTypeable": true,
+      "articleIndex": 52
+    },
+    {
+      "text": "官",
+      "standardPinyin": "guan",
+      "isTypeable": true,
+      "articleIndex": 53
+    },
+    {
+      "text": "去",
+      "standardPinyin": "qu",
+      "isTypeable": true,
+      "articleIndex": 54
+    },
+    {
+      "text": "，",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 55
+    },
+    {
+      "text": "走",
+      "standardPinyin": "zou",
+      "isTypeable": true,
+      "articleIndex": 56
+    },
+    {
+      "text": "马",
+      "standardPinyin": "ma",
+      "isTypeable": true,
+      "articleIndex": 57
+    },
+    {
+      "text": "兰",
+      "standardPinyin": "lan",
+      "isTypeable": true,
+      "articleIndex": 58
+    },
+    {
+      "text": "台",
+      "standardPinyin": "tai",
+      "isTypeable": true,
+      "articleIndex": 59
+    },
+    {
+      "text": "类",
+      "standardPinyin": "lei",
+      "isTypeable": true,
+      "articleIndex": 60
+    },
+    {
+      "text": "转",
+      "standardPinyin": "zhuan",
+      "isTypeable": true,
+      "articleIndex": 61
+    },
+    {
+      "text": "蓬",
+      "standardPinyin": "peng",
+      "isTypeable": true,
+      "articleIndex": 62
+    },
+    {
+      "text": "。",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 63
+    }
+  ],
+  "sentences": [
+    {
+      "startArticleIndex": 0,
+      "endArticleIndex": 15,
+      "text": "昨夜星辰昨夜风，画楼西畔桂堂东。"
+    },
+    {
+      "startArticleIndex": 16,
+      "endArticleIndex": 31,
+      "text": "身无彩凤双飞翼，心有灵犀一点通。"
+    },
+    {
+      "startArticleIndex": 32,
+      "endArticleIndex": 47,
+      "text": "隔座送钩春酒暖，分曹射覆蜡灯红。"
+    },
+    {
+      "startArticleIndex": 48,
+      "endArticleIndex": 63,
+      "text": "嗟余听鼓应官去，走马兰台类转蓬。"
+    }
+  ]
+}

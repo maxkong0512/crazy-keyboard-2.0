@@ -1,0 +1,891 @@
+{
+  "articleId": "shui_diao_ge_tou_ming_yue_ji_shi_you_001",
+  "contentVersion": 1,
+  "title": "水调歌头·明月几时有",
+  "authorId": "su_shi_001",
+  "authorName": "苏轼",
+  "dynasty": "宋",
+  "layout": "qiyan_jueju",
+  "source": "《全宋词》",
+  "tags": [
+    "宋词",
+    "中秋",
+    "豪放词",
+    "苏轼"
+  ],
+  "contentDifficulty": 3,
+  "estimatedCharacterCount": 112,
+  "estimatedDurationSeconds": 120,
+  "contentAddress": "",
+  "originalText": "丙辰中秋，欢饮达旦，大醉，作此篇，兼怀子由。明月几时有？把酒问青天。不知天上宫阙，今夕是何年。我欲乘风归去，又恐琼楼玉宇，高处不胜寒。起舞弄清影，何似在人间。转朱阁，低绮户，照无眠。不应有恨，何事长向别时圆？人有悲欢离合，月有阴晴圆缺，此事古难全。但愿人长久，千里共婵娟。",
+  "contentUnits": [
+    {
+      "text": "丙",
+      "standardPinyin": "bing",
+      "isTypeable": true,
+      "articleIndex": 0
+    },
+    {
+      "text": "辰",
+      "standardPinyin": "chen",
+      "isTypeable": true,
+      "articleIndex": 1
+    },
+    {
+      "text": "中",
+      "standardPinyin": "zhong",
+      "isTypeable": true,
+      "articleIndex": 2
+    },
+    {
+      "text": "秋",
+      "standardPinyin": "qiu",
+      "isTypeable": true,
+      "articleIndex": 3
+    },
+    {
+      "text": "，",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 4
+    },
+    {
+      "text": "欢",
+      "standardPinyin": "huan",
+      "isTypeable": true,
+      "articleIndex": 5
+    },
+    {
+      "text": "饮",
+      "standardPinyin": "yin",
+      "isTypeable": true,
+      "articleIndex": 6
+    },
+    {
+      "text": "达",
+      "standardPinyin": "da",
+      "isTypeable": true,
+      "articleIndex": 7
+    },
+    {
+      "text": "旦",
+      "standardPinyin": "dan",
+      "isTypeable": true,
+      "articleIndex": 8
+    },
+    {
+      "text": "，",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 9
+    },
+    {
+      "text": "大",
+      "standardPinyin": "da",
+      "isTypeable": true,
+      "articleIndex": 10
+    },
+    {
+      "text": "醉",
+      "standardPinyin": "zui",
+      "isTypeable": true,
+      "articleIndex": 11
+    },
+    {
+      "text": "，",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 12
+    },
+    {
+      "text": "作",
+      "standardPinyin": "zuo",
+      "isTypeable": true,
+      "articleIndex": 13
+    },
+    {
+      "text": "此",
+      "standardPinyin": "ci",
+      "isTypeable": true,
+      "articleIndex": 14
+    },
+    {
+      "text": "篇",
+      "standardPinyin": "pian",
+      "isTypeable": true,
+      "articleIndex": 15
+    },
+    {
+      "text": "，",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 16
+    },
+    {
+      "text": "兼",
+      "standardPinyin": "jian",
+      "isTypeable": true,
+      "articleIndex": 17
+    },
+    {
+      "text": "怀",
+      "standardPinyin": "huai",
+      "isTypeable": true,
+      "articleIndex": 18
+    },
+    {
+      "text": "子",
+      "standardPinyin": "zi",
+      "isTypeable": true,
+      "articleIndex": 19
+    },
+    {
+      "text": "由",
+      "standardPinyin": "you",
+      "isTypeable": true,
+      "articleIndex": 20
+    },
+    {
+      "text": "。",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 21
+    },
+    {
+      "text": "明",
+      "standardPinyin": "ming",
+      "isTypeable": true,
+      "articleIndex": 22
+    },
+    {
+      "text": "月",
+      "standardPinyin": "yue",
+      "isTypeable": true,
+      "articleIndex": 23
+    },
+    {
+      "text": "几",
+      "standardPinyin": "ji",
+      "isTypeable": true,
+      "articleIndex": 24
+    },
+    {
+      "text": "时",
+      "standardPinyin": "shi",
+      "isTypeable": true,
+      "articleIndex": 25
+    },
+    {
+      "text": "有",
+      "standardPinyin": "you",
+      "isTypeable": true,
+      "articleIndex": 26
+    },
+    {
+      "text": "？",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 27
+    },
+    {
+      "text": "把",
+      "standardPinyin": "ba",
+      "isTypeable": true,
+      "articleIndex": 28
+    },
+    {
+      "text": "酒",
+      "standardPinyin": "jiu",
+      "isTypeable": true,
+      "articleIndex": 29
+    },
+    {
+      "text": "问",
+      "standardPinyin": "wen",
+      "isTypeable": true,
+      "articleIndex": 30
+    },
+    {
+      "text": "青",
+      "standardPinyin": "qing",
+      "isTypeable": true,
+      "articleIndex": 31
+    },
+    {
+      "text": "天",
+      "standardPinyin": "tian",
+      "isTypeable": true,
+      "articleIndex": 32
+    },
+    {
+      "text": "。",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 33
+    },
+    {
+      "text": "不",
+      "standardPinyin": "bu",
+      "isTypeable": true,
+      "articleIndex": 34
+    },
+    {
+      "text": "知",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 35
+    },
+    {
+      "text": "天",
+      "standardPinyin": "tian",
+      "isTypeable": true,
+      "articleIndex": 36
+    },
+    {
+      "text": "上",
+      "standardPinyin": "shang",
+      "isTypeable": true,
+      "articleIndex": 37
+    },
+    {
+      "text": "宫",
+      "standardPinyin": "gong",
+      "isTypeable": true,
+      "articleIndex": 38
+    },
+    {
+      "text": "阙",
+      "standardPinyin": "que",
+      "isTypeable": true,
+      "articleIndex": 39
+    },
+    {
+      "text": "，",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 40
+    },
+    {
+      "text": "今",
+      "standardPinyin": "jin",
+      "isTypeable": true,
+      "articleIndex": 41
+    },
+    {
+      "text": "夕",
+      "standardPinyin": "xi",
+      "isTypeable": true,
+      "articleIndex": 42
+    },
+    {
+      "text": "是",
+      "standardPinyin": "shi",
+      "isTypeable": true,
+      "articleIndex": 43
+    },
+    {
+      "text": "何",
+      "standardPinyin": "he",
+      "isTypeable": true,
+      "articleIndex": 44
+    },
+    {
+      "text": "年",
+      "standardPinyin": "nian",
+      "isTypeable": true,
+      "articleIndex": 45
+    },
+    {
+      "text": "。",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 46
+    },
+    {
+      "text": "我",
+      "standardPinyin": "wo",
+      "isTypeable": true,
+      "articleIndex": 47
+    },
+    {
+      "text": "欲",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 48
+    },
+    {
+      "text": "乘",
+      "standardPinyin": "cheng",
+      "isTypeable": true,
+      "articleIndex": 49
+    },
+    {
+      "text": "风",
+      "standardPinyin": "feng",
+      "isTypeable": true,
+      "articleIndex": 50
+    },
+    {
+      "text": "归",
+      "standardPinyin": "gui",
+      "isTypeable": true,
+      "articleIndex": 51
+    },
+    {
+      "text": "去",
+      "standardPinyin": "qu",
+      "isTypeable": true,
+      "articleIndex": 52
+    },
+    {
+      "text": "，",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 53
+    },
+    {
+      "text": "又",
+      "standardPinyin": "you",
+      "isTypeable": true,
+      "articleIndex": 54
+    },
+    {
+      "text": "恐",
+      "standardPinyin": "kong",
+      "isTypeable": true,
+      "articleIndex": 55
+    },
+    {
+      "text": "琼",
+      "standardPinyin": "qiong",
+      "isTypeable": true,
+      "articleIndex": 56
+    },
+    {
+      "text": "楼",
+      "standardPinyin": "lou",
+      "isTypeable": true,
+      "articleIndex": 57
+    },
+    {
+      "text": "玉",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 58
+    },
+    {
+      "text": "宇",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 59
+    },
+    {
+      "text": "，",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 60
+    },
+    {
+      "text": "高",
+      "standardPinyin": "gao",
+      "isTypeable": true,
+      "articleIndex": 61
+    },
+    {
+      "text": "处",
+      "standardPinyin": "chu",
+      "isTypeable": true,
+      "articleIndex": 62
+    },
+    {
+      "text": "不",
+      "standardPinyin": "bu",
+      "isTypeable": true,
+      "articleIndex": 63
+    },
+    {
+      "text": "胜",
+      "standardPinyin": "sheng",
+      "isTypeable": true,
+      "articleIndex": 64
+    },
+    {
+      "text": "寒",
+      "standardPinyin": "han",
+      "isTypeable": true,
+      "articleIndex": 65
+    },
+    {
+      "text": "。",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 66
+    },
+    {
+      "text": "起",
+      "standardPinyin": "qi",
+      "isTypeable": true,
+      "articleIndex": 67
+    },
+    {
+      "text": "舞",
+      "standardPinyin": "wu",
+      "isTypeable": true,
+      "articleIndex": 68
+    },
+    {
+      "text": "弄",
+      "standardPinyin": "nong",
+      "isTypeable": true,
+      "articleIndex": 69
+    },
+    {
+      "text": "清",
+      "standardPinyin": "qing",
+      "isTypeable": true,
+      "articleIndex": 70
+    },
+    {
+      "text": "影",
+      "standardPinyin": "ying",
+      "isTypeable": true,
+      "articleIndex": 71
+    },
+    {
+      "text": "，",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 72
+    },
+    {
+      "text": "何",
+      "standardPinyin": "he",
+      "isTypeable": true,
+      "articleIndex": 73
+    },
+    {
+      "text": "似",
+      "standardPinyin": "shi",
+      "isTypeable": true,
+      "articleIndex": 74
+    },
+    {
+      "text": "在",
+      "standardPinyin": "zai",
+      "isTypeable": true,
+      "articleIndex": 75
+    },
+    {
+      "text": "人",
+      "standardPinyin": "ren",
+      "isTypeable": true,
+      "articleIndex": 76
+    },
+    {
+      "text": "间",
+      "standardPinyin": "jian",
+      "isTypeable": true,
+      "articleIndex": 77
+    },
+    {
+      "text": "。",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 78
+    },
+    {
+      "text": "转",
+      "standardPinyin": "zhuan",
+      "isTypeable": true,
+      "articleIndex": 79
+    },
+    {
+      "text": "朱",
+      "standardPinyin": "zhu",
+      "isTypeable": true,
+      "articleIndex": 80
+    },
+    {
+      "text": "阁",
+      "standardPinyin": "ge",
+      "isTypeable": true,
+      "articleIndex": 81
+    },
+    {
+      "text": "，",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 82
+    },
+    {
+      "text": "低",
+      "standardPinyin": "di",
+      "isTypeable": true,
+      "articleIndex": 83
+    },
+    {
+      "text": "绮",
+      "standardPinyin": "qi",
+      "isTypeable": true,
+      "articleIndex": 84
+    },
+    {
+      "text": "户",
+      "standardPinyin": "hu",
+      "isTypeable": true,
+      "articleIndex": 85
+    },
+    {
+      "text": "，",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 86
+    },
+    {
+      "text": "照",
+      "standardPinyin": "zhao",
+      "isTypeable": true,
+      "articleIndex": 87
+    },
+    {
+      "text": "无",
+      "standardPinyin": "wu",
+      "isTypeable": true,
+      "articleIndex": 88
+    },
+    {
+      "text": "眠",
+      "standardPinyin": "mian",
+      "isTypeable": true,
+      "articleIndex": 89
+    },
+    {
+      "text": "。",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 90
+    },
+    {
+      "text": "不",
+      "standardPinyin": "bu",
+      "isTypeable": true,
+      "articleIndex": 91
+    },
+    {
+      "text": "应",
+      "standardPinyin": "ying",
+      "isTypeable": true,
+      "articleIndex": 92
+    },
+    {
+      "text": "有",
+      "standardPinyin": "you",
+      "isTypeable": true,
+      "articleIndex": 93
+    },
+    {
+      "text": "恨",
+      "standardPinyin": "hen",
+      "isTypeable": true,
+      "articleIndex": 94
+    },
+    {
+      "text": "，",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 95
+    },
+    {
+      "text": "何",
+      "standardPinyin": "he",
+      "isTypeable": true,
+      "articleIndex": 96
+    },
+    {
+      "text": "事",
+      "standardPinyin": "shi",
+      "isTypeable": true,
+      "articleIndex": 97
+    },
+    {
+      "text": "长",
+      "standardPinyin": "zhang",
+      "isTypeable": true,
+      "articleIndex": 98
+    },
+    {
+      "text": "向",
+      "standardPinyin": "xiang",
+      "isTypeable": true,
+      "articleIndex": 99
+    },
+    {
+      "text": "别",
+      "standardPinyin": "bie",
+      "isTypeable": true,
+      "articleIndex": 100
+    },
+    {
+      "text": "时",
+      "standardPinyin": "shi",
+      "isTypeable": true,
+      "articleIndex": 101
+    },
+    {
+      "text": "圆",
+      "standardPinyin": "yuan",
+      "isTypeable": true,
+      "articleIndex": 102
+    },
+    {
+      "text": "？",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 103
+    },
+    {
+      "text": "人",
+      "standardPinyin": "ren",
+      "isTypeable": true,
+      "articleIndex": 104
+    },
+    {
+      "text": "有",
+      "standardPinyin": "you",
+      "isTypeable": true,
+      "articleIndex": 105
+    },
+    {
+      "text": "悲",
+      "standardPinyin": "bei",
+      "isTypeable": true,
+      "articleIndex": 106
+    },
+    {
+      "text": "欢",
+      "standardPinyin": "huan",
+      "isTypeable": true,
+      "articleIndex": 107
+    },
+    {
+      "text": "离",
+      "standardPinyin": "li",
+      "isTypeable": true,
+      "articleIndex": 108
+    },
+    {
+      "text": "合",
+      "standardPinyin": "he",
+      "isTypeable": true,
+      "articleIndex": 109
+    },
+    {
+      "text": "，",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 110
+    },
+    {
+      "text": "月",
+      "standardPinyin": "yue",
+      "isTypeable": true,
+      "articleIndex": 111
+    },
+    {
+      "text": "有",
+      "standardPinyin": "you",
+      "isTypeable": true,
+      "articleIndex": 112
+    },
+    {
+      "text": "阴",
+      "standardPinyin": "yin",
+      "isTypeable": true,
+      "articleIndex": 113
+    },
+    {
+      "text": "晴",
+      "standardPinyin": "qing",
+      "isTypeable": true,
+      "articleIndex": 114
+    },
+    {
+      "text": "圆",
+      "standardPinyin": "yuan",
+      "isTypeable": true,
+      "articleIndex": 115
+    },
+    {
+      "text": "缺",
+      "standardPinyin": "que",
+      "isTypeable": true,
+      "articleIndex": 116
+    },
+    {
+      "text": "，",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 117
+    },
+    {
+      "text": "此",
+      "standardPinyin": "ci",
+      "isTypeable": true,
+      "articleIndex": 118
+    },
+    {
+      "text": "事",
+      "standardPinyin": "shi",
+      "isTypeable": true,
+      "articleIndex": 119
+    },
+    {
+      "text": "古",
+      "standardPinyin": "gu",
+      "isTypeable": true,
+      "articleIndex": 120
+    },
+    {
+      "text": "难",
+      "standardPinyin": "nan",
+      "isTypeable": true,
+      "articleIndex": 121
+    },
+    {
+      "text": "全",
+      "standardPinyin": "quan",
+      "isTypeable": true,
+      "articleIndex": 122
+    },
+    {
+      "text": "。",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 123
+    },
+    {
+      "text": "但",
+      "standardPinyin": "dan",
+      "isTypeable": true,
+      "articleIndex": 124
+    },
+    {
+      "text": "愿",
+      "standardPinyin": "yuan",
+      "isTypeable": true,
+      "articleIndex": 125
+    },
+    {
+      "text": "人",
+      "standardPinyin": "ren",
+      "isTypeable": true,
+      "articleIndex": 126
+    },
+    {
+      "text": "长",
+      "standardPinyin": "zhang",
+      "isTypeable": true,
+      "articleIndex": 127
+    },
+    {
+      "text": "久",
+      "standardPinyin": "jiu",
+      "isTypeable": true,
+      "articleIndex": 128
+    },
+    {
+      "text": "，",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 129
+    },
+    {
+      "text": "千",
+      "standardPinyin": "qian",
+      "isTypeable": true,
+      "articleIndex": 130
+    },
+    {
+      "text": "里",
+      "standardPinyin": "li",
+      "isTypeable": true,
+      "articleIndex": 131
+    },
+    {
+      "text": "共",
+      "standardPinyin": "gong",
+      "isTypeable": true,
+      "articleIndex": 132
+    },
+    {
+      "text": "婵",
+      "standardPinyin": "chan",
+      "isTypeable": true,
+      "articleIndex": 133
+    },
+    {
+      "text": "娟",
+      "standardPinyin": "juan",
+      "isTypeable": true,
+      "articleIndex": 134
+    },
+    {
+      "text": "。",
+      "standardPinyin": "",
+      "isTypeable": false,
+      "articleIndex": 135
+    }
+  ],
+  "sentences": [
+    {
+      "startArticleIndex": 0,
+      "endArticleIndex": 21,
+      "text": "丙辰中秋，欢饮达旦，大醉，作此篇，兼怀子由。"
+    },
+    {
+      "startArticleIndex": 22,
+      "endArticleIndex": 27,
+      "text": "明月几时有？"
+    },
+    {
+      "startArticleIndex": 28,
+      "endArticleIndex": 33,
+      "text": "把酒问青天。"
+    },
+    {
+      "startArticleIndex": 34,
+      "endArticleIndex": 46,
+      "text": "不知天上宫阙，今夕是何年。"
+    },
+    {
+      "startArticleIndex": 47,
+      "endArticleIndex": 66,
+      "text": "我欲乘风归去，又恐琼楼玉宇，高处不胜寒。"
+    },
+    {
+      "startArticleIndex": 67,
+      "endArticleIndex": 78,
+      "text": "起舞弄清影，何似在人间。"
+    },
+    {
+      "startArticleIndex": 79,
+      "endArticleIndex": 90,
+      "text": "转朱阁，低绮户，照无眠。"
+    },
+    {
+      "startArticleIndex": 91,
+      "endArticleIndex": 103,
+      "text": "不应有恨，何事长向别时圆？"
+    },
+    {
+      "startArticleIndex": 104,
+      "endArticleIndex": 123,
+      "text": "人有悲欢离合，月有阴晴圆缺，此事古难全。"
+    },
+    {
+      "startArticleIndex": 124,
+      "endArticleIndex": 135,
+      "text": "但愿人长久，千里共婵娟。"
+    }
+  ]
+}

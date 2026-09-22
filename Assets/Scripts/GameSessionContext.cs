@@ -65,6 +65,7 @@ public sealed class GameSessionContext : MonoBehaviour
 
     /// <summary>主题 ID 改变时通知页面应用器或预览模块。</summary>
     public event Action<string> ThemeIdChanged;
+    public event Action SessionChanged;
 
     private void Awake()
     {
@@ -98,6 +99,7 @@ public sealed class GameSessionContext : MonoBehaviour
     public void BeginTypingSession(TypingSessionConfig config)
     {
         currentSession = CloneConfig(config);
+        NotifySessionChanged();
         NotifyThemeIdChanged();
     }
 
@@ -121,11 +123,39 @@ public sealed class GameSessionContext : MonoBehaviour
         NotifyThemeIdChanged();
     }
 
+    /// <summary>更新当前文章索引，并通知所有运行时样式与显示组件。</summary>
+    public bool SetCurrentArticleIndex(int index)
+    {
+        if (currentSession == null || currentSession.articleIds == null || currentSession.articleIds.Count == 0)
+        {
+            return false;
+        }
+
+        int clampedIndex = Math.Max(0, Math.Min(index, currentSession.articleIds.Count - 1));
+        if (currentSession.currentArticleIndex == clampedIndex)
+        {
+            return false;
+        }
+
+        currentSession.currentArticleIndex = clampedIndex;
+        NotifySessionChanged();
+        return true;
+    }
+
     /// <summary>清除本次练习配置。返回主菜单并不需要保留会话时可调用此方法。</summary>
     public void ClearTypingSession()
     {
         currentSession = new TypingSessionConfig();
+        NotifySessionChanged();
         NotifyThemeIdChanged();
+    }
+
+    private void NotifySessionChanged()
+    {
+        if (SessionChanged != null)
+        {
+            SessionChanged();
+        }
     }
 
     private void NotifyThemeIdChanged()

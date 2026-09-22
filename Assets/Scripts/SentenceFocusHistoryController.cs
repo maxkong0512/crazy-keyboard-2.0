@@ -1,0 +1,362 @@
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public sealed class SentenceFocusHistoryController : MonoBehaviour
+{
+    [SerializeField] private SentenceFocusArticleLoader articleLoader;
+    [SerializeField] private TextMeshProUGUI titleText;
+    [SerializeField] private TextMeshProUGUI authorText;
+    [SerializeField] private RectTransform bodyContainer;
+    [SerializeField] private bool buildOnStart = true;
+
+    private readonly Dictionary<int, GameObject> _characters = new Dictionary<int, GameObject>();
+    private readonly List<GameObject> _runtimeObjects = new List<GameObject>();
+
+    private void OnEnable()
+    {
+        if (articleLoader != null)
+        {
+            articleLoader.ArticleLoaded += HandleArticleLoaded;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (articleLoader != null)
+        {
+            articleLoader.ArticleLoaded -= HandleArticleLoaded;
+        }
+    }
+
+    private void Start()
+    {
+        if (buildOnStart && articleLoader != null && articleLoader.ArticleData != null)
+        {
+            if (articleLoader.Layout == null)
+            {
+                articleLoader.Load();
+            }
+            else
+            {
+                Build(articleLoader.ArticleData, articleLoader.Layout);
+            }
+        }
+    }
+
+    private void HandleArticleLoaded(SentenceFocusArticleData article, SentenceFocusLayoutAsset layout)
+    {
+        Build(article, layout);
+    }
+
+    public void Build(SentenceFocusArticleData article, SentenceFocusLayoutAsset layout)
+    {
+        ClearRuntimeObjects();
+        if (article == null || layout == null)
+        {
+            return;
+        }
+
+        ApplySingleLineStyle(titleText, article.Title, layout.TitleStyle);
+        string authorText = string.IsNullOrWhiteSpace(article.Dynasty)
+            ? article.AuthorName
+            : article.AuthorName + " · " + article.Dynasty;
+        ApplySingleLineStyle(this.authorText, authorText, layout.AuthorStyle);
+
+        if (bodyContainer == null)
+        {
+            return;
+        }
+
+        EnsureBodyLayout(layout);
+        BuildBody(article, layout);
+    }
+
+    public void RevealCharacter(int articleIndex)
+    {
+        GameObject characterObject;
+        if (!_characters.TryGetValue(articleIndex, out characterObject) || characterObject == null)
+        {
+            Debug.LogWarning("SentenceFocusHistoryController：没有找到 articleIndex=" + articleIndex, this);
+            return;
+        }
+
+        CanvasGroup group = characterObject.GetComponent<CanvasGroup>();
+        if (group == null)
+        {
+            group = characterObject.AddComponent<CanvasGroup>();
+        }
+
+        StartCoroutine(Reveal(group, characterObject.transform as RectTransform));
+    }
+
+    private IEnumerator Reveal(CanvasGroup group, RectTransform rectTransform)
+    {
+        float duration = articleLoader != null && articleLoader.Layout != null
+            ? articleLoader.Layout.AnimationDuration
+            : 0.24f;
+        float startScale = articleLoader != null && articleLoader.Layout != null
+            ? articleLoader.Layout.InitialScale
+            : 0.7f;
+        float elapsed = 0f;
+        rectTransform.localScale = Vector3.one * startScale;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = duration <= 0f ? 1f : Mathf.Clamp01(elapsed / duration);
+            group.alpha = t;
+            rectTransform.localScale = Vector3.LerpUnclamped(Vector3.one * startScale, Vector3.one, t);
+            yield return null;
+        }
+
+        group.alpha = 1f;
+        rectTransform.localScale = Vector3.one;
+    }
+
+    private void EnsureBodyLayout(SentenceFocusLayoutAsset layout)
+    {
+        if (bodyContainer == null)
+        {
+            return;
+        }
+
+        VerticalLayoutGroup bodyLayout = bodyContainer.GetComponent<VerticalLayoutGroup>();
+        if (bodyLayout == null)
+        {
+            bodyLayout = bodyContainer.gameObject.AddComponent<VerticalLayoutGroup>();
+        }
+
+        bodyLayout.spacing = layout.SentenceSpacing;
+        bodyLayout.childAlignment = ConvertAlignment(layout.BodyStyle.alignment);
+        bodyLayout.childControlWidth = true;
+        bodyLayout.childControlHeight = false;
+        bodyLayout.childForceExpandWidth = true;
+        bodyLayout.childForceExpandHeight = false;
+    }
+
+    private void BuildBody(SentenceFocusArticleData article, SentenceFocusLayoutAsset layout)
+    {
+        IReadOnlyList<SentenceFocusSentenceRange> sentences = article.Sentences;
+        if (sentences == null || sentences.Count == 0)
+        {
+            return;
+        }
+
+        for (int sentenceIndex = 0; sentenceIndex < sentences.Count; sentenceIndex++)
+        {
+            SentenceFocusSentenceRange sentence = sentences[sentenceIndex];
+            if (sentence == null)
+            {
+                continue;
+            }
+
+            GameObject lineObject = new GameObject("SentenceLine_" + sentenceIndex, typeof(RectTransform));
+            lineObject.transform.SetParent(bodyContainer, false);
+            _runtimeObjects.Add(lineObject);
+            RectTransform line = lineObject.GetComponent<RectTransform>();
+            LayoutElement lineElement = lineObject.AddComponent<LayoutElement>();
+            float lineHeight = Mathf.Max(10f, layout.LineHeight);
+            lineElement.minHeight = lineHeight;
+            lineElement.preferredHeight = lineHeight;
+            line.sizeDelta = new Vector2(line.sizeDelta.x, lineHeight);
+
+            List<GameObject> lineCharacters = new List<GameObject>();
+            for (int i = 0; i < article.ContentUnits.Count; i++)
+            {
+                SentenceFocusContentUnit unit = article.ContentUnits[i];
+                if (unit == null || unit.articleIndex < sentence.startArticleIndex || unit.articleIndex > sentence.endArticleIndex)
+                {
+                    continue;
+                }
+                if (!layout.IncludePunctuation && !unit.isTypeable)
+                {
+                    continue;
+                }
+
+                GameObject characterObject = CreateCharacter(line, unit, layout.BodyStyle);
+                if (characterObject != null)
+                {
+                    _characters[unit.articleIndex] = characterObject;
+                    _runtimeObjects.Add(characterObject);
+                    lineCharacters.Add(characterObject);
+                }
+            }
+
+            ArrangeLineCharacters(line, lineCharacters, layout.BodyStyle);
+        }
+    }
+
+    private static void ArrangeLineCharacters(RectTransform line, List<GameObject> characters, SentenceFocusLayoutAsset.TextStyle style)
+    {
+        if (line == null || characters == null || characters.Count == 0 || style == null)
+        {
+            return;
+        }
+
+        float totalCharacterWidth = 0f;
+        for (int i = 0; i < characters.Count; i++)
+        {
+            LayoutElement element = characters[i] != null ? characters[i].GetComponent<LayoutElement>() : null;
+            totalCharacterWidth += element != null ? element.preferredWidth : 0f;
+        }
+
+        float containerWidth = line.parent is RectTransform parent ? parent.rect.width : line.rect.width;
+        float containerHeight = line.rect.height > 0f ? line.rect.height : style.fontSize * 1.25f;
+        float baseSpacing = style.characterSpacing;
+        float availableExtra = Mathf.Max(0f, containerWidth - totalCharacterWidth - baseSpacing * Mathf.Max(0, characters.Count - 1));
+        bool distribute = HasHorizontal(style.alignment, TextAlignmentOptions.Justified) || HasHorizontal(style.alignment, TextAlignmentOptions.Flush);
+        float spacing = distribute && characters.Count > 1
+            ? baseSpacing + availableExtra / (characters.Count - 1)
+            : baseSpacing;
+        float lineWidth = totalCharacterWidth + spacing * Mathf.Max(0, characters.Count - 1);
+        float cursor = CalculateStart(containerWidth, lineWidth, style.alignment);
+        float y = CalculateVerticalOffset(containerHeight, style.fontSize, style.alignment);
+
+        for (int i = 0; i < characters.Count; i++)
+        {
+            if (characters[i] == null)
+            {
+                continue;
+            }
+
+            RectTransform character = characters[i].transform as RectTransform;
+            LayoutElement element = characters[i].GetComponent<LayoutElement>();
+            float width = element != null ? element.preferredWidth : 0f;
+            character.anchorMin = new Vector2(0.5f, 0.5f);
+            character.anchorMax = new Vector2(0.5f, 0.5f);
+            character.pivot = new Vector2(0.5f, 0.5f);
+            character.anchoredPosition = new Vector2(cursor + width * 0.5f, y);
+            cursor += width + spacing;
+        }
+    }
+
+    private static bool HasHorizontal(TextAlignmentOptions alignment, TextAlignmentOptions option)
+    {
+        // TextAlignmentOptions 是水平位与垂直位的组合值，必须先屏蔽垂直位。
+        const int horizontalMask = 0x00FF;
+        int alignmentBits = (int)alignment & horizontalMask;
+        int optionBits = (int)option & horizontalMask;
+        return (alignmentBits & optionBits) != 0;
+    }
+
+    private static float CalculateStart(float containerWidth, float lineWidth, TextAlignmentOptions alignment)
+    {
+        if (HasHorizontal(alignment, TextAlignmentOptions.Right))
+        {
+            return containerWidth * 0.5f - lineWidth;
+        }
+        if (HasHorizontal(alignment, TextAlignmentOptions.Left) || HasHorizontal(alignment, TextAlignmentOptions.Justified) || HasHorizontal(alignment, TextAlignmentOptions.Flush))
+        {
+            return -containerWidth * 0.5f;
+        }
+        return -lineWidth * 0.5f;
+    }
+
+    private static float CalculateVerticalOffset(float containerHeight, float fontSize, TextAlignmentOptions alignment)
+    {
+        const int verticalMask = 0x3F00;
+        int verticalBits = (int)alignment & verticalMask;
+        if (verticalBits == 0x0100) // Top
+        {
+            return containerHeight * 0.5f - fontSize * 0.625f;
+        }
+        if (verticalBits == 0x0400) // Bottom
+        {
+            return -containerHeight * 0.5f + fontSize * 0.625f;
+        }
+        // Middle、Baseline、Midline、Capline 使用当前行的稳定中线基准。
+        return 0f;
+    }
+
+    private GameObject CreateCharacter(RectTransform parent, SentenceFocusContentUnit unit, SentenceFocusLayoutAsset.TextStyle style)
+    {
+        GameObject objectRoot = new GameObject("VerifiedCharacter_" + unit.articleIndex, typeof(RectTransform), typeof(CanvasGroup));
+        objectRoot.transform.SetParent(parent, false);
+        RectTransform rect = objectRoot.GetComponent<RectTransform>();
+        LayoutElement element = objectRoot.AddComponent<LayoutElement>();
+        element.ignoreLayout = true;
+
+        if (style == null || style.font == null)
+        {
+            Debug.LogError("SentenceFocusHistoryController：正文样式没有设置中文 TMP Font Asset。", parent);
+            Destroy(objectRoot);
+            return null;
+        }
+
+        TextMeshProUGUI text = objectRoot.AddComponent<TextMeshProUGUI>();
+        ApplyTextStyle(text, style);
+        text.text = unit.text;
+        // 外层控制器负责整行的对齐；单字 TMP 只使用稳定的左侧中线基准，避免二次偏移。
+        text.alignment = TextAlignmentOptions.MidlineLeft;
+
+        float preferredWidth = Mathf.Max(1f, text.GetPreferredValues(unit.text, 0f, 0f).x);
+        element.minWidth = preferredWidth;
+        element.preferredWidth = preferredWidth;
+        element.minHeight = Mathf.Max(1f, style.fontSize * 1.25f);
+        element.preferredHeight = element.minHeight;
+        rect.sizeDelta = new Vector2(preferredWidth, element.preferredHeight);
+
+        CanvasGroup group = objectRoot.GetComponent<CanvasGroup>();
+        group.alpha = 0f;
+        return objectRoot;
+    }
+
+    private void ApplySingleLineStyle(TextMeshProUGUI text, string value, SentenceFocusLayoutAsset.TextStyle style)
+    {
+        if (text == null || style == null)
+        {
+            return;
+        }
+
+        if (style.font == null)
+        {
+            Debug.LogError("SentenceFocusHistoryController：样式没有设置中文 TMP Font Asset。", text);
+            text.text = string.Empty;
+            return;
+        }
+
+        ApplyTextStyle(text, style);
+        text.text = value ?? string.Empty;
+        text.alignment = style.alignment;
+    }
+
+    private static void ApplyTextStyle(TextMeshProUGUI text, SentenceFocusLayoutAsset.TextStyle style)
+    {
+        if (text == null || style == null || style.font == null)
+        {
+            return;
+        }
+
+        text.font = style.font;
+        text.fontSize = style.fontSize;
+        text.color = style.color;
+        text.characterSpacing = style.characterSpacing;
+        text.lineSpacing = style.lineSpacing;
+        text.alignment = style.alignment;
+        text.textWrappingMode = TextWrappingModes.NoWrap;
+        text.overflowMode = TextOverflowModes.Overflow;
+    }
+
+    private static TextAnchor ConvertAlignment(TextAlignmentOptions alignment)
+    {
+        if ((alignment & TextAlignmentOptions.Left) != 0) return TextAnchor.MiddleLeft;
+        if ((alignment & TextAlignmentOptions.Right) != 0) return TextAnchor.MiddleRight;
+        return TextAnchor.MiddleCenter;
+    }
+
+    private void ClearRuntimeObjects()
+    {
+        _characters.Clear();
+        for (int i = 0; i < _runtimeObjects.Count; i++)
+        {
+            if (_runtimeObjects[i] != null)
+            {
+                Destroy(_runtimeObjects[i]);
+            }
+        }
+        _runtimeObjects.Clear();
+    }
+}

@@ -12,16 +12,125 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6e374a36b6874b32acecf9eba0ffdd0, type: 3}
   m_Name: ArticleStyleCatalog
   m_EditorClassIdentifier: Assembly-CSharp::ArticleStyleCatalog
-  styles: []
-  defaultStyle:
-    articleId: 
-    font: {fileID: 0}
+  styles:
+  - articleId: teng_wang_ge_xu_001
+    layoutAsset: {fileID: 11400000, guid: adda191f6c45443d0803b3b30c7f8175, type: 2}
+    font: {fileID: 11400000, guid: 883d156e789734bc08494e66fd017dc7, type: 2}
+    fontSize: 50
+    flowDirection: 0
+    alignment: 257
+    lineSpacing: 25
+    characterSpacing: 20
+    columnSpacing: 0
+    rowSpacing: 0
+    safeMargin: 22
+    baseRowsPerColumn: 16
+    baseCharactersPerRow: 42
+    normalTextColor: {r: 0, g: 0, b: 0, a: 1}
+    verifiedTextColor: {r: 1, g: 0, b: 0, a: 1}
+  - articleId: pipa_xing_bing_xu_001
+    layoutAsset: {fileID: 11400000, guid: a64c921a98b5e4073a50104fd94e305f, type: 2}
+    font: {fileID: 11400000, guid: 883d156e789734bc08494e66fd017dc7, type: 2}
+    fontSize: 48
+    flowDirection: 2
+    alignment: 257
+    lineSpacing: 1
+    characterSpacing: 0
+    columnSpacing: 0
+    rowSpacing: 0
+    safeMargin: 8
+    baseRowsPerColumn: 23
+    baseCharactersPerRow: 43
+    normalTextColor: {r: 0, g: 0, b: 0, a: 1}
+    verifiedTextColor: {r: 0, g: 1, b: 0, a: 1}
+  - articleId: quan_xue_xunzi_001
+    layoutAsset: {fileID: 11400000, guid: e396cb59473994d3586d15b2828a7fdb, type: 2}
+    font: {fileID: 11400000, guid: 883d156e789734bc08494e66fd017dc7, type: 2}
+    fontSize: 48
+    flowDirection: 2
+    alignment: 257
+    lineSpacing: 1
+    characterSpacing: 0
+    columnSpacing: 0
+    rowSpacing: 0
+    safeMargin: 8
+    baseRowsPerColumn: 12
+    baseCharactersPerRow: 38
+    normalTextColor: {r: 0, g: 0, b: 0, a: 1}
+    verifiedTextColor: {r: 0, g: 1, b: 0, a: 1}
+  - articleId: teng_wang_ge_xu_002
+    layoutAsset: {fileID: 11400000, guid: 6cd91f09bf5c5443b95c712b3ebeb99e, type: 2}
+    font: {fileID: 11400000, guid: 883d156e789734bc08494e66fd017dc7, type: 2}
+    fontSize: 100
+    flowDirection: 0
+    alignment: 257
+    lineSpacing: 1
+    characterSpacing: 0
+    columnSpacing: 0
+    rowSpacing: 0
+    safeMargin: 50
+    baseRowsPerColumn: 10
+    baseCharactersPerRow: 29
+    normalTextColor: {r: 0.1, g: 0.1, b: 0.1, a: 1}
+    verifiedTextColor: {r: 0, g: 1, b: 0, a: 1}
+  - articleId: shui_diao_ge_tou_ming_yue_ji_shi_you_001
+    layoutAsset: {fileID: 0}
+    font: {fileID: 11400000, guid: 883d156e789734bc08494e66fd017dc7, type: 2}
     fontSize: 48
     flowDirection: 0
     alignment: 257
     lineSpacing: 1
+    characterSpacing: 0
     columnSpacing: 1
     rowSpacing: 1
     safeMargin: 8
+    baseRowsPerColumn: 0
+    baseCharactersPerRow: 0
+    normalTextColor: {r: 1, g: 1, b: 1, a: 1}
+    verifiedTextColor: {r: 0, g: 1, b: 0, a: 1}
+  - articleId: wu_ti_shen_wu_cai_feng_shuang_fei_yi_001
+    layoutAsset: {fileID: 0}
+    font: {fileID: 11400000, guid: 883d156e789734bc08494e66fd017dc7, type: 2}
+    fontSize: 48
+    flowDirection: 0
+    alignment: 257
+    lineSpacing: 1
+    characterSpacing: 0
+    columnSpacing: 1
+    rowSpacing: 1
+    safeMargin: 8
+    baseRowsPerColumn: 0
+    baseCharactersPerRow: 0
+    normalTextColor: {r: 1, g: 1, b: 1, a: 1}
+    verifiedTextColor: {r: 0, g: 1, b: 0, a: 1}
+  - articleId: wu_ti_qi_yi_zuo_ye_xing_chen_zuo_ye_feng_001
+    layoutAsset: {fileID: 0}
+    font: {fileID: 11400000, guid: 883d156e789734bc08494e66fd017dc7, type: 2}
+    fontSize: 48
+    flowDirection: 0
+    alignment: 257
+    lineSpacing: 1
+    characterSpacing: 0
+    columnSpacing: 1
+    rowSpacing: 1
+    safeMargin: 8
+    baseRowsPerColumn: 0
+    baseCharactersPerRow: 0
+    normalTextColor: {r: 1, g: 1, b: 1, a: 1}
+    verifiedTextColor: {r: 0, g: 1, b: 0, a: 1}
+  defaultStyle:
+    articleId: 
+    layoutAsset: {fileID: 0}
+    font: {fileID: 11400000, guid: 883d156e789734bc08494e66fd017dc7, type: 2}
+    fontSize: 48
+    flowDirection: 0
+    alignment: 257
+    lineSpacing: 1
+    characterSpacing: 0
+    columnSpacing: 1
+    rowSpacing: 1
+    safeMargin: 8
+    baseRowsPerColumn: 0
+    baseCharactersPerRow: 0
     normalTextColor: {r: 1, g: 1, b: 1, a: 1}
     verifiedTextColor: {r: 0, g: 1, b: 0, a: 1}

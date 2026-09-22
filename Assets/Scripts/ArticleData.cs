@@ -48,6 +48,10 @@ public sealed class ArticleData : ScriptableObject
     private string authorId;
 
     [SerializeField]
+    [Tooltip("历史验证文字使用的布局 ID，例如 qiyan_jueju。当前句显示仍只依据 Sentences。")]
+    private string layoutId = "qiyan_jueju";
+
+    [SerializeField]
     [Tooltip("作者展示名称，例如李白。应与 ArticleCatalogEntry.authorName 一致。")]
     private string authorName;
 
@@ -73,6 +77,12 @@ public sealed class ArticleData : ScriptableObject
     public string AuthorId
     {
         get { return authorId; }
+    }
+
+    /// <summary>文章历史验证文字使用的布局 ID；当前句布局不读取此字段。</summary>
+    public string LayoutId
+    {
+        get { return string.IsNullOrWhiteSpace(layoutId) ? "qiyan_jueju" : layoutId.Trim(); }
     }
 
     /// <summary>作者展示名称；用于文章详情和内容导入后的人工核对。</summary>

@@ -97,13 +97,15 @@ public sealed class JudgeBatchSummary
 }
 
 /// <summary>
-/// 一次提交的纯数据结果。unconsumedInput 仅表示调用方给出的目标字列表不足以覆盖剩余输入，
-/// 不代表 JudgeEngine 将其归属到任何文章字；调用方应提供足够的后续预处理目标。
+/// 一次提交的纯数据结果。unconsumedInput 表示本次验证停止后尚未消耗的输入；停止原因可能是目标列表已耗尽，
+/// 也可能是某个目标验证失败。它不代表 JudgeEngine 将剩余输入归属到任何文章字。
 /// </summary>
 [Serializable]
 public sealed class JudgeBatchResult
 {
     public string batchId;
+    /// <summary>本批次所属的逻辑句子索引；视觉句子尚未加载时仍可用于暂存和回放。</summary>
+    public int sentenceIndex = -1;
     public long triggeredAtUnixMilliseconds;
     public List<JudgeCharacterResult> characterResults;
     public JudgeBatchSummary summary;
@@ -146,7 +148,7 @@ public static class JudgeEngine
     /// <summary>
     /// 验证一次用户提交。
     /// submittedPinyin 是输入层收集的本次拼音；targets 是从当前文章进度起、连续且已完成预处理的目标字列表。
-    /// 返回值只描述本次已消耗输入所对应的目标字，输入耗尽后不会把未尝试的后续目标误标记为 FAIL。
+    /// 返回值只描述本次已消耗输入所对应的目标字。按顺序验证时，一旦某个目标失败，保留该失败结果并立即停止；后续目标不再验证，也不会生成通过结果。
     /// </summary>
     public static JudgeBatchResult ValidateBatch(
         string submittedPinyin,
@@ -184,6 +186,24 @@ public static class JudgeEngine
                 difficulty,
                 targetOffset == targets.Count - 1);
 
+            SentenceFocusDataFlowLogger.LogFlow(
+                "JUDGE_TARGET targetIndex=" + target.articleIndex +
+                " targetText=" + target.text +
+                " targetPinyin=" + normalizedTarget +
+                " inputCursor=" + inputCursor +
+                " remainingInput=" + normalizedInput.Substring(inputCursor) +
+                " selected=" + (match.isValid ? match.userInput : "<none>") +
+                " verdict=" + (match.isValid ? match.verdict.ToString() : "FAIL") +
+                " consumed=" + match.consumedLength +
+                " rawDistance=" + (match.isValid
+                    ? DamerauLevenshteinDistance(match.userInput, normalizedTarget).ToString()
+                    : "-") +
+                " normalizedDistance=" + (match.isValid
+                    ? DamerauLevenshteinDistance(
+                        NormalizeInitialUmlaut(match.userInput),
+                        NormalizeInitialUmlaut(normalizedTarget)).ToString()
+                    : "-"));
+
             if (match.isValid)
             {
                 JudgeCharacterResult characterResult = new JudgeCharacterResult(
@@ -198,7 +218,8 @@ public static class JudgeEngine
                 continue;
             }
 
-            // 最大匹配降级：当前音节无法对齐时，消耗一个目标长度的输入窗口并标记 FAIL，随后继续下一目标，避免卡死。
+            // 当前目标失败：保留失败前已经通过的结果，记录当前失败结果后立即停止。
+            // 后续目标不再验证，因此不会出现前一个字失败、后一个字却 PASS 的情况。
             int remainingLength = normalizedInput.Length - inputCursor;
             int failureLength = Math.Min(normalizedTarget.Length, remainingLength);
             string failedInput = normalizedInput.Substring(inputCursor, failureLength);
@@ -211,6 +232,7 @@ public static class JudgeEngine
                 target.articleIndex);
             AddResult(batch, failure);
             inputCursor += failureLength;
+            break;
         }
 
         if (inputCursor < normalizedInput.Length)
@@ -347,6 +369,17 @@ public static class JudgeEngine
         {
             string candidate = input.Substring(inputCursor, candidateLength);
             CandidateMatch evaluated = EvaluateSyllable(candidate, targetPinyin, difficulty);
+            SentenceFocusDataFlowLogger.LogFlow(
+                "JUDGE_CANDIDATE target=" + targetPinyin +
+                " candidate=" + candidate +
+                " candidateLength=" + candidateLength +
+                " rawDistance=" + DamerauLevenshteinDistance(candidate, targetPinyin) +
+                " normalizedDistance=" + DamerauLevenshteinDistance(
+                    NormalizeInitialUmlaut(candidate),
+                    NormalizeInitialUmlaut(targetPinyin)) +
+                " valid=" + evaluated.isValid +
+                " verdict=" + (evaluated.isValid ? evaluated.verdict.ToString() : "FAIL") +
+                " lastTarget=" + isLastProvidedTarget);
             if (!evaluated.isValid)
             {
                 continue;
@@ -415,6 +448,13 @@ public static class JudgeEngine
 
     private static CandidateMatch EvaluateSyllable(string userSyllable, string targetSyllable, JudgeDifficulty difficulty)
     {
+        // 先按原始拼音比较，避免前置容错字符阻止后续的 u/v 兼容处理。
+        // 例如 gjuan 与 juan 的原始编辑距离为 1，应判定为 FUZZY_PASS。
+        if (userSyllable == targetSyllable)
+        {
+            return CandidateMatch.Pass();
+        }
+
         // 仅在一个待判定音节的开头识别 j/q/x/y + u/v 的 ü 规则，避免把 cjuang 这类手误中的内部 ju
         // 错当成一个合法的 j 初始音节并额外引入第二处差异。
         string comparableUser = NormalizeInitialUmlaut(userSyllable);
@@ -423,6 +463,14 @@ public static class JudgeEngine
         if (comparableUser == comparableTarget)
         {
             return CandidateMatch.Pass();
+        }
+
+        // 原始拼音距离放在兼容归一化之后，避免 jvan/juan 被误标为普通编辑距离容错。
+        // 同时保证 gjuan/juan 这种前置插入仍可按原始距离 1 通过。
+        if (difficulty != JudgeDifficulty.Hard &&
+            DamerauLevenshteinDistance(userSyllable, targetSyllable) == 1)
+        {
+            return CandidateMatch.Fuzzy(ToleranceEditDistance);
         }
 
         if (difficulty == JudgeDifficulty.Easy)

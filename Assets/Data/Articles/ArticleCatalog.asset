@@ -13,20 +13,6 @@ MonoBehaviour:
   m_Name: ArticleCatalog
   m_EditorClassIdentifier: 
   articles:
-  - articleId: 001
-    contentVersion: 0
-    title: 
-    authorId: 
-    authorName: 
-    dynasty: 
-    source: 
-    tags: []
-    contentDifficulty: 0
-    coverSprite: {fileID: 0}
-    estimatedCharacterCount: 0
-    estimatedDurationSeconds: 0
-    localArticleData: {fileID: 0}
-    contentAddress: 
   - articleId: teng_wang_ge_xu_001
     contentVersion: 1
     title: "\u6ED5\u738B\u9601\u5E8F"
@@ -64,3 +50,96 @@ MonoBehaviour:
     estimatedDurationSeconds: 900
     localArticleData: {fileID: 11400000, guid: 372bc24cb67cb4fa8b3758b2bd10ead7, type: 2}
     contentAddress: 
+  - articleId: quan_xue_xunzi_001
+    contentVersion: 1
+    title: "\u529D\u5B66"
+    authorId: xunzi
+    authorName: "\u8340\u5B50"
+    dynasty: "\u6218\u56FD"
+    source: "\u300A\u8340\u5B50\xB7\u529D\u5B66\u7B2C\u4E00\u300B"
+    tags:
+    - "\u5148\u79E6"
+    - "\u8340\u5B50"
+    - "\u529D\u5B66"
+    - "\u5B66\u4E60"
+    - "\u52B1\u5FD7"
+    contentDifficulty: 4
+    coverSprite: {fileID: 0}
+    estimatedCharacterCount: 1620
+    estimatedDurationSeconds: 540
+    localArticleData: {fileID: 11400000, guid: 5793c74cee5ab43a88814438c300d8ab, type: 2}
+    contentAddress: 
+  - articleId: teng_wang_ge_xu_002
+    contentVersion: 1
+    title: "\u6ED5\u738B\u9601\u5E8F"
+    authorId: 1002
+    authorName: "\u738B\u52C3"
+    dynasty: "\u5510"
+    source: "\u738B\u5B50\u5B89\u96C6 \u901A\u884C\u672C \u79CB\u65E5\u767B\u6D2A\u5E9C\u6ED5\u738B\u9601\u996F\u522B\u5E8F"
+    tags:
+    - "\u9A88\u6587"
+    - "\u8F9E\u8D4B"
+    - "\u5510\u4EE3\u6587\u5B66"
+    - "\u53E4\u6587"
+    - "\u52B1\u5FD7"
+    contentDifficulty: 5
+    coverSprite: {fileID: 0}
+    estimatedCharacterCount: 773
+    estimatedDurationSeconds: 900
+    localArticleData: {fileID: 11400000, guid: 9efc420f2df6341daba1654e72c02972, type: 2}
+    contentAddress: 
+  - articleId: shui_diao_ge_tou_ming_yue_ji_shi_you_001
+    contentVersion: 1
+    title: "\u6C34\u8C03\u6B4C\u5934\xB7\u660E\u6708\u51E0\u65F6\u6709"
+    authorId: su_shi_001
+    authorName: "\u82CF\u8F7C"
+    dynasty: "\u5B8B"
+    source: "\u300A\u5168\u5B8B\u8BCD\u300B"
+    tags:
+    - "\u5B8B\u8BCD"
+    - "\u4E2D\u79CB"
+    - "\u8C6A\u653E\u8BCD"
+    - "\u82CF\u8F7C"
+    contentDifficulty: 3
+    coverSprite: {fileID: 0}
+    estimatedCharacterCount: 112
+    estimatedDurationSeconds: 120
+    localArticleData: {fileID: 11400000, guid: 66e13c34cc2864c4f8b35c2b5a3b294e, type: 2}
+    contentAddress: 
+  - articleId: wu_ti_shen_wu_cai_feng_shuang_fei_yi_001
+    contentVersion: 1
+    title: "\u65E0\u9898\xB7\u8EAB\u65E0\u5F69\u51E4\u53CC\u98DE\u7FFC"
+    authorId: li_shang_yin
+    authorName: "\u674E\u5546\u9690"
+    dynasty: "\u5510"
+    source: "\u300A\u5168\u5510\u8BD7\u300B"
+    tags:
+    - "\u5510\u8BD7"
+    - "\u65E0\u9898"
+    - "\u4E03\u8A00\u5F8B\u8BD7"
+    - "\u7231\u60C5\u8BD7"
+    contentDifficulty: 3
+    coverSprite: {fileID: 0}
+    estimatedCharacterCount: 42
+    estimatedDurationSeconds: 90
+    localArticleData: {fileID: 11400000, guid: f0e33a50f55cf4a3084fb072f130b8fc, type: 2}
+    contentAddress: 
+  - articleId: wu_ti_qi_yi_zuo_ye_xing_chen_zuo_ye_feng_001
+    contentVersion: 1
+    title: "\u65E0\u9898\xB7\u5176\u4E00"
+    authorId: li_shang_yin
+    authorName: "\u674E\u5546\u9690"
+    dynasty: "\u5510"
+    source: "\u300A\u5168\u5510\u8BD7\u300B"
+    tags:
+    - "\u5510\u8BD7"
+    - "\u65E0\u9898"
+    - "\u4E03\u8A00\u5F8B\u8BD7"
+    - "\u7231\u60C5\u8BD7"
+    contentDifficulty: 3
+    coverSprite: {fileID: 0}
+    estimatedCharacterCount: 56
+    estimatedDurationSeconds: 120
+    localArticleData: {fileID: 11400000, guid: 85e4e21e492d543a68a23092be196663, type: 2}
+    contentAddress: 
+  collections: []

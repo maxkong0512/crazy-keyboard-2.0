@@ -126,7 +126,12 @@ public sealed class ArticleQueueController : MonoBehaviour
             return false;
         }
 
-        session.currentArticleIndex = targetIndex;
+        GameSessionContext context = _subscribedSession != null ? _subscribedSession : GameSessionContext.Instance;
+        if (context == null || !context.SetCurrentArticleIndex(targetIndex))
+        {
+            return false;
+        }
+
         NotifyCurrentArticleChanged(session.articleIds[targetIndex]);
         return true;
     }
@@ -146,7 +151,12 @@ public sealed class ArticleQueueController : MonoBehaviour
 
         int currentIndex = Mathf.Clamp(session.currentArticleIndex, 0, session.articleIds.Count - 1);
         int targetIndex = (currentIndex + 1) % session.articleIds.Count;
-        session.currentArticleIndex = targetIndex;
+        GameSessionContext context = _subscribedSession != null ? _subscribedSession : GameSessionContext.Instance;
+        if (context == null || !context.SetCurrentArticleIndex(targetIndex))
+        {
+            return false;
+        }
+
         NotifyCurrentArticleChanged(session.articleIds[targetIndex]);
         return true;
     }
@@ -191,7 +201,12 @@ public sealed class ArticleQueueController : MonoBehaviour
             return;
         }
 
-        session.currentArticleIndex = targetIndex;
+        GameSessionContext context = _subscribedSession != null ? _subscribedSession : GameSessionContext.Instance;
+        if (context == null || !context.SetCurrentArticleIndex(targetIndex))
+        {
+            return;
+        }
+
         NotifyCurrentArticleChanged(session.articleIds[targetIndex]);
     }
 

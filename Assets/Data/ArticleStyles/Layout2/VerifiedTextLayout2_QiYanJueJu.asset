@@ -1,0 +1,580 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 861e373e55f1d471ebf649210e849943, type: 3}
+  m_Name: VerifiedTextLayout2_QiYanJueJu
+  m_EditorClassIdentifier: Assembly-CSharp::VerifiedTextLayout2Asset
+  articleId: qiyan_jueju
+  font: {fileID: 11400000, guid: 883d156e789734bc08494e66fd017dc7, type: 2}
+  fontSize: 40
+  textColor: {r: 0, g: 0, b: 0, a: 1}
+  enterAnimation: 3
+  animationDuration: 0.24
+  initialScale: 0.7
+  containerSize: {x: 2000, y: 1000}
+  containerAnchoredPosition: {x: 0, y: 0}
+  centerOffset: {x: 0, y: 0}
+  layoutMode: 0
+  readingDirection: 0
+  characterSlotSize: {x: 40, y: 40}
+  characterSpacing: 0
+  lineSpacing: 20
+  columns: 0
+  rows: 0
+  horizontalMargin: 20
+  verticalMargin: 20
+  includePunctuation: 1
+  centerLayout: 1
+  characters:
+  - articleIndex: 0
+    anchoredPosition: {x: -960, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 1
+    anchoredPosition: {x: -920, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 2
+    anchoredPosition: {x: -880, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 3
+    anchoredPosition: {x: -840, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 4
+    anchoredPosition: {x: -800, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 5
+    anchoredPosition: {x: -760, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 6
+    anchoredPosition: {x: -720, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 7
+    anchoredPosition: {x: -680, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 8
+    anchoredPosition: {x: -640, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 9
+    anchoredPosition: {x: -600, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 10
+    anchoredPosition: {x: -560, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 11
+    anchoredPosition: {x: -520, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 12
+    anchoredPosition: {x: -480, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 13
+    anchoredPosition: {x: -440, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 14
+    anchoredPosition: {x: -400, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 15
+    anchoredPosition: {x: -360, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 16
+    anchoredPosition: {x: -320, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 17
+    anchoredPosition: {x: -280, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 18
+    anchoredPosition: {x: -240, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 19
+    anchoredPosition: {x: -200, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 20
+    anchoredPosition: {x: -160, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 21
+    anchoredPosition: {x: -120, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 22
+    anchoredPosition: {x: -309.16672, y: 53.055557}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 23
+    anchoredPosition: {x: -40, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 24
+    anchoredPosition: {x: 0, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 25
+    anchoredPosition: {x: 40, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 26
+    anchoredPosition: {x: -17.222233, y: 63.47222}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 27
+    anchoredPosition: {x: 120, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 28
+    anchoredPosition: {x: 160, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 29
+    anchoredPosition: {x: 200, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 30
+    anchoredPosition: {x: 240, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 31
+    anchoredPosition: {x: 280, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 32
+    anchoredPosition: {x: 320, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 33
+    anchoredPosition: {x: 360, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 34
+    anchoredPosition: {x: 400, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 35
+    anchoredPosition: {x: 440, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 36
+    anchoredPosition: {x: 480, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 37
+    anchoredPosition: {x: 520, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 38
+    anchoredPosition: {x: 560, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 39
+    anchoredPosition: {x: 600, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 40
+    anchoredPosition: {x: 640, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 41
+    anchoredPosition: {x: 680, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 42
+    anchoredPosition: {x: 720, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 43
+    anchoredPosition: {x: 760, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 44
+    anchoredPosition: {x: 800, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 45
+    anchoredPosition: {x: 840, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 46
+    anchoredPosition: {x: 880, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 47
+    anchoredPosition: {x: 920, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 48
+    anchoredPosition: {x: 960, y: 60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 49
+    anchoredPosition: {x: -960, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 50
+    anchoredPosition: {x: -920, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 51
+    anchoredPosition: {x: -880, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 52
+    anchoredPosition: {x: -840, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 53
+    anchoredPosition: {x: -800, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 54
+    anchoredPosition: {x: -760, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 55
+    anchoredPosition: {x: -720, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 56
+    anchoredPosition: {x: -680, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 57
+    anchoredPosition: {x: -640, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 58
+    anchoredPosition: {x: -600, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 59
+    anchoredPosition: {x: -560, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 60
+    anchoredPosition: {x: -520, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 61
+    anchoredPosition: {x: -480, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 62
+    anchoredPosition: {x: -440, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 63
+    anchoredPosition: {x: -400, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 64
+    anchoredPosition: {x: -360, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 65
+    anchoredPosition: {x: -320, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 66
+    anchoredPosition: {x: -280, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 67
+    anchoredPosition: {x: -240, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 68
+    anchoredPosition: {x: -200, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 69
+    anchoredPosition: {x: -160, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 70
+    anchoredPosition: {x: -120, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 71
+    anchoredPosition: {x: -80, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 72
+    anchoredPosition: {x: -40, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 73
+    anchoredPosition: {x: 0, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 74
+    anchoredPosition: {x: 40, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 75
+    anchoredPosition: {x: 80, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 76
+    anchoredPosition: {x: 120, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 77
+    anchoredPosition: {x: 160, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 78
+    anchoredPosition: {x: 200, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 79
+    anchoredPosition: {x: 240, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 80
+    anchoredPosition: {x: 280, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 81
+    anchoredPosition: {x: 320, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 82
+    anchoredPosition: {x: 360, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 83
+    anchoredPosition: {x: 400, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 84
+    anchoredPosition: {x: 440, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 85
+    anchoredPosition: {x: 480, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 86
+    anchoredPosition: {x: 520, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 87
+    anchoredPosition: {x: 560, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 88
+    anchoredPosition: {x: 600, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 89
+    anchoredPosition: {x: 640, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 90
+    anchoredPosition: {x: 680, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 91
+    anchoredPosition: {x: 720, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 92
+    anchoredPosition: {x: 760, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 93
+    anchoredPosition: {x: 800, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 94
+    anchoredPosition: {x: 840, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 95
+    anchoredPosition: {x: 880, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 96
+    anchoredPosition: {x: 920, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 97
+    anchoredPosition: {x: 960, y: 0}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 98
+    anchoredPosition: {x: -960, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 99
+    anchoredPosition: {x: -920, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 100
+    anchoredPosition: {x: -880, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 101
+    anchoredPosition: {x: -840, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 102
+    anchoredPosition: {x: -800, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 103
+    anchoredPosition: {x: -760, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 104
+    anchoredPosition: {x: -720, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 105
+    anchoredPosition: {x: -680, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 106
+    anchoredPosition: {x: -640, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 107
+    anchoredPosition: {x: -600, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 108
+    anchoredPosition: {x: -560, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 109
+    anchoredPosition: {x: -520, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 110
+    anchoredPosition: {x: -480, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 111
+    anchoredPosition: {x: -440, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 112
+    anchoredPosition: {x: -400, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 113
+    anchoredPosition: {x: -360, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 114
+    anchoredPosition: {x: -320, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 115
+    anchoredPosition: {x: -280, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 116
+    anchoredPosition: {x: -240, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 117
+    anchoredPosition: {x: -200, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 118
+    anchoredPosition: {x: -160, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 119
+    anchoredPosition: {x: -120, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 120
+    anchoredPosition: {x: -80, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 121
+    anchoredPosition: {x: -40, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 122
+    anchoredPosition: {x: 0, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 123
+    anchoredPosition: {x: 40, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 124
+    anchoredPosition: {x: 80, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 125
+    anchoredPosition: {x: 120, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 126
+    anchoredPosition: {x: 160, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 127
+    anchoredPosition: {x: 200, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 128
+    anchoredPosition: {x: 240, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 129
+    anchoredPosition: {x: 280, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 130
+    anchoredPosition: {x: 320, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 131
+    anchoredPosition: {x: 360, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 132
+    anchoredPosition: {x: 400, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 133
+    anchoredPosition: {x: 440, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 134
+    anchoredPosition: {x: 480, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0
+  - articleIndex: 135
+    anchoredPosition: {x: 520, y: -60}
+    sizeDelta: {x: 40, y: 40}
+    rotation: 0

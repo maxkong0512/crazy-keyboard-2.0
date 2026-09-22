@@ -16,6 +16,7 @@ public static class ArticleJsonImporter
     private const string JsonFolder = "Assets/Data/Articles/Json";
     private const string ContentFolder = "Assets/Data/Articles/Content";
     private const string CatalogPath = "Assets/Data/Articles/ArticleCatalog.asset";
+    private const string StyleCatalogPath = "Assets/Data/ArticledStyles/ArticleStyleCatalog.asset";
 
     [Serializable]
     private sealed class ArticleJsonDocument
@@ -25,6 +26,7 @@ public static class ArticleJsonImporter
         public string title;
         public string authorId;
         public string authorName;
+        public string layout = "qiyan_jueju";
         public string dynasty;
         public string source;
         public List<string> tags = new List<string>();
@@ -160,8 +162,15 @@ public static class ArticleJsonImporter
             return false;
         }
 
+        ArticleStyleCatalog styleCatalog = EnsureArticleStyleCatalogEntry(document.articleId);
+        if (styleCatalog == null)
+        {
+            return false;
+        }
+
         EditorUtility.SetDirty(articleData);
         EditorUtility.SetDirty(catalog);
+        EditorUtility.SetDirty(styleCatalog);
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
         Debug.Log("文章 JSON 导入成功：" + assetPath + " → " + document.articleId);
@@ -196,6 +205,15 @@ public static class ArticleJsonImporter
         {
             error = "文章 JSON 的 contentDifficulty 必须在 1 到 5 之间：" + sourcePath;
             return false;
+        }
+
+        if (string.IsNullOrWhiteSpace(document.layout))
+        {
+            document.layout = "qiyan_jueju";
+        }
+        else
+        {
+            document.layout = document.layout.Trim();
         }
 
         if (document.contentUnits == null)
@@ -253,6 +271,7 @@ public static class ArticleJsonImporter
         SerializedObject serialized = new SerializedObject(articleData);
         serialized.FindProperty("articleId").stringValue = document.articleId.Trim();
         serialized.FindProperty("authorId").stringValue = document.authorId ?? string.Empty;
+        serialized.FindProperty("layoutId").stringValue = string.IsNullOrWhiteSpace(document.layout) ? "qiyan_jueju" : document.layout.Trim();
         serialized.FindProperty("authorName").stringValue = document.authorName ?? string.Empty;
         serialized.FindProperty("originalText").stringValue = document.originalText ?? string.Empty;
         WriteContentUnits(serialized.FindProperty("contentUnits"), document.contentUnits);
@@ -377,6 +396,98 @@ public static class ArticleJsonImporter
             element.FindPropertyRelative("endArticleIndex").intValue = sourceRange.endArticleIndex;
             element.FindPropertyRelative("text").stringValue = sourceRange.text ?? string.Empty;
         }
+    }
+
+    private static ArticleStyleCatalog EnsureArticleStyleCatalogEntry(string articleId)
+    {
+        if (string.IsNullOrWhiteSpace(articleId))
+        {
+            Debug.LogError("无法自动创建文章样式：articleId 为空。");
+            return null;
+        }
+
+        ArticleStyleCatalog styleCatalog = AssetDatabase.LoadAssetAtPath<ArticleStyleCatalog>(StyleCatalogPath);
+        if (styleCatalog == null)
+        {
+            string[] guids = AssetDatabase.FindAssets("t:ArticleStyleCatalog");
+            if (guids.Length > 0)
+            {
+                styleCatalog = AssetDatabase.LoadAssetAtPath<ArticleStyleCatalog>(AssetDatabase.GUIDToAssetPath(guids[0]));
+            }
+        }
+
+        if (styleCatalog == null)
+        {
+            Debug.LogError("未找到 ArticleStyleCatalog 资源，无法自动新增文章样式：" + articleId);
+            return null;
+        }
+
+        if (styleCatalog.TryGetStyle(articleId, out ArticleStyleDefinition existing) &&
+            existing != null &&
+            string.Equals(existing.articleId, articleId.Trim(), StringComparison.Ordinal))
+        {
+            return styleCatalog;
+        }
+
+        ArticleStyleDefinition source = FindStyleTemplate(styleCatalog, articleId);
+        ArticleStyleDefinition created = CloneStyleDefinition(source, articleId.Trim());
+        styleCatalog.EditableStyles.Add(created);
+        Debug.Log("已自动为文章创建 ArticleStyleCatalog 样式：" + articleId);
+        return styleCatalog;
+    }
+
+    private static ArticleStyleDefinition FindStyleTemplate(ArticleStyleCatalog styleCatalog, string articleId)
+    {
+        string normalizedId = articleId.Trim();
+        int suffixSeparator = normalizedId.LastIndexOf('_');
+        string familyPrefix = suffixSeparator > 0 ? normalizedId.Substring(0, suffixSeparator) : normalizedId;
+
+        for (int i = 0; i < styleCatalog.Styles.Count; i++)
+        {
+            ArticleStyleDefinition candidate = styleCatalog.Styles[i];
+            if (candidate == null || string.IsNullOrWhiteSpace(candidate.articleId))
+            {
+                continue;
+            }
+
+            int candidateSeparator = candidate.articleId.LastIndexOf('_');
+            string candidatePrefix = candidateSeparator > 0
+                ? candidate.articleId.Substring(0, candidateSeparator)
+                : candidate.articleId;
+            if (string.Equals(candidatePrefix, familyPrefix, StringComparison.Ordinal))
+            {
+                return candidate;
+            }
+        }
+
+        return styleCatalog.DefaultStyle;
+    }
+
+    private static ArticleStyleDefinition CloneStyleDefinition(ArticleStyleDefinition source, string articleId)
+    {
+        ArticleStyleDefinition created = new ArticleStyleDefinition();
+        created.articleId = articleId;
+        created.layoutAsset = null;
+
+        if (source == null)
+        {
+            return created;
+        }
+
+        created.font = source.font;
+        created.fontSize = source.fontSize;
+        created.flowDirection = source.flowDirection;
+        created.alignment = source.alignment;
+        created.lineSpacing = source.lineSpacing;
+        created.characterSpacing = source.characterSpacing;
+        created.columnSpacing = source.columnSpacing;
+        created.rowSpacing = source.rowSpacing;
+        created.safeMargin = source.safeMargin;
+        created.baseRowsPerColumn = source.baseRowsPerColumn;
+        created.baseCharactersPerRow = source.baseCharactersPerRow;
+        created.normalTextColor = source.normalTextColor;
+        created.verifiedTextColor = source.verifiedTextColor;
+        return created;
     }
 
     private static ArticleCatalog LoadOrCreateCatalog()

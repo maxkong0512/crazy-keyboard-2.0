@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52d5c75c4fa6c4fb3a41305e9277cf94, type: 3}
+  m_Name: SentenceFocusLayout_QiYanJueJu
+  m_EditorClassIdentifier: Assembly-CSharp::SentenceFocusLayoutAsset
+  layoutId: qiyan_jueju
+  titleStyle:
+    font: {fileID: 11400000, guid: 883d156e789734bc08494e66fd017dc7, type: 2}
+    fontSize: 48
+    color: {r: 0.2, g: 0.2, b: 0.2, a: 1}
+    characterSpacing: 0
+    lineSpacing: 20
+    alignment: 514
+  authorStyle:
+    font: {fileID: 11400000, guid: 883d156e789734bc08494e66fd017dc7, type: 2}
+    fontSize: 30
+    color: {r: 0.2, g: 0.2, b: 0.2, a: 1}
+    characterSpacing: 0
+    lineSpacing: 20
+    alignment: 514
+  bodyStyle:
+    font: {fileID: 11400000, guid: 883d156e789734bc08494e66fd017dc7, type: 2}
+    fontSize: 42
+    color: {r: 0.2, g: 0.2, b: 0.2, a: 1}
+    characterSpacing: 0
+    lineSpacing: 20
+    alignment: 514
+  sentenceSpacing: 20
+  lineHeight: 30
+  characterSpacing: 0
+  includePunctuation: 1
+  enterAnimation: 3
+  animationDuration: 0.24
+  initialScale: 0.7

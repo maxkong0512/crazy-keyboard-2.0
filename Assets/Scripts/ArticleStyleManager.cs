@@ -16,6 +16,7 @@ public sealed class ArticleStyleManager : MonoBehaviour
 
     private ArticleStyleSnapshot _currentStyle;
     private string _currentArticleId = string.Empty;
+    private GameSessionContext _subscribedSession;
 
     public ArticleStyleSnapshot CurrentStyle
     {
@@ -32,7 +33,13 @@ public sealed class ArticleStyleManager : MonoBehaviour
 
     private void OnEnable()
     {
+        SubscribeToSession();
         ApplyStyleForCurrentArticle();
+    }
+
+    private void OnDisable()
+    {
+        UnsubscribeFromSession();
     }
 
     public bool ApplyStyleForCurrentArticle()
@@ -56,14 +63,6 @@ public sealed class ArticleStyleManager : MonoBehaviour
         }
 
         string normalizedArticleId = articleId.Trim();
-        ArticleData articleData;
-        ArticleRepository repository = articleRepository != null ? articleRepository : ArticleRepository.Instance;
-        if (repository == null || !repository.TryLoadArticle(normalizedArticleId, out articleData))
-        {
-            NotifyStyleLoadFailed(normalizedArticleId);
-            return false;
-        }
-
         if (articleStyleCatalog == null)
         {
             Debug.LogWarning("ArticleStyleManager 未绑定 ArticleStyleCatalog。", this);
@@ -80,7 +79,13 @@ public sealed class ArticleStyleManager : MonoBehaviour
         }
 
         ArticleStyleSnapshot snapshot = new ArticleStyleSnapshot(definition);
-        snapshot.articleId = articleData.ArticleId;
+        snapshot.articleId = normalizedArticleId;
+        Debug.Log("ArticleStyleManager：articleId=" + normalizedArticleId +
+            ", exactMatch=" + exactMatch +
+            ", catalog=" + articleStyleCatalog.name +
+            ", definitionId=" + (definition.articleId ?? "<null>") +
+            ", layout=" + (snapshot.layoutAsset != null ? snapshot.layoutAsset.name : "<null>") +
+            ", font=" + (snapshot.font != null ? snapshot.font.name : "<null>"), this);
         _currentArticleId = normalizedArticleId;
         _currentStyle = snapshot;
 
@@ -91,6 +96,32 @@ public sealed class ArticleStyleManager : MonoBehaviour
         }
 
         return true;
+    }
+
+    private void SubscribeToSession()
+    {
+        GameSessionContext session = GameSessionContext.Instance;
+        if (_subscribedSession == session) return;
+        UnsubscribeFromSession();
+        _subscribedSession = session;
+        if (_subscribedSession != null)
+        {
+            _subscribedSession.SessionChanged += HandleSessionChanged;
+        }
+    }
+
+    private void UnsubscribeFromSession()
+    {
+        if (_subscribedSession != null)
+        {
+            _subscribedSession.SessionChanged -= HandleSessionChanged;
+        }
+        _subscribedSession = null;
+    }
+
+    private void HandleSessionChanged()
+    {
+        ApplyStyleForCurrentArticle();
     }
 
     private string GetCurrentArticleId()

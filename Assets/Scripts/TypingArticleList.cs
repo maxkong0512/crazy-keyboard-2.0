@@ -48,6 +48,7 @@ public sealed class TypingArticleList : MonoBehaviour
     private string unavailableArticleFormat = "《内容不可用：{0}》";
 
     private string _currentArticleId = string.Empty;
+    private GameSessionContext _subscribedSession;
 
     private void Awake()
     {
@@ -86,7 +87,52 @@ public sealed class TypingArticleList : MonoBehaviour
 
     private void OnEnable()
     {
+        SubscribeToSession();
         ReloadFromCurrentSession();
+    }
+
+    private void Start()
+    {
+        // Covers the case where GameSessionContext belongs to a DontDestroyOnLoad object
+        // whose Awake runs after this scene object is enabled.
+        SubscribeToSession();
+        ReloadFromCurrentSession();
+    }
+
+    private void OnDisable()
+    {
+        UnsubscribeFromSession();
+    }
+
+    private void SubscribeToSession()
+    {
+        GameSessionContext session = GameSessionContext.Instance;
+        if (session == _subscribedSession)
+        {
+            return;
+        }
+
+        UnsubscribeFromSession();
+        _subscribedSession = session;
+        if (_subscribedSession != null)
+        {
+            _subscribedSession.SessionChanged += HandleSessionChanged;
+        }
+    }
+
+    private void UnsubscribeFromSession()
+    {
+        if (_subscribedSession != null)
+        {
+            _subscribedSession.SessionChanged -= HandleSessionChanged;
+        }
+
+        _subscribedSession = null;
+    }
+
+    private void HandleSessionChanged()
+    {
+        RefreshList();
     }
 
     /// <summary>

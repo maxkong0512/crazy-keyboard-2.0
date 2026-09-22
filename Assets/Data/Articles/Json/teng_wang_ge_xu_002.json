@@ -1,0 +1,4668 @@
+{
+  "articleId": "teng_wang_ge_xu_002",
+  "contentVersion": 1,
+  "title": "滕王阁序",
+  "authorId": "1002",
+  "authorName": "王勃",
+  "dynasty": "唐",
+  "source": "王子安集 通行本 秋日登洪府滕王阁饯别序",
+  "tags": [
+    "骈文",
+    "辞赋",
+    "唐代文学",
+    "古文",
+    "励志"
+  ],
+  "contentDifficulty": 5,
+  "estimatedCharacterCount": 773,
+  "estimatedDurationSeconds": 900,
+  "contentAddress": "",
+  "originalText": "豫章故郡洪都新府星分翼轸地接衡庐襟三江而带五湖控蛮荆而引瓯越物华天宝龙光射牛斗之墟人杰地灵徐孺下陈蕃之榻雄州雾列俊采星驰台隍枕夷夏之交宾主尽东南之美都督阎公之雅望棨戟遥临宇文新州之懿范襜帷暂驻十旬休假胜友如云千里逢迎高朋满座腾蛟起凤孟学士之词宗紫电青霜王将军之武库家君作宰路出名区童子何知躬逢胜饯时维九月序属三秋潦水尽而寒潭清烟光凝而暮山紫俨骖騑于上路访风景于崇阿临帝子之长洲得天人之旧馆层峦耸翠上出重霄飞阁流丹下临无地鹤汀凫渚穷岛屿之萦回桂殿兰宫即冈峦之体势披绣闼俯雕甍山原旷其盈视川泽纡其骇瞩闾阎扑地钟鸣鼎食之家舸舰迷津青雀黄龙之舳云销雨霁彩彻区明落霞与孤鹜齐飞秋水共长天一色渔舟唱晚响穷彭蠡之滨雁阵惊寒声断衡阳之浦遥襟甫畅逸兴遄飞爽籁发而清风生纤歌凝而白云遏睢园绿竹气凌彭泽之樽邺水朱华光照临川之笔四美具二难并穷睇眄于中天极娱游于暇日天高地迥觉宇宙之无穷兴尽悲来识盈虚之有数望长安于日下目吴会于云间地势极而南溟深天柱高而北辰远关山难越谁悲失路之人萍水相逢尽是他乡之客怀帝阍而不见奉宣室以何年嗟乎时运不齐命途多舛冯唐易老李广难封屈贾谊于长沙非无圣主窜梁鸿于海曲岂乏明时所赖君子见机达人知命老当益壮宁移白首之心穷且益坚不坠青云之志酌贪泉而觉爽处涸辙以犹欢北海虽赊扶摇可接东隅已逝桑榆非晚孟尝高洁空余报国之情阮籍猖狂岂效穷途之哭勃三尺微命一介书生无路请缨等终军之弱冠有怀投笔慕宗悫之长风舍簪笏于百龄奉晨昏于万里非谢家之宝树接孟氏之芳邻他日趋庭叨陪鲤对今兹捧袂喜托龙门杨意不逢抚凌云而自惜钟期既遇奏流水以何惭呜呼胜地不常盛筵难再兰亭已矣梓泽丘墟临别赠言幸承恩于伟饯登高作赋是所望于群公敢竭鄙怀恭疏短引一言均赋四韵俱成请洒潘江各倾陆海云尔滕王高阁临江渚佩玉鸣鸾罢歌舞画栋朝飞南浦云珠帘暮卷西山雨闲云潭影日悠悠物换星移几度秋阁中帝子今何在槛外长江空自流",
+  "contentUnits": [
+    {
+      "text": "豫",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 0
+    },
+    {
+      "text": "章",
+      "standardPinyin": "zhang",
+      "isTypeable": true,
+      "articleIndex": 1
+    },
+    {
+      "text": "故",
+      "standardPinyin": "gu",
+      "isTypeable": true,
+      "articleIndex": 2
+    },
+    {
+      "text": "郡",
+      "standardPinyin": "jun",
+      "isTypeable": true,
+      "articleIndex": 3
+    },
+    {
+      "text": "洪",
+      "standardPinyin": "hong",
+      "isTypeable": true,
+      "articleIndex": 4
+    },
+    {
+      "text": "都",
+      "standardPinyin": "dou",
+      "isTypeable": true,
+      "articleIndex": 5
+    },
+    {
+      "text": "新",
+      "standardPinyin": "xin",
+      "isTypeable": true,
+      "articleIndex": 6
+    },
+    {
+      "text": "府",
+      "standardPinyin": "fu",
+      "isTypeable": true,
+      "articleIndex": 7
+    },
+    {
+      "text": "星",
+      "standardPinyin": "xing",
+      "isTypeable": true,
+      "articleIndex": 8
+    },
+    {
+      "text": "分",
+      "standardPinyin": "fen",
+      "isTypeable": true,
+      "articleIndex": 9
+    },
+    {
+      "text": "翼",
+      "standardPinyin": "yi",
+      "isTypeable": true,
+      "articleIndex": 10
+    },
+    {
+      "text": "轸",
+      "standardPinyin": "zhen",
+      "isTypeable": true,
+      "articleIndex": 11
+    },
+    {
+      "text": "地",
+      "standardPinyin": "di",
+      "isTypeable": true,
+      "articleIndex": 12
+    },
+    {
+      "text": "接",
+      "standardPinyin": "jie",
+      "isTypeable": true,
+      "articleIndex": 13
+    },
+    {
+      "text": "衡",
+      "standardPinyin": "heng",
+      "isTypeable": true,
+      "articleIndex": 14
+    },
+    {
+      "text": "庐",
+      "standardPinyin": "lu",
+      "isTypeable": true,
+      "articleIndex": 15
+    },
+    {
+      "text": "襟",
+      "standardPinyin": "jin",
+      "isTypeable": true,
+      "articleIndex": 16
+    },
+    {
+      "text": "三",
+      "standardPinyin": "san",
+      "isTypeable": true,
+      "articleIndex": 17
+    },
+    {
+      "text": "江",
+      "standardPinyin": "jiang",
+      "isTypeable": true,
+      "articleIndex": 18
+    },
+    {
+      "text": "而",
+      "standardPinyin": "er",
+      "isTypeable": true,
+      "articleIndex": 19
+    },
+    {
+      "text": "带",
+      "standardPinyin": "dai",
+      "isTypeable": true,
+      "articleIndex": 20
+    },
+    {
+      "text": "五",
+      "standardPinyin": "wu",
+      "isTypeable": true,
+      "articleIndex": 21
+    },
+    {
+      "text": "湖",
+      "standardPinyin": "hu",
+      "isTypeable": true,
+      "articleIndex": 22
+    },
+    {
+      "text": "控",
+      "standardPinyin": "kong",
+      "isTypeable": true,
+      "articleIndex": 23
+    },
+    {
+      "text": "蛮",
+      "standardPinyin": "man",
+      "isTypeable": true,
+      "articleIndex": 24
+    },
+    {
+      "text": "荆",
+      "standardPinyin": "jing",
+      "isTypeable": true,
+      "articleIndex": 25
+    },
+    {
+      "text": "而",
+      "standardPinyin": "er",
+      "isTypeable": true,
+      "articleIndex": 26
+    },
+    {
+      "text": "引",
+      "standardPinyin": "yin",
+      "isTypeable": true,
+      "articleIndex": 27
+    },
+    {
+      "text": "瓯",
+      "standardPinyin": "ou",
+      "isTypeable": true,
+      "articleIndex": 28
+    },
+    {
+      "text": "越",
+      "standardPinyin": "yue",
+      "isTypeable": true,
+      "articleIndex": 29
+    },
+    {
+      "text": "物",
+      "standardPinyin": "wu",
+      "isTypeable": true,
+      "articleIndex": 30
+    },
+    {
+      "text": "华",
+      "standardPinyin": "hua",
+      "isTypeable": true,
+      "articleIndex": 31
+    },
+    {
+      "text": "天",
+      "standardPinyin": "tian",
+      "isTypeable": true,
+      "articleIndex": 32
+    },
+    {
+      "text": "宝",
+      "standardPinyin": "bao",
+      "isTypeable": true,
+      "articleIndex": 33
+    },
+    {
+      "text": "龙",
+      "standardPinyin": "long",
+      "isTypeable": true,
+      "articleIndex": 34
+    },
+    {
+      "text": "光",
+      "standardPinyin": "guang",
+      "isTypeable": true,
+      "articleIndex": 35
+    },
+    {
+      "text": "射",
+      "standardPinyin": "she",
+      "isTypeable": true,
+      "articleIndex": 36
+    },
+    {
+      "text": "牛",
+      "standardPinyin": "niu",
+      "isTypeable": true,
+      "articleIndex": 37
+    },
+    {
+      "text": "斗",
+      "standardPinyin": "dou",
+      "isTypeable": true,
+      "articleIndex": 38
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 39
+    },
+    {
+      "text": "墟",
+      "standardPinyin": "xu",
+      "isTypeable": true,
+      "articleIndex": 40
+    },
+    {
+      "text": "人",
+      "standardPinyin": "ren",
+      "isTypeable": true,
+      "articleIndex": 41
+    },
+    {
+      "text": "杰",
+      "standardPinyin": "jie",
+      "isTypeable": true,
+      "articleIndex": 42
+    },
+    {
+      "text": "地",
+      "standardPinyin": "di",
+      "isTypeable": true,
+      "articleIndex": 43
+    },
+    {
+      "text": "灵",
+      "standardPinyin": "ling",
+      "isTypeable": true,
+      "articleIndex": 44
+    },
+    {
+      "text": "徐",
+      "standardPinyin": "xu",
+      "isTypeable": true,
+      "articleIndex": 45
+    },
+    {
+      "text": "孺",
+      "standardPinyin": "ru",
+      "isTypeable": true,
+      "articleIndex": 46
+    },
+    {
+      "text": "下",
+      "standardPinyin": "xia",
+      "isTypeable": true,
+      "articleIndex": 47
+    },
+    {
+      "text": "陈",
+      "standardPinyin": "chen",
+      "isTypeable": true,
+      "articleIndex": 48
+    },
+    {
+      "text": "蕃",
+      "standardPinyin": "fan",
+      "isTypeable": true,
+      "articleIndex": 49
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 50
+    },
+    {
+      "text": "榻",
+      "standardPinyin": "ta",
+      "isTypeable": true,
+      "articleIndex": 51
+    },
+    {
+      "text": "雄",
+      "standardPinyin": "xiong",
+      "isTypeable": true,
+      "articleIndex": 52
+    },
+    {
+      "text": "州",
+      "standardPinyin": "zhou",
+      "isTypeable": true,
+      "articleIndex": 53
+    },
+    {
+      "text": "雾",
+      "standardPinyin": "wu",
+      "isTypeable": true,
+      "articleIndex": 54
+    },
+    {
+      "text": "列",
+      "standardPinyin": "lie",
+      "isTypeable": true,
+      "articleIndex": 55
+    },
+    {
+      "text": "俊",
+      "standardPinyin": "jun",
+      "isTypeable": true,
+      "articleIndex": 56
+    },
+    {
+      "text": "采",
+      "standardPinyin": "cai",
+      "isTypeable": true,
+      "articleIndex": 57
+    },
+    {
+      "text": "星",
+      "standardPinyin": "xing",
+      "isTypeable": true,
+      "articleIndex": 58
+    },
+    {
+      "text": "驰",
+      "standardPinyin": "chi",
+      "isTypeable": true,
+      "articleIndex": 59
+    },
+    {
+      "text": "台",
+      "standardPinyin": "tai",
+      "isTypeable": true,
+      "articleIndex": 60
+    },
+    {
+      "text": "隍",
+      "standardPinyin": "huang",
+      "isTypeable": true,
+      "articleIndex": 61
+    },
+    {
+      "text": "枕",
+      "standardPinyin": "zhen",
+      "isTypeable": true,
+      "articleIndex": 62
+    },
+    {
+      "text": "夷",
+      "standardPinyin": "yi",
+      "isTypeable": true,
+      "articleIndex": 63
+    },
+    {
+      "text": "夏",
+      "standardPinyin": "xia",
+      "isTypeable": true,
+      "articleIndex": 64
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 65
+    },
+    {
+      "text": "交",
+      "standardPinyin": "jiao",
+      "isTypeable": true,
+      "articleIndex": 66
+    },
+    {
+      "text": "宾",
+      "standardPinyin": "bin",
+      "isTypeable": true,
+      "articleIndex": 67
+    },
+    {
+      "text": "主",
+      "standardPinyin": "zhu",
+      "isTypeable": true,
+      "articleIndex": 68
+    },
+    {
+      "text": "尽",
+      "standardPinyin": "jin",
+      "isTypeable": true,
+      "articleIndex": 69
+    },
+    {
+      "text": "东",
+      "standardPinyin": "dong",
+      "isTypeable": true,
+      "articleIndex": 70
+    },
+    {
+      "text": "南",
+      "standardPinyin": "nan",
+      "isTypeable": true,
+      "articleIndex": 71
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 72
+    },
+    {
+      "text": "美",
+      "standardPinyin": "mei",
+      "isTypeable": true,
+      "articleIndex": 73
+    },
+    {
+      "text": "都",
+      "standardPinyin": "dou",
+      "isTypeable": true,
+      "articleIndex": 74
+    },
+    {
+      "text": "督",
+      "standardPinyin": "du",
+      "isTypeable": true,
+      "articleIndex": 75
+    },
+    {
+      "text": "阎",
+      "standardPinyin": "yan",
+      "isTypeable": true,
+      "articleIndex": 76
+    },
+    {
+      "text": "公",
+      "standardPinyin": "gong",
+      "isTypeable": true,
+      "articleIndex": 77
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 78
+    },
+    {
+      "text": "雅",
+      "standardPinyin": "ya",
+      "isTypeable": true,
+      "articleIndex": 79
+    },
+    {
+      "text": "望",
+      "standardPinyin": "wang",
+      "isTypeable": true,
+      "articleIndex": 80
+    },
+    {
+      "text": "棨",
+      "standardPinyin": "qi",
+      "isTypeable": true,
+      "articleIndex": 81
+    },
+    {
+      "text": "戟",
+      "standardPinyin": "ji",
+      "isTypeable": true,
+      "articleIndex": 82
+    },
+    {
+      "text": "遥",
+      "standardPinyin": "yao",
+      "isTypeable": true,
+      "articleIndex": 83
+    },
+    {
+      "text": "临",
+      "standardPinyin": "lin",
+      "isTypeable": true,
+      "articleIndex": 84
+    },
+    {
+      "text": "宇",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 85
+    },
+    {
+      "text": "文",
+      "standardPinyin": "wen",
+      "isTypeable": true,
+      "articleIndex": 86
+    },
+    {
+      "text": "新",
+      "standardPinyin": "xin",
+      "isTypeable": true,
+      "articleIndex": 87
+    },
+    {
+      "text": "州",
+      "standardPinyin": "zhou",
+      "isTypeable": true,
+      "articleIndex": 88
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 89
+    },
+    {
+      "text": "懿",
+      "standardPinyin": "yi",
+      "isTypeable": true,
+      "articleIndex": 90
+    },
+    {
+      "text": "范",
+      "standardPinyin": "fan",
+      "isTypeable": true,
+      "articleIndex": 91
+    },
+    {
+      "text": "襜",
+      "standardPinyin": "chan",
+      "isTypeable": true,
+      "articleIndex": 92
+    },
+    {
+      "text": "帷",
+      "standardPinyin": "wei",
+      "isTypeable": true,
+      "articleIndex": 93
+    },
+    {
+      "text": "暂",
+      "standardPinyin": "zan",
+      "isTypeable": true,
+      "articleIndex": 94
+    },
+    {
+      "text": "驻",
+      "standardPinyin": "zhu",
+      "isTypeable": true,
+      "articleIndex": 95
+    },
+    {
+      "text": "十",
+      "standardPinyin": "shi",
+      "isTypeable": true,
+      "articleIndex": 96
+    },
+    {
+      "text": "旬",
+      "standardPinyin": "xun",
+      "isTypeable": true,
+      "articleIndex": 97
+    },
+    {
+      "text": "休",
+      "standardPinyin": "xiu",
+      "isTypeable": true,
+      "articleIndex": 98
+    },
+    {
+      "text": "假",
+      "standardPinyin": "jia",
+      "isTypeable": true,
+      "articleIndex": 99
+    },
+    {
+      "text": "胜",
+      "standardPinyin": "sheng",
+      "isTypeable": true,
+      "articleIndex": 100
+    },
+    {
+      "text": "友",
+      "standardPinyin": "you",
+      "isTypeable": true,
+      "articleIndex": 101
+    },
+    {
+      "text": "如",
+      "standardPinyin": "ru",
+      "isTypeable": true,
+      "articleIndex": 102
+    },
+    {
+      "text": "云",
+      "standardPinyin": "yun",
+      "isTypeable": true,
+      "articleIndex": 103
+    },
+    {
+      "text": "千",
+      "standardPinyin": "qian",
+      "isTypeable": true,
+      "articleIndex": 104
+    },
+    {
+      "text": "里",
+      "standardPinyin": "li",
+      "isTypeable": true,
+      "articleIndex": 105
+    },
+    {
+      "text": "逢",
+      "standardPinyin": "feng",
+      "isTypeable": true,
+      "articleIndex": 106
+    },
+    {
+      "text": "迎",
+      "standardPinyin": "ying",
+      "isTypeable": true,
+      "articleIndex": 107
+    },
+    {
+      "text": "高",
+      "standardPinyin": "gao",
+      "isTypeable": true,
+      "articleIndex": 108
+    },
+    {
+      "text": "朋",
+      "standardPinyin": "peng",
+      "isTypeable": true,
+      "articleIndex": 109
+    },
+    {
+      "text": "满",
+      "standardPinyin": "man",
+      "isTypeable": true,
+      "articleIndex": 110
+    },
+    {
+      "text": "座",
+      "standardPinyin": "zuo",
+      "isTypeable": true,
+      "articleIndex": 111
+    },
+    {
+      "text": "腾",
+      "standardPinyin": "teng",
+      "isTypeable": true,
+      "articleIndex": 112
+    },
+    {
+      "text": "蛟",
+      "standardPinyin": "jiao",
+      "isTypeable": true,
+      "articleIndex": 113
+    },
+    {
+      "text": "起",
+      "standardPinyin": "qi",
+      "isTypeable": true,
+      "articleIndex": 114
+    },
+    {
+      "text": "凤",
+      "standardPinyin": "feng",
+      "isTypeable": true,
+      "articleIndex": 115
+    },
+    {
+      "text": "孟",
+      "standardPinyin": "meng",
+      "isTypeable": true,
+      "articleIndex": 116
+    },
+    {
+      "text": "学",
+      "standardPinyin": "xue",
+      "isTypeable": true,
+      "articleIndex": 117
+    },
+    {
+      "text": "士",
+      "standardPinyin": "shi",
+      "isTypeable": true,
+      "articleIndex": 118
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 119
+    },
+    {
+      "text": "词",
+      "standardPinyin": "ci",
+      "isTypeable": true,
+      "articleIndex": 120
+    },
+    {
+      "text": "宗",
+      "standardPinyin": "zong",
+      "isTypeable": true,
+      "articleIndex": 121
+    },
+    {
+      "text": "紫",
+      "standardPinyin": "zi",
+      "isTypeable": true,
+      "articleIndex": 122
+    },
+    {
+      "text": "电",
+      "standardPinyin": "dian",
+      "isTypeable": true,
+      "articleIndex": 123
+    },
+    {
+      "text": "青",
+      "standardPinyin": "qing",
+      "isTypeable": true,
+      "articleIndex": 124
+    },
+    {
+      "text": "霜",
+      "standardPinyin": "shuang",
+      "isTypeable": true,
+      "articleIndex": 125
+    },
+    {
+      "text": "王",
+      "standardPinyin": "wang",
+      "isTypeable": true,
+      "articleIndex": 126
+    },
+    {
+      "text": "将",
+      "standardPinyin": "jiang",
+      "isTypeable": true,
+      "articleIndex": 127
+    },
+    {
+      "text": "军",
+      "standardPinyin": "jun",
+      "isTypeable": true,
+      "articleIndex": 128
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 129
+    },
+    {
+      "text": "武",
+      "standardPinyin": "wu",
+      "isTypeable": true,
+      "articleIndex": 130
+    },
+    {
+      "text": "库",
+      "standardPinyin": "ku",
+      "isTypeable": true,
+      "articleIndex": 131
+    },
+    {
+      "text": "家",
+      "standardPinyin": "jia",
+      "isTypeable": true,
+      "articleIndex": 132
+    },
+    {
+      "text": "君",
+      "standardPinyin": "jun",
+      "isTypeable": true,
+      "articleIndex": 133
+    },
+    {
+      "text": "作",
+      "standardPinyin": "zuo",
+      "isTypeable": true,
+      "articleIndex": 134
+    },
+    {
+      "text": "宰",
+      "standardPinyin": "zai",
+      "isTypeable": true,
+      "articleIndex": 135
+    },
+    {
+      "text": "路",
+      "standardPinyin": "lu",
+      "isTypeable": true,
+      "articleIndex": 136
+    },
+    {
+      "text": "出",
+      "standardPinyin": "chu",
+      "isTypeable": true,
+      "articleIndex": 137
+    },
+    {
+      "text": "名",
+      "standardPinyin": "ming",
+      "isTypeable": true,
+      "articleIndex": 138
+    },
+    {
+      "text": "区",
+      "standardPinyin": "qu",
+      "isTypeable": true,
+      "articleIndex": 139
+    },
+    {
+      "text": "童",
+      "standardPinyin": "tong",
+      "isTypeable": true,
+      "articleIndex": 140
+    },
+    {
+      "text": "子",
+      "standardPinyin": "zi",
+      "isTypeable": true,
+      "articleIndex": 141
+    },
+    {
+      "text": "何",
+      "standardPinyin": "he",
+      "isTypeable": true,
+      "articleIndex": 142
+    },
+    {
+      "text": "知",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 143
+    },
+    {
+      "text": "躬",
+      "standardPinyin": "gong",
+      "isTypeable": true,
+      "articleIndex": 144
+    },
+    {
+      "text": "逢",
+      "standardPinyin": "feng",
+      "isTypeable": true,
+      "articleIndex": 145
+    },
+    {
+      "text": "胜",
+      "standardPinyin": "sheng",
+      "isTypeable": true,
+      "articleIndex": 146
+    },
+    {
+      "text": "饯",
+      "standardPinyin": "jian",
+      "isTypeable": true,
+      "articleIndex": 147
+    },
+    {
+      "text": "时",
+      "standardPinyin": "shi",
+      "isTypeable": true,
+      "articleIndex": 148
+    },
+    {
+      "text": "维",
+      "standardPinyin": "wei",
+      "isTypeable": true,
+      "articleIndex": 149
+    },
+    {
+      "text": "九",
+      "standardPinyin": "jiu",
+      "isTypeable": true,
+      "articleIndex": 150
+    },
+    {
+      "text": "月",
+      "standardPinyin": "yue",
+      "isTypeable": true,
+      "articleIndex": 151
+    },
+    {
+      "text": "序",
+      "standardPinyin": "xu",
+      "isTypeable": true,
+      "articleIndex": 152
+    },
+    {
+      "text": "属",
+      "standardPinyin": "shu",
+      "isTypeable": true,
+      "articleIndex": 153
+    },
+    {
+      "text": "三",
+      "standardPinyin": "san",
+      "isTypeable": true,
+      "articleIndex": 154
+    },
+    {
+      "text": "秋",
+      "standardPinyin": "qiu",
+      "isTypeable": true,
+      "articleIndex": 155
+    },
+    {
+      "text": "潦",
+      "standardPinyin": "lao",
+      "isTypeable": true,
+      "articleIndex": 156
+    },
+    {
+      "text": "水",
+      "standardPinyin": "shui",
+      "isTypeable": true,
+      "articleIndex": 157
+    },
+    {
+      "text": "尽",
+      "standardPinyin": "jin",
+      "isTypeable": true,
+      "articleIndex": 158
+    },
+    {
+      "text": "而",
+      "standardPinyin": "er",
+      "isTypeable": true,
+      "articleIndex": 159
+    },
+    {
+      "text": "寒",
+      "standardPinyin": "han",
+      "isTypeable": true,
+      "articleIndex": 160
+    },
+    {
+      "text": "潭",
+      "standardPinyin": "tan",
+      "isTypeable": true,
+      "articleIndex": 161
+    },
+    {
+      "text": "清",
+      "standardPinyin": "qing",
+      "isTypeable": true,
+      "articleIndex": 162
+    },
+    {
+      "text": "烟",
+      "standardPinyin": "yan",
+      "isTypeable": true,
+      "articleIndex": 163
+    },
+    {
+      "text": "光",
+      "standardPinyin": "guang",
+      "isTypeable": true,
+      "articleIndex": 164
+    },
+    {
+      "text": "凝",
+      "standardPinyin": "ning",
+      "isTypeable": true,
+      "articleIndex": 165
+    },
+    {
+      "text": "而",
+      "standardPinyin": "er",
+      "isTypeable": true,
+      "articleIndex": 166
+    },
+    {
+      "text": "暮",
+      "standardPinyin": "mu",
+      "isTypeable": true,
+      "articleIndex": 167
+    },
+    {
+      "text": "山",
+      "standardPinyin": "shan",
+      "isTypeable": true,
+      "articleIndex": 168
+    },
+    {
+      "text": "紫",
+      "standardPinyin": "zi",
+      "isTypeable": true,
+      "articleIndex": 169
+    },
+    {
+      "text": "俨",
+      "standardPinyin": "yan",
+      "isTypeable": true,
+      "articleIndex": 170
+    },
+    {
+      "text": "骖",
+      "standardPinyin": "can",
+      "isTypeable": true,
+      "articleIndex": 171
+    },
+    {
+      "text": "騑",
+      "standardPinyin": "fei",
+      "isTypeable": true,
+      "articleIndex": 172
+    },
+    {
+      "text": "于",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 173
+    },
+    {
+      "text": "上",
+      "standardPinyin": "shang",
+      "isTypeable": true,
+      "articleIndex": 174
+    },
+    {
+      "text": "路",
+      "standardPinyin": "lu",
+      "isTypeable": true,
+      "articleIndex": 175
+    },
+    {
+      "text": "访",
+      "standardPinyin": "fang",
+      "isTypeable": true,
+      "articleIndex": 176
+    },
+    {
+      "text": "风",
+      "standardPinyin": "feng",
+      "isTypeable": true,
+      "articleIndex": 177
+    },
+    {
+      "text": "景",
+      "standardPinyin": "jing",
+      "isTypeable": true,
+      "articleIndex": 178
+    },
+    {
+      "text": "于",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 179
+    },
+    {
+      "text": "崇",
+      "standardPinyin": "chong",
+      "isTypeable": true,
+      "articleIndex": 180
+    },
+    {
+      "text": "阿",
+      "standardPinyin": "a",
+      "isTypeable": true,
+      "articleIndex": 181
+    },
+    {
+      "text": "临",
+      "standardPinyin": "lin",
+      "isTypeable": true,
+      "articleIndex": 182
+    },
+    {
+      "text": "帝",
+      "standardPinyin": "di",
+      "isTypeable": true,
+      "articleIndex": 183
+    },
+    {
+      "text": "子",
+      "standardPinyin": "zi",
+      "isTypeable": true,
+      "articleIndex": 184
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 185
+    },
+    {
+      "text": "长",
+      "standardPinyin": "zhang",
+      "isTypeable": true,
+      "articleIndex": 186
+    },
+    {
+      "text": "洲",
+      "standardPinyin": "zhou",
+      "isTypeable": true,
+      "articleIndex": 187
+    },
+    {
+      "text": "得",
+      "standardPinyin": "de",
+      "isTypeable": true,
+      "articleIndex": 188
+    },
+    {
+      "text": "天",
+      "standardPinyin": "tian",
+      "isTypeable": true,
+      "articleIndex": 189
+    },
+    {
+      "text": "人",
+      "standardPinyin": "ren",
+      "isTypeable": true,
+      "articleIndex": 190
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 191
+    },
+    {
+      "text": "旧",
+      "standardPinyin": "jiu",
+      "isTypeable": true,
+      "articleIndex": 192
+    },
+    {
+      "text": "馆",
+      "standardPinyin": "guan",
+      "isTypeable": true,
+      "articleIndex": 193
+    },
+    {
+      "text": "层",
+      "standardPinyin": "ceng",
+      "isTypeable": true,
+      "articleIndex": 194
+    },
+    {
+      "text": "峦",
+      "standardPinyin": "luan",
+      "isTypeable": true,
+      "articleIndex": 195
+    },
+    {
+      "text": "耸",
+      "standardPinyin": "song",
+      "isTypeable": true,
+      "articleIndex": 196
+    },
+    {
+      "text": "翠",
+      "standardPinyin": "cui",
+      "isTypeable": true,
+      "articleIndex": 197
+    },
+    {
+      "text": "上",
+      "standardPinyin": "shang",
+      "isTypeable": true,
+      "articleIndex": 198
+    },
+    {
+      "text": "出",
+      "standardPinyin": "chu",
+      "isTypeable": true,
+      "articleIndex": 199
+    },
+    {
+      "text": "重",
+      "standardPinyin": "zhong",
+      "isTypeable": true,
+      "articleIndex": 200
+    },
+    {
+      "text": "霄",
+      "standardPinyin": "xiao",
+      "isTypeable": true,
+      "articleIndex": 201
+    },
+    {
+      "text": "飞",
+      "standardPinyin": "fei",
+      "isTypeable": true,
+      "articleIndex": 202
+    },
+    {
+      "text": "阁",
+      "standardPinyin": "ge",
+      "isTypeable": true,
+      "articleIndex": 203
+    },
+    {
+      "text": "流",
+      "standardPinyin": "liu",
+      "isTypeable": true,
+      "articleIndex": 204
+    },
+    {
+      "text": "丹",
+      "standardPinyin": "dan",
+      "isTypeable": true,
+      "articleIndex": 205
+    },
+    {
+      "text": "下",
+      "standardPinyin": "xia",
+      "isTypeable": true,
+      "articleIndex": 206
+    },
+    {
+      "text": "临",
+      "standardPinyin": "lin",
+      "isTypeable": true,
+      "articleIndex": 207
+    },
+    {
+      "text": "无",
+      "standardPinyin": "wu",
+      "isTypeable": true,
+      "articleIndex": 208
+    },
+    {
+      "text": "地",
+      "standardPinyin": "di",
+      "isTypeable": true,
+      "articleIndex": 209
+    },
+    {
+      "text": "鹤",
+      "standardPinyin": "he",
+      "isTypeable": true,
+      "articleIndex": 210
+    },
+    {
+      "text": "汀",
+      "standardPinyin": "ting",
+      "isTypeable": true,
+      "articleIndex": 211
+    },
+    {
+      "text": "凫",
+      "standardPinyin": "fu",
+      "isTypeable": true,
+      "articleIndex": 212
+    },
+    {
+      "text": "渚",
+      "standardPinyin": "zhu",
+      "isTypeable": true,
+      "articleIndex": 213
+    },
+    {
+      "text": "穷",
+      "standardPinyin": "qiong",
+      "isTypeable": true,
+      "articleIndex": 214
+    },
+    {
+      "text": "岛",
+      "standardPinyin": "dao",
+      "isTypeable": true,
+      "articleIndex": 215
+    },
+    {
+      "text": "屿",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 216
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 217
+    },
+    {
+      "text": "萦",
+      "standardPinyin": "ying",
+      "isTypeable": true,
+      "articleIndex": 218
+    },
+    {
+      "text": "回",
+      "standardPinyin": "hui",
+      "isTypeable": true,
+      "articleIndex": 219
+    },
+    {
+      "text": "桂",
+      "standardPinyin": "gui",
+      "isTypeable": true,
+      "articleIndex": 220
+    },
+    {
+      "text": "殿",
+      "standardPinyin": "dian",
+      "isTypeable": true,
+      "articleIndex": 221
+    },
+    {
+      "text": "兰",
+      "standardPinyin": "lan",
+      "isTypeable": true,
+      "articleIndex": 222
+    },
+    {
+      "text": "宫",
+      "standardPinyin": "gong",
+      "isTypeable": true,
+      "articleIndex": 223
+    },
+    {
+      "text": "即",
+      "standardPinyin": "ji",
+      "isTypeable": true,
+      "articleIndex": 224
+    },
+    {
+      "text": "冈",
+      "standardPinyin": "gang",
+      "isTypeable": true,
+      "articleIndex": 225
+    },
+    {
+      "text": "峦",
+      "standardPinyin": "luan",
+      "isTypeable": true,
+      "articleIndex": 226
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 227
+    },
+    {
+      "text": "体",
+      "standardPinyin": "ti",
+      "isTypeable": true,
+      "articleIndex": 228
+    },
+    {
+      "text": "势",
+      "standardPinyin": "shi",
+      "isTypeable": true,
+      "articleIndex": 229
+    },
+    {
+      "text": "披",
+      "standardPinyin": "pi",
+      "isTypeable": true,
+      "articleIndex": 230
+    },
+    {
+      "text": "绣",
+      "standardPinyin": "xiu",
+      "isTypeable": true,
+      "articleIndex": 231
+    },
+    {
+      "text": "闼",
+      "standardPinyin": "ta",
+      "isTypeable": true,
+      "articleIndex": 232
+    },
+    {
+      "text": "俯",
+      "standardPinyin": "fu",
+      "isTypeable": true,
+      "articleIndex": 233
+    },
+    {
+      "text": "雕",
+      "standardPinyin": "diao",
+      "isTypeable": true,
+      "articleIndex": 234
+    },
+    {
+      "text": "甍",
+      "standardPinyin": "meng",
+      "isTypeable": true,
+      "articleIndex": 235
+    },
+    {
+      "text": "山",
+      "standardPinyin": "shan",
+      "isTypeable": true,
+      "articleIndex": 236
+    },
+    {
+      "text": "原",
+      "standardPinyin": "yuan",
+      "isTypeable": true,
+      "articleIndex": 237
+    },
+    {
+      "text": "旷",
+      "standardPinyin": "kuang",
+      "isTypeable": true,
+      "articleIndex": 238
+    },
+    {
+      "text": "其",
+      "standardPinyin": "qi",
+      "isTypeable": true,
+      "articleIndex": 239
+    },
+    {
+      "text": "盈",
+      "standardPinyin": "ying",
+      "isTypeable": true,
+      "articleIndex": 240
+    },
+    {
+      "text": "视",
+      "standardPinyin": "shi",
+      "isTypeable": true,
+      "articleIndex": 241
+    },
+    {
+      "text": "川",
+      "standardPinyin": "chuan",
+      "isTypeable": true,
+      "articleIndex": 242
+    },
+    {
+      "text": "泽",
+      "standardPinyin": "ze",
+      "isTypeable": true,
+      "articleIndex": 243
+    },
+    {
+      "text": "纡",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 244
+    },
+    {
+      "text": "其",
+      "standardPinyin": "qi",
+      "isTypeable": true,
+      "articleIndex": 245
+    },
+    {
+      "text": "骇",
+      "standardPinyin": "hai",
+      "isTypeable": true,
+      "articleIndex": 246
+    },
+    {
+      "text": "瞩",
+      "standardPinyin": "zhu",
+      "isTypeable": true,
+      "articleIndex": 247
+    },
+    {
+      "text": "闾",
+      "standardPinyin": "lv",
+      "isTypeable": true,
+      "articleIndex": 248
+    },
+    {
+      "text": "阎",
+      "standardPinyin": "yan",
+      "isTypeable": true,
+      "articleIndex": 249
+    },
+    {
+      "text": "扑",
+      "standardPinyin": "pu",
+      "isTypeable": true,
+      "articleIndex": 250
+    },
+    {
+      "text": "地",
+      "standardPinyin": "di",
+      "isTypeable": true,
+      "articleIndex": 251
+    },
+    {
+      "text": "钟",
+      "standardPinyin": "zhong",
+      "isTypeable": true,
+      "articleIndex": 252
+    },
+    {
+      "text": "鸣",
+      "standardPinyin": "ming",
+      "isTypeable": true,
+      "articleIndex": 253
+    },
+    {
+      "text": "鼎",
+      "standardPinyin": "ding",
+      "isTypeable": true,
+      "articleIndex": 254
+    },
+    {
+      "text": "食",
+      "standardPinyin": "shi",
+      "isTypeable": true,
+      "articleIndex": 255
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 256
+    },
+    {
+      "text": "家",
+      "standardPinyin": "jia",
+      "isTypeable": true,
+      "articleIndex": 257
+    },
+    {
+      "text": "舸",
+      "standardPinyin": "ge",
+      "isTypeable": true,
+      "articleIndex": 258
+    },
+    {
+      "text": "舰",
+      "standardPinyin": "jian",
+      "isTypeable": true,
+      "articleIndex": 259
+    },
+    {
+      "text": "迷",
+      "standardPinyin": "mi",
+      "isTypeable": true,
+      "articleIndex": 260
+    },
+    {
+      "text": "津",
+      "standardPinyin": "jin",
+      "isTypeable": true,
+      "articleIndex": 261
+    },
+    {
+      "text": "青",
+      "standardPinyin": "qing",
+      "isTypeable": true,
+      "articleIndex": 262
+    },
+    {
+      "text": "雀",
+      "standardPinyin": "que",
+      "isTypeable": true,
+      "articleIndex": 263
+    },
+    {
+      "text": "黄",
+      "standardPinyin": "huang",
+      "isTypeable": true,
+      "articleIndex": 264
+    },
+    {
+      "text": "龙",
+      "standardPinyin": "long",
+      "isTypeable": true,
+      "articleIndex": 265
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 266
+    },
+    {
+      "text": "舳",
+      "standardPinyin": "zhu",
+      "isTypeable": true,
+      "articleIndex": 267
+    },
+    {
+      "text": "云",
+      "standardPinyin": "yun",
+      "isTypeable": true,
+      "articleIndex": 268
+    },
+    {
+      "text": "销",
+      "standardPinyin": "xiao",
+      "isTypeable": true,
+      "articleIndex": 269
+    },
+    {
+      "text": "雨",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 270
+    },
+    {
+      "text": "霁",
+      "standardPinyin": "ji",
+      "isTypeable": true,
+      "articleIndex": 271
+    },
+    {
+      "text": "彩",
+      "standardPinyin": "cai",
+      "isTypeable": true,
+      "articleIndex": 272
+    },
+    {
+      "text": "彻",
+      "standardPinyin": "che",
+      "isTypeable": true,
+      "articleIndex": 273
+    },
+    {
+      "text": "区",
+      "standardPinyin": "qu",
+      "isTypeable": true,
+      "articleIndex": 274
+    },
+    {
+      "text": "明",
+      "standardPinyin": "ming",
+      "isTypeable": true,
+      "articleIndex": 275
+    },
+    {
+      "text": "落",
+      "standardPinyin": "luo",
+      "isTypeable": true,
+      "articleIndex": 276
+    },
+    {
+      "text": "霞",
+      "standardPinyin": "xia",
+      "isTypeable": true,
+      "articleIndex": 277
+    },
+    {
+      "text": "与",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 278
+    },
+    {
+      "text": "孤",
+      "standardPinyin": "gu",
+      "isTypeable": true,
+      "articleIndex": 279
+    },
+    {
+      "text": "鹜",
+      "standardPinyin": "wu",
+      "isTypeable": true,
+      "articleIndex": 280
+    },
+    {
+      "text": "齐",
+      "standardPinyin": "qi",
+      "isTypeable": true,
+      "articleIndex": 281
+    },
+    {
+      "text": "飞",
+      "standardPinyin": "fei",
+      "isTypeable": true,
+      "articleIndex": 282
+    },
+    {
+      "text": "秋",
+      "standardPinyin": "qiu",
+      "isTypeable": true,
+      "articleIndex": 283
+    },
+    {
+      "text": "水",
+      "standardPinyin": "shui",
+      "isTypeable": true,
+      "articleIndex": 284
+    },
+    {
+      "text": "共",
+      "standardPinyin": "gong",
+      "isTypeable": true,
+      "articleIndex": 285
+    },
+    {
+      "text": "长",
+      "standardPinyin": "zhang",
+      "isTypeable": true,
+      "articleIndex": 286
+    },
+    {
+      "text": "天",
+      "standardPinyin": "tian",
+      "isTypeable": true,
+      "articleIndex": 287
+    },
+    {
+      "text": "一",
+      "standardPinyin": "yi",
+      "isTypeable": true,
+      "articleIndex": 288
+    },
+    {
+      "text": "色",
+      "standardPinyin": "se",
+      "isTypeable": true,
+      "articleIndex": 289
+    },
+    {
+      "text": "渔",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 290
+    },
+    {
+      "text": "舟",
+      "standardPinyin": "zhou",
+      "isTypeable": true,
+      "articleIndex": 291
+    },
+    {
+      "text": "唱",
+      "standardPinyin": "chang",
+      "isTypeable": true,
+      "articleIndex": 292
+    },
+    {
+      "text": "晚",
+      "standardPinyin": "wan",
+      "isTypeable": true,
+      "articleIndex": 293
+    },
+    {
+      "text": "响",
+      "standardPinyin": "xiang",
+      "isTypeable": true,
+      "articleIndex": 294
+    },
+    {
+      "text": "穷",
+      "standardPinyin": "qiong",
+      "isTypeable": true,
+      "articleIndex": 295
+    },
+    {
+      "text": "彭",
+      "standardPinyin": "peng",
+      "isTypeable": true,
+      "articleIndex": 296
+    },
+    {
+      "text": "蠡",
+      "standardPinyin": "li",
+      "isTypeable": true,
+      "articleIndex": 297
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 298
+    },
+    {
+      "text": "滨",
+      "standardPinyin": "bin",
+      "isTypeable": true,
+      "articleIndex": 299
+    },
+    {
+      "text": "雁",
+      "standardPinyin": "yan",
+      "isTypeable": true,
+      "articleIndex": 300
+    },
+    {
+      "text": "阵",
+      "standardPinyin": "zhen",
+      "isTypeable": true,
+      "articleIndex": 301
+    },
+    {
+      "text": "惊",
+      "standardPinyin": "jing",
+      "isTypeable": true,
+      "articleIndex": 302
+    },
+    {
+      "text": "寒",
+      "standardPinyin": "han",
+      "isTypeable": true,
+      "articleIndex": 303
+    },
+    {
+      "text": "声",
+      "standardPinyin": "sheng",
+      "isTypeable": true,
+      "articleIndex": 304
+    },
+    {
+      "text": "断",
+      "standardPinyin": "duan",
+      "isTypeable": true,
+      "articleIndex": 305
+    },
+    {
+      "text": "衡",
+      "standardPinyin": "heng",
+      "isTypeable": true,
+      "articleIndex": 306
+    },
+    {
+      "text": "阳",
+      "standardPinyin": "yang",
+      "isTypeable": true,
+      "articleIndex": 307
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 308
+    },
+    {
+      "text": "浦",
+      "standardPinyin": "pu",
+      "isTypeable": true,
+      "articleIndex": 309
+    },
+    {
+      "text": "遥",
+      "standardPinyin": "yao",
+      "isTypeable": true,
+      "articleIndex": 310
+    },
+    {
+      "text": "襟",
+      "standardPinyin": "jin",
+      "isTypeable": true,
+      "articleIndex": 311
+    },
+    {
+      "text": "甫",
+      "standardPinyin": "fu",
+      "isTypeable": true,
+      "articleIndex": 312
+    },
+    {
+      "text": "畅",
+      "standardPinyin": "chang",
+      "isTypeable": true,
+      "articleIndex": 313
+    },
+    {
+      "text": "逸",
+      "standardPinyin": "yi",
+      "isTypeable": true,
+      "articleIndex": 314
+    },
+    {
+      "text": "兴",
+      "standardPinyin": "xing",
+      "isTypeable": true,
+      "articleIndex": 315
+    },
+    {
+      "text": "遄",
+      "standardPinyin": "chuan",
+      "isTypeable": true,
+      "articleIndex": 316
+    },
+    {
+      "text": "飞",
+      "standardPinyin": "fei",
+      "isTypeable": true,
+      "articleIndex": 317
+    },
+    {
+      "text": "爽",
+      "standardPinyin": "shuang",
+      "isTypeable": true,
+      "articleIndex": 318
+    },
+    {
+      "text": "籁",
+      "standardPinyin": "lai",
+      "isTypeable": true,
+      "articleIndex": 319
+    },
+    {
+      "text": "发",
+      "standardPinyin": "fa",
+      "isTypeable": true,
+      "articleIndex": 320
+    },
+    {
+      "text": "而",
+      "standardPinyin": "er",
+      "isTypeable": true,
+      "articleIndex": 321
+    },
+    {
+      "text": "清",
+      "standardPinyin": "qing",
+      "isTypeable": true,
+      "articleIndex": 322
+    },
+    {
+      "text": "风",
+      "standardPinyin": "feng",
+      "isTypeable": true,
+      "articleIndex": 323
+    },
+    {
+      "text": "生",
+      "standardPinyin": "sheng",
+      "isTypeable": true,
+      "articleIndex": 324
+    },
+    {
+      "text": "纤",
+      "standardPinyin": "xian",
+      "isTypeable": true,
+      "articleIndex": 325
+    },
+    {
+      "text": "歌",
+      "standardPinyin": "ge",
+      "isTypeable": true,
+      "articleIndex": 326
+    },
+    {
+      "text": "凝",
+      "standardPinyin": "ning",
+      "isTypeable": true,
+      "articleIndex": 327
+    },
+    {
+      "text": "而",
+      "standardPinyin": "er",
+      "isTypeable": true,
+      "articleIndex": 328
+    },
+    {
+      "text": "白",
+      "standardPinyin": "bai",
+      "isTypeable": true,
+      "articleIndex": 329
+    },
+    {
+      "text": "云",
+      "standardPinyin": "yun",
+      "isTypeable": true,
+      "articleIndex": 330
+    },
+    {
+      "text": "遏",
+      "standardPinyin": "e",
+      "isTypeable": true,
+      "articleIndex": 331
+    },
+    {
+      "text": "睢",
+      "standardPinyin": "sui",
+      "isTypeable": true,
+      "articleIndex": 332
+    },
+    {
+      "text": "园",
+      "standardPinyin": "yuan",
+      "isTypeable": true,
+      "articleIndex": 333
+    },
+    {
+      "text": "绿",
+      "standardPinyin": "lv",
+      "isTypeable": true,
+      "articleIndex": 334
+    },
+    {
+      "text": "竹",
+      "standardPinyin": "zhu",
+      "isTypeable": true,
+      "articleIndex": 335
+    },
+    {
+      "text": "气",
+      "standardPinyin": "qi",
+      "isTypeable": true,
+      "articleIndex": 336
+    },
+    {
+      "text": "凌",
+      "standardPinyin": "ling",
+      "isTypeable": true,
+      "articleIndex": 337
+    },
+    {
+      "text": "彭",
+      "standardPinyin": "peng",
+      "isTypeable": true,
+      "articleIndex": 338
+    },
+    {
+      "text": "泽",
+      "standardPinyin": "ze",
+      "isTypeable": true,
+      "articleIndex": 339
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 340
+    },
+    {
+      "text": "樽",
+      "standardPinyin": "zun",
+      "isTypeable": true,
+      "articleIndex": 341
+    },
+    {
+      "text": "邺",
+      "standardPinyin": "ye",
+      "isTypeable": true,
+      "articleIndex": 342
+    },
+    {
+      "text": "水",
+      "standardPinyin": "shui",
+      "isTypeable": true,
+      "articleIndex": 343
+    },
+    {
+      "text": "朱",
+      "standardPinyin": "zhu",
+      "isTypeable": true,
+      "articleIndex": 344
+    },
+    {
+      "text": "华",
+      "standardPinyin": "hua",
+      "isTypeable": true,
+      "articleIndex": 345
+    },
+    {
+      "text": "光",
+      "standardPinyin": "guang",
+      "isTypeable": true,
+      "articleIndex": 346
+    },
+    {
+      "text": "照",
+      "standardPinyin": "zhao",
+      "isTypeable": true,
+      "articleIndex": 347
+    },
+    {
+      "text": "临",
+      "standardPinyin": "lin",
+      "isTypeable": true,
+      "articleIndex": 348
+    },
+    {
+      "text": "川",
+      "standardPinyin": "chuan",
+      "isTypeable": true,
+      "articleIndex": 349
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 350
+    },
+    {
+      "text": "笔",
+      "standardPinyin": "bi",
+      "isTypeable": true,
+      "articleIndex": 351
+    },
+    {
+      "text": "四",
+      "standardPinyin": "si",
+      "isTypeable": true,
+      "articleIndex": 352
+    },
+    {
+      "text": "美",
+      "standardPinyin": "mei",
+      "isTypeable": true,
+      "articleIndex": 353
+    },
+    {
+      "text": "具",
+      "standardPinyin": "ju",
+      "isTypeable": true,
+      "articleIndex": 354
+    },
+    {
+      "text": "二",
+      "standardPinyin": "er",
+      "isTypeable": true,
+      "articleIndex": 355
+    },
+    {
+      "text": "难",
+      "standardPinyin": "nan",
+      "isTypeable": true,
+      "articleIndex": 356
+    },
+    {
+      "text": "并",
+      "standardPinyin": "bing",
+      "isTypeable": true,
+      "articleIndex": 357
+    },
+    {
+      "text": "穷",
+      "standardPinyin": "qiong",
+      "isTypeable": true,
+      "articleIndex": 358
+    },
+    {
+      "text": "睇",
+      "standardPinyin": "di",
+      "isTypeable": true,
+      "articleIndex": 359
+    },
+    {
+      "text": "眄",
+      "standardPinyin": "mian",
+      "isTypeable": true,
+      "articleIndex": 360
+    },
+    {
+      "text": "于",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 361
+    },
+    {
+      "text": "中",
+      "standardPinyin": "zhong",
+      "isTypeable": true,
+      "articleIndex": 362
+    },
+    {
+      "text": "天",
+      "standardPinyin": "tian",
+      "isTypeable": true,
+      "articleIndex": 363
+    },
+    {
+      "text": "极",
+      "standardPinyin": "ji",
+      "isTypeable": true,
+      "articleIndex": 364
+    },
+    {
+      "text": "娱",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 365
+    },
+    {
+      "text": "游",
+      "standardPinyin": "you",
+      "isTypeable": true,
+      "articleIndex": 366
+    },
+    {
+      "text": "于",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 367
+    },
+    {
+      "text": "暇",
+      "standardPinyin": "xia",
+      "isTypeable": true,
+      "articleIndex": 368
+    },
+    {
+      "text": "日",
+      "standardPinyin": "ri",
+      "isTypeable": true,
+      "articleIndex": 369
+    },
+    {
+      "text": "天",
+      "standardPinyin": "tian",
+      "isTypeable": true,
+      "articleIndex": 370
+    },
+    {
+      "text": "高",
+      "standardPinyin": "gao",
+      "isTypeable": true,
+      "articleIndex": 371
+    },
+    {
+      "text": "地",
+      "standardPinyin": "di",
+      "isTypeable": true,
+      "articleIndex": 372
+    },
+    {
+      "text": "迥",
+      "standardPinyin": "jiong",
+      "isTypeable": true,
+      "articleIndex": 373
+    },
+    {
+      "text": "觉",
+      "standardPinyin": "jue",
+      "isTypeable": true,
+      "articleIndex": 374
+    },
+    {
+      "text": "宇",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 375
+    },
+    {
+      "text": "宙",
+      "standardPinyin": "zhou",
+      "isTypeable": true,
+      "articleIndex": 376
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 377
+    },
+    {
+      "text": "无",
+      "standardPinyin": "wu",
+      "isTypeable": true,
+      "articleIndex": 378
+    },
+    {
+      "text": "穷",
+      "standardPinyin": "qiong",
+      "isTypeable": true,
+      "articleIndex": 379
+    },
+    {
+      "text": "兴",
+      "standardPinyin": "xing",
+      "isTypeable": true,
+      "articleIndex": 380
+    },
+    {
+      "text": "尽",
+      "standardPinyin": "jin",
+      "isTypeable": true,
+      "articleIndex": 381
+    },
+    {
+      "text": "悲",
+      "standardPinyin": "bei",
+      "isTypeable": true,
+      "articleIndex": 382
+    },
+    {
+      "text": "来",
+      "standardPinyin": "lai",
+      "isTypeable": true,
+      "articleIndex": 383
+    },
+    {
+      "text": "识",
+      "standardPinyin": "shi",
+      "isTypeable": true,
+      "articleIndex": 384
+    },
+    {
+      "text": "盈",
+      "standardPinyin": "ying",
+      "isTypeable": true,
+      "articleIndex": 385
+    },
+    {
+      "text": "虚",
+      "standardPinyin": "xu",
+      "isTypeable": true,
+      "articleIndex": 386
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 387
+    },
+    {
+      "text": "有",
+      "standardPinyin": "you",
+      "isTypeable": true,
+      "articleIndex": 388
+    },
+    {
+      "text": "数",
+      "standardPinyin": "shu",
+      "isTypeable": true,
+      "articleIndex": 389
+    },
+    {
+      "text": "望",
+      "standardPinyin": "wang",
+      "isTypeable": true,
+      "articleIndex": 390
+    },
+    {
+      "text": "长",
+      "standardPinyin": "zhang",
+      "isTypeable": true,
+      "articleIndex": 391
+    },
+    {
+      "text": "安",
+      "standardPinyin": "an",
+      "isTypeable": true,
+      "articleIndex": 392
+    },
+    {
+      "text": "于",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 393
+    },
+    {
+      "text": "日",
+      "standardPinyin": "ri",
+      "isTypeable": true,
+      "articleIndex": 394
+    },
+    {
+      "text": "下",
+      "standardPinyin": "xia",
+      "isTypeable": true,
+      "articleIndex": 395
+    },
+    {
+      "text": "目",
+      "standardPinyin": "mu",
+      "isTypeable": true,
+      "articleIndex": 396
+    },
+    {
+      "text": "吴",
+      "standardPinyin": "wu",
+      "isTypeable": true,
+      "articleIndex": 397
+    },
+    {
+      "text": "会",
+      "standardPinyin": "hui",
+      "isTypeable": true,
+      "articleIndex": 398
+    },
+    {
+      "text": "于",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 399
+    },
+    {
+      "text": "云",
+      "standardPinyin": "yun",
+      "isTypeable": true,
+      "articleIndex": 400
+    },
+    {
+      "text": "间",
+      "standardPinyin": "jian",
+      "isTypeable": true,
+      "articleIndex": 401
+    },
+    {
+      "text": "地",
+      "standardPinyin": "di",
+      "isTypeable": true,
+      "articleIndex": 402
+    },
+    {
+      "text": "势",
+      "standardPinyin": "shi",
+      "isTypeable": true,
+      "articleIndex": 403
+    },
+    {
+      "text": "极",
+      "standardPinyin": "ji",
+      "isTypeable": true,
+      "articleIndex": 404
+    },
+    {
+      "text": "而",
+      "standardPinyin": "er",
+      "isTypeable": true,
+      "articleIndex": 405
+    },
+    {
+      "text": "南",
+      "standardPinyin": "nan",
+      "isTypeable": true,
+      "articleIndex": 406
+    },
+    {
+      "text": "溟",
+      "standardPinyin": "ming",
+      "isTypeable": true,
+      "articleIndex": 407
+    },
+    {
+      "text": "深",
+      "standardPinyin": "shen",
+      "isTypeable": true,
+      "articleIndex": 408
+    },
+    {
+      "text": "天",
+      "standardPinyin": "tian",
+      "isTypeable": true,
+      "articleIndex": 409
+    },
+    {
+      "text": "柱",
+      "standardPinyin": "zhu",
+      "isTypeable": true,
+      "articleIndex": 410
+    },
+    {
+      "text": "高",
+      "standardPinyin": "gao",
+      "isTypeable": true,
+      "articleIndex": 411
+    },
+    {
+      "text": "而",
+      "standardPinyin": "er",
+      "isTypeable": true,
+      "articleIndex": 412
+    },
+    {
+      "text": "北",
+      "standardPinyin": "bei",
+      "isTypeable": true,
+      "articleIndex": 413
+    },
+    {
+      "text": "辰",
+      "standardPinyin": "chen",
+      "isTypeable": true,
+      "articleIndex": 414
+    },
+    {
+      "text": "远",
+      "standardPinyin": "yuan",
+      "isTypeable": true,
+      "articleIndex": 415
+    },
+    {
+      "text": "关",
+      "standardPinyin": "guan",
+      "isTypeable": true,
+      "articleIndex": 416
+    },
+    {
+      "text": "山",
+      "standardPinyin": "shan",
+      "isTypeable": true,
+      "articleIndex": 417
+    },
+    {
+      "text": "难",
+      "standardPinyin": "nan",
+      "isTypeable": true,
+      "articleIndex": 418
+    },
+    {
+      "text": "越",
+      "standardPinyin": "yue",
+      "isTypeable": true,
+      "articleIndex": 419
+    },
+    {
+      "text": "谁",
+      "standardPinyin": "shui",
+      "isTypeable": true,
+      "articleIndex": 420
+    },
+    {
+      "text": "悲",
+      "standardPinyin": "bei",
+      "isTypeable": true,
+      "articleIndex": 421
+    },
+    {
+      "text": "失",
+      "standardPinyin": "shi",
+      "isTypeable": true,
+      "articleIndex": 422
+    },
+    {
+      "text": "路",
+      "standardPinyin": "lu",
+      "isTypeable": true,
+      "articleIndex": 423
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 424
+    },
+    {
+      "text": "人",
+      "standardPinyin": "ren",
+      "isTypeable": true,
+      "articleIndex": 425
+    },
+    {
+      "text": "萍",
+      "standardPinyin": "ping",
+      "isTypeable": true,
+      "articleIndex": 426
+    },
+    {
+      "text": "水",
+      "standardPinyin": "shui",
+      "isTypeable": true,
+      "articleIndex": 427
+    },
+    {
+      "text": "相",
+      "standardPinyin": "xiang",
+      "isTypeable": true,
+      "articleIndex": 428
+    },
+    {
+      "text": "逢",
+      "standardPinyin": "feng",
+      "isTypeable": true,
+      "articleIndex": 429
+    },
+    {
+      "text": "尽",
+      "standardPinyin": "jin",
+      "isTypeable": true,
+      "articleIndex": 430
+    },
+    {
+      "text": "是",
+      "standardPinyin": "shi",
+      "isTypeable": true,
+      "articleIndex": 431
+    },
+    {
+      "text": "他",
+      "standardPinyin": "ta",
+      "isTypeable": true,
+      "articleIndex": 432
+    },
+    {
+      "text": "乡",
+      "standardPinyin": "xiang",
+      "isTypeable": true,
+      "articleIndex": 433
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 434
+    },
+    {
+      "text": "客",
+      "standardPinyin": "ke",
+      "isTypeable": true,
+      "articleIndex": 435
+    },
+    {
+      "text": "怀",
+      "standardPinyin": "huai",
+      "isTypeable": true,
+      "articleIndex": 436
+    },
+    {
+      "text": "帝",
+      "standardPinyin": "di",
+      "isTypeable": true,
+      "articleIndex": 437
+    },
+    {
+      "text": "阍",
+      "standardPinyin": "hun",
+      "isTypeable": true,
+      "articleIndex": 438
+    },
+    {
+      "text": "而",
+      "standardPinyin": "er",
+      "isTypeable": true,
+      "articleIndex": 439
+    },
+    {
+      "text": "不",
+      "standardPinyin": "bu",
+      "isTypeable": true,
+      "articleIndex": 440
+    },
+    {
+      "text": "见",
+      "standardPinyin": "jian",
+      "isTypeable": true,
+      "articleIndex": 441
+    },
+    {
+      "text": "奉",
+      "standardPinyin": "feng",
+      "isTypeable": true,
+      "articleIndex": 442
+    },
+    {
+      "text": "宣",
+      "standardPinyin": "xuan",
+      "isTypeable": true,
+      "articleIndex": 443
+    },
+    {
+      "text": "室",
+      "standardPinyin": "shi",
+      "isTypeable": true,
+      "articleIndex": 444
+    },
+    {
+      "text": "以",
+      "standardPinyin": "yi",
+      "isTypeable": true,
+      "articleIndex": 445
+    },
+    {
+      "text": "何",
+      "standardPinyin": "he",
+      "isTypeable": true,
+      "articleIndex": 446
+    },
+    {
+      "text": "年",
+      "standardPinyin": "nian",
+      "isTypeable": true,
+      "articleIndex": 447
+    },
+    {
+      "text": "嗟",
+      "standardPinyin": "jie",
+      "isTypeable": true,
+      "articleIndex": 448
+    },
+    {
+      "text": "乎",
+      "standardPinyin": "hu",
+      "isTypeable": true,
+      "articleIndex": 449
+    },
+    {
+      "text": "时",
+      "standardPinyin": "shi",
+      "isTypeable": true,
+      "articleIndex": 450
+    },
+    {
+      "text": "运",
+      "standardPinyin": "yun",
+      "isTypeable": true,
+      "articleIndex": 451
+    },
+    {
+      "text": "不",
+      "standardPinyin": "bu",
+      "isTypeable": true,
+      "articleIndex": 452
+    },
+    {
+      "text": "齐",
+      "standardPinyin": "qi",
+      "isTypeable": true,
+      "articleIndex": 453
+    },
+    {
+      "text": "命",
+      "standardPinyin": "ming",
+      "isTypeable": true,
+      "articleIndex": 454
+    },
+    {
+      "text": "途",
+      "standardPinyin": "tu",
+      "isTypeable": true,
+      "articleIndex": 455
+    },
+    {
+      "text": "多",
+      "standardPinyin": "duo",
+      "isTypeable": true,
+      "articleIndex": 456
+    },
+    {
+      "text": "舛",
+      "standardPinyin": "chuan",
+      "isTypeable": true,
+      "articleIndex": 457
+    },
+    {
+      "text": "冯",
+      "standardPinyin": "feng",
+      "isTypeable": true,
+      "articleIndex": 458
+    },
+    {
+      "text": "唐",
+      "standardPinyin": "tang",
+      "isTypeable": true,
+      "articleIndex": 459
+    },
+    {
+      "text": "易",
+      "standardPinyin": "yi",
+      "isTypeable": true,
+      "articleIndex": 460
+    },
+    {
+      "text": "老",
+      "standardPinyin": "lao",
+      "isTypeable": true,
+      "articleIndex": 461
+    },
+    {
+      "text": "李",
+      "standardPinyin": "li",
+      "isTypeable": true,
+      "articleIndex": 462
+    },
+    {
+      "text": "广",
+      "standardPinyin": "guang",
+      "isTypeable": true,
+      "articleIndex": 463
+    },
+    {
+      "text": "难",
+      "standardPinyin": "nan",
+      "isTypeable": true,
+      "articleIndex": 464
+    },
+    {
+      "text": "封",
+      "standardPinyin": "feng",
+      "isTypeable": true,
+      "articleIndex": 465
+    },
+    {
+      "text": "屈",
+      "standardPinyin": "qu",
+      "isTypeable": true,
+      "articleIndex": 466
+    },
+    {
+      "text": "贾",
+      "standardPinyin": "jia",
+      "isTypeable": true,
+      "articleIndex": 467
+    },
+    {
+      "text": "谊",
+      "standardPinyin": "yi",
+      "isTypeable": true,
+      "articleIndex": 468
+    },
+    {
+      "text": "于",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 469
+    },
+    {
+      "text": "长",
+      "standardPinyin": "zhang",
+      "isTypeable": true,
+      "articleIndex": 470
+    },
+    {
+      "text": "沙",
+      "standardPinyin": "sha",
+      "isTypeable": true,
+      "articleIndex": 471
+    },
+    {
+      "text": "非",
+      "standardPinyin": "fei",
+      "isTypeable": true,
+      "articleIndex": 472
+    },
+    {
+      "text": "无",
+      "standardPinyin": "wu",
+      "isTypeable": true,
+      "articleIndex": 473
+    },
+    {
+      "text": "圣",
+      "standardPinyin": "sheng",
+      "isTypeable": true,
+      "articleIndex": 474
+    },
+    {
+      "text": "主",
+      "standardPinyin": "zhu",
+      "isTypeable": true,
+      "articleIndex": 475
+    },
+    {
+      "text": "窜",
+      "standardPinyin": "cuan",
+      "isTypeable": true,
+      "articleIndex": 476
+    },
+    {
+      "text": "梁",
+      "standardPinyin": "liang",
+      "isTypeable": true,
+      "articleIndex": 477
+    },
+    {
+      "text": "鸿",
+      "standardPinyin": "hong",
+      "isTypeable": true,
+      "articleIndex": 478
+    },
+    {
+      "text": "于",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 479
+    },
+    {
+      "text": "海",
+      "standardPinyin": "hai",
+      "isTypeable": true,
+      "articleIndex": 480
+    },
+    {
+      "text": "曲",
+      "standardPinyin": "qu",
+      "isTypeable": true,
+      "articleIndex": 481
+    },
+    {
+      "text": "岂",
+      "standardPinyin": "qi",
+      "isTypeable": true,
+      "articleIndex": 482
+    },
+    {
+      "text": "乏",
+      "standardPinyin": "fa",
+      "isTypeable": true,
+      "articleIndex": 483
+    },
+    {
+      "text": "明",
+      "standardPinyin": "ming",
+      "isTypeable": true,
+      "articleIndex": 484
+    },
+    {
+      "text": "时",
+      "standardPinyin": "shi",
+      "isTypeable": true,
+      "articleIndex": 485
+    },
+    {
+      "text": "所",
+      "standardPinyin": "suo",
+      "isTypeable": true,
+      "articleIndex": 486
+    },
+    {
+      "text": "赖",
+      "standardPinyin": "lai",
+      "isTypeable": true,
+      "articleIndex": 487
+    },
+    {
+      "text": "君",
+      "standardPinyin": "jun",
+      "isTypeable": true,
+      "articleIndex": 488
+    },
+    {
+      "text": "子",
+      "standardPinyin": "zi",
+      "isTypeable": true,
+      "articleIndex": 489
+    },
+    {
+      "text": "见",
+      "standardPinyin": "jian",
+      "isTypeable": true,
+      "articleIndex": 490
+    },
+    {
+      "text": "机",
+      "standardPinyin": "ji",
+      "isTypeable": true,
+      "articleIndex": 491
+    },
+    {
+      "text": "达",
+      "standardPinyin": "da",
+      "isTypeable": true,
+      "articleIndex": 492
+    },
+    {
+      "text": "人",
+      "standardPinyin": "ren",
+      "isTypeable": true,
+      "articleIndex": 493
+    },
+    {
+      "text": "知",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 494
+    },
+    {
+      "text": "命",
+      "standardPinyin": "ming",
+      "isTypeable": true,
+      "articleIndex": 495
+    },
+    {
+      "text": "老",
+      "standardPinyin": "lao",
+      "isTypeable": true,
+      "articleIndex": 496
+    },
+    {
+      "text": "当",
+      "standardPinyin": "dang",
+      "isTypeable": true,
+      "articleIndex": 497
+    },
+    {
+      "text": "益",
+      "standardPinyin": "yi",
+      "isTypeable": true,
+      "articleIndex": 498
+    },
+    {
+      "text": "壮",
+      "standardPinyin": "zhuang",
+      "isTypeable": true,
+      "articleIndex": 499
+    },
+    {
+      "text": "宁",
+      "standardPinyin": "ning",
+      "isTypeable": true,
+      "articleIndex": 500
+    },
+    {
+      "text": "移",
+      "standardPinyin": "yi",
+      "isTypeable": true,
+      "articleIndex": 501
+    },
+    {
+      "text": "白",
+      "standardPinyin": "bai",
+      "isTypeable": true,
+      "articleIndex": 502
+    },
+    {
+      "text": "首",
+      "standardPinyin": "shou",
+      "isTypeable": true,
+      "articleIndex": 503
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 504
+    },
+    {
+      "text": "心",
+      "standardPinyin": "xin",
+      "isTypeable": true,
+      "articleIndex": 505
+    },
+    {
+      "text": "穷",
+      "standardPinyin": "qiong",
+      "isTypeable": true,
+      "articleIndex": 506
+    },
+    {
+      "text": "且",
+      "standardPinyin": "qie",
+      "isTypeable": true,
+      "articleIndex": 507
+    },
+    {
+      "text": "益",
+      "standardPinyin": "yi",
+      "isTypeable": true,
+      "articleIndex": 508
+    },
+    {
+      "text": "坚",
+      "standardPinyin": "jian",
+      "isTypeable": true,
+      "articleIndex": 509
+    },
+    {
+      "text": "不",
+      "standardPinyin": "bu",
+      "isTypeable": true,
+      "articleIndex": 510
+    },
+    {
+      "text": "坠",
+      "standardPinyin": "zhui",
+      "isTypeable": true,
+      "articleIndex": 511
+    },
+    {
+      "text": "青",
+      "standardPinyin": "qing",
+      "isTypeable": true,
+      "articleIndex": 512
+    },
+    {
+      "text": "云",
+      "standardPinyin": "yun",
+      "isTypeable": true,
+      "articleIndex": 513
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 514
+    },
+    {
+      "text": "志",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 515
+    },
+    {
+      "text": "酌",
+      "standardPinyin": "zhuo",
+      "isTypeable": true,
+      "articleIndex": 516
+    },
+    {
+      "text": "贪",
+      "standardPinyin": "tan",
+      "isTypeable": true,
+      "articleIndex": 517
+    },
+    {
+      "text": "泉",
+      "standardPinyin": "quan",
+      "isTypeable": true,
+      "articleIndex": 518
+    },
+    {
+      "text": "而",
+      "standardPinyin": "er",
+      "isTypeable": true,
+      "articleIndex": 519
+    },
+    {
+      "text": "觉",
+      "standardPinyin": "jue",
+      "isTypeable": true,
+      "articleIndex": 520
+    },
+    {
+      "text": "爽",
+      "standardPinyin": "shuang",
+      "isTypeable": true,
+      "articleIndex": 521
+    },
+    {
+      "text": "处",
+      "standardPinyin": "chu",
+      "isTypeable": true,
+      "articleIndex": 522
+    },
+    {
+      "text": "涸",
+      "standardPinyin": "he",
+      "isTypeable": true,
+      "articleIndex": 523
+    },
+    {
+      "text": "辙",
+      "standardPinyin": "zhe",
+      "isTypeable": true,
+      "articleIndex": 524
+    },
+    {
+      "text": "以",
+      "standardPinyin": "yi",
+      "isTypeable": true,
+      "articleIndex": 525
+    },
+    {
+      "text": "犹",
+      "standardPinyin": "you",
+      "isTypeable": true,
+      "articleIndex": 526
+    },
+    {
+      "text": "欢",
+      "standardPinyin": "huan",
+      "isTypeable": true,
+      "articleIndex": 527
+    },
+    {
+      "text": "北",
+      "standardPinyin": "bei",
+      "isTypeable": true,
+      "articleIndex": 528
+    },
+    {
+      "text": "海",
+      "standardPinyin": "hai",
+      "isTypeable": true,
+      "articleIndex": 529
+    },
+    {
+      "text": "虽",
+      "standardPinyin": "sui",
+      "isTypeable": true,
+      "articleIndex": 530
+    },
+    {
+      "text": "赊",
+      "standardPinyin": "she",
+      "isTypeable": true,
+      "articleIndex": 531
+    },
+    {
+      "text": "扶",
+      "standardPinyin": "fu",
+      "isTypeable": true,
+      "articleIndex": 532
+    },
+    {
+      "text": "摇",
+      "standardPinyin": "yao",
+      "isTypeable": true,
+      "articleIndex": 533
+    },
+    {
+      "text": "可",
+      "standardPinyin": "ke",
+      "isTypeable": true,
+      "articleIndex": 534
+    },
+    {
+      "text": "接",
+      "standardPinyin": "jie",
+      "isTypeable": true,
+      "articleIndex": 535
+    },
+    {
+      "text": "东",
+      "standardPinyin": "dong",
+      "isTypeable": true,
+      "articleIndex": 536
+    },
+    {
+      "text": "隅",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 537
+    },
+    {
+      "text": "已",
+      "standardPinyin": "yi",
+      "isTypeable": true,
+      "articleIndex": 538
+    },
+    {
+      "text": "逝",
+      "standardPinyin": "shi",
+      "isTypeable": true,
+      "articleIndex": 539
+    },
+    {
+      "text": "桑",
+      "standardPinyin": "sang",
+      "isTypeable": true,
+      "articleIndex": 540
+    },
+    {
+      "text": "榆",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 541
+    },
+    {
+      "text": "非",
+      "standardPinyin": "fei",
+      "isTypeable": true,
+      "articleIndex": 542
+    },
+    {
+      "text": "晚",
+      "standardPinyin": "wan",
+      "isTypeable": true,
+      "articleIndex": 543
+    },
+    {
+      "text": "孟",
+      "standardPinyin": "meng",
+      "isTypeable": true,
+      "articleIndex": 544
+    },
+    {
+      "text": "尝",
+      "standardPinyin": "chang",
+      "isTypeable": true,
+      "articleIndex": 545
+    },
+    {
+      "text": "高",
+      "standardPinyin": "gao",
+      "isTypeable": true,
+      "articleIndex": 546
+    },
+    {
+      "text": "洁",
+      "standardPinyin": "jie",
+      "isTypeable": true,
+      "articleIndex": 547
+    },
+    {
+      "text": "空",
+      "standardPinyin": "kong",
+      "isTypeable": true,
+      "articleIndex": 548
+    },
+    {
+      "text": "余",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 549
+    },
+    {
+      "text": "报",
+      "standardPinyin": "bao",
+      "isTypeable": true,
+      "articleIndex": 550
+    },
+    {
+      "text": "国",
+      "standardPinyin": "guo",
+      "isTypeable": true,
+      "articleIndex": 551
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 552
+    },
+    {
+      "text": "情",
+      "standardPinyin": "qing",
+      "isTypeable": true,
+      "articleIndex": 553
+    },
+    {
+      "text": "阮",
+      "standardPinyin": "ruan",
+      "isTypeable": true,
+      "articleIndex": 554
+    },
+    {
+      "text": "籍",
+      "standardPinyin": "ji",
+      "isTypeable": true,
+      "articleIndex": 555
+    },
+    {
+      "text": "猖",
+      "standardPinyin": "chang",
+      "isTypeable": true,
+      "articleIndex": 556
+    },
+    {
+      "text": "狂",
+      "standardPinyin": "kuang",
+      "isTypeable": true,
+      "articleIndex": 557
+    },
+    {
+      "text": "岂",
+      "standardPinyin": "qi",
+      "isTypeable": true,
+      "articleIndex": 558
+    },
+    {
+      "text": "效",
+      "standardPinyin": "xiao",
+      "isTypeable": true,
+      "articleIndex": 559
+    },
+    {
+      "text": "穷",
+      "standardPinyin": "qiong",
+      "isTypeable": true,
+      "articleIndex": 560
+    },
+    {
+      "text": "途",
+      "standardPinyin": "tu",
+      "isTypeable": true,
+      "articleIndex": 561
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 562
+    },
+    {
+      "text": "哭",
+      "standardPinyin": "ku",
+      "isTypeable": true,
+      "articleIndex": 563
+    },
+    {
+      "text": "勃",
+      "standardPinyin": "bo",
+      "isTypeable": true,
+      "articleIndex": 564
+    },
+    {
+      "text": "三",
+      "standardPinyin": "san",
+      "isTypeable": true,
+      "articleIndex": 565
+    },
+    {
+      "text": "尺",
+      "standardPinyin": "chi",
+      "isTypeable": true,
+      "articleIndex": 566
+    },
+    {
+      "text": "微",
+      "standardPinyin": "wei",
+      "isTypeable": true,
+      "articleIndex": 567
+    },
+    {
+      "text": "命",
+      "standardPinyin": "ming",
+      "isTypeable": true,
+      "articleIndex": 568
+    },
+    {
+      "text": "一",
+      "standardPinyin": "yi",
+      "isTypeable": true,
+      "articleIndex": 569
+    },
+    {
+      "text": "介",
+      "standardPinyin": "jie",
+      "isTypeable": true,
+      "articleIndex": 570
+    },
+    {
+      "text": "书",
+      "standardPinyin": "shu",
+      "isTypeable": true,
+      "articleIndex": 571
+    },
+    {
+      "text": "生",
+      "standardPinyin": "sheng",
+      "isTypeable": true,
+      "articleIndex": 572
+    },
+    {
+      "text": "无",
+      "standardPinyin": "wu",
+      "isTypeable": true,
+      "articleIndex": 573
+    },
+    {
+      "text": "路",
+      "standardPinyin": "lu",
+      "isTypeable": true,
+      "articleIndex": 574
+    },
+    {
+      "text": "请",
+      "standardPinyin": "qing",
+      "isTypeable": true,
+      "articleIndex": 575
+    },
+    {
+      "text": "缨",
+      "standardPinyin": "ying",
+      "isTypeable": true,
+      "articleIndex": 576
+    },
+    {
+      "text": "等",
+      "standardPinyin": "deng",
+      "isTypeable": true,
+      "articleIndex": 577
+    },
+    {
+      "text": "终",
+      "standardPinyin": "zhong",
+      "isTypeable": true,
+      "articleIndex": 578
+    },
+    {
+      "text": "军",
+      "standardPinyin": "jun",
+      "isTypeable": true,
+      "articleIndex": 579
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 580
+    },
+    {
+      "text": "弱",
+      "standardPinyin": "ruo",
+      "isTypeable": true,
+      "articleIndex": 581
+    },
+    {
+      "text": "冠",
+      "standardPinyin": "guan",
+      "isTypeable": true,
+      "articleIndex": 582
+    },
+    {
+      "text": "有",
+      "standardPinyin": "you",
+      "isTypeable": true,
+      "articleIndex": 583
+    },
+    {
+      "text": "怀",
+      "standardPinyin": "huai",
+      "isTypeable": true,
+      "articleIndex": 584
+    },
+    {
+      "text": "投",
+      "standardPinyin": "tou",
+      "isTypeable": true,
+      "articleIndex": 585
+    },
+    {
+      "text": "笔",
+      "standardPinyin": "bi",
+      "isTypeable": true,
+      "articleIndex": 586
+    },
+    {
+      "text": "慕",
+      "standardPinyin": "mu",
+      "isTypeable": true,
+      "articleIndex": 587
+    },
+    {
+      "text": "宗",
+      "standardPinyin": "zong",
+      "isTypeable": true,
+      "articleIndex": 588
+    },
+    {
+      "text": "悫",
+      "standardPinyin": "que",
+      "isTypeable": true,
+      "articleIndex": 589
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 590
+    },
+    {
+      "text": "长",
+      "standardPinyin": "zhang",
+      "isTypeable": true,
+      "articleIndex": 591
+    },
+    {
+      "text": "风",
+      "standardPinyin": "feng",
+      "isTypeable": true,
+      "articleIndex": 592
+    },
+    {
+      "text": "舍",
+      "standardPinyin": "she",
+      "isTypeable": true,
+      "articleIndex": 593
+    },
+    {
+      "text": "簪",
+      "standardPinyin": "zan",
+      "isTypeable": true,
+      "articleIndex": 594
+    },
+    {
+      "text": "笏",
+      "standardPinyin": "hu",
+      "isTypeable": true,
+      "articleIndex": 595
+    },
+    {
+      "text": "于",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 596
+    },
+    {
+      "text": "百",
+      "standardPinyin": "bai",
+      "isTypeable": true,
+      "articleIndex": 597
+    },
+    {
+      "text": "龄",
+      "standardPinyin": "ling",
+      "isTypeable": true,
+      "articleIndex": 598
+    },
+    {
+      "text": "奉",
+      "standardPinyin": "feng",
+      "isTypeable": true,
+      "articleIndex": 599
+    },
+    {
+      "text": "晨",
+      "standardPinyin": "chen",
+      "isTypeable": true,
+      "articleIndex": 600
+    },
+    {
+      "text": "昏",
+      "standardPinyin": "hun",
+      "isTypeable": true,
+      "articleIndex": 601
+    },
+    {
+      "text": "于",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 602
+    },
+    {
+      "text": "万",
+      "standardPinyin": "wan",
+      "isTypeable": true,
+      "articleIndex": 603
+    },
+    {
+      "text": "里",
+      "standardPinyin": "li",
+      "isTypeable": true,
+      "articleIndex": 604
+    },
+    {
+      "text": "非",
+      "standardPinyin": "fei",
+      "isTypeable": true,
+      "articleIndex": 605
+    },
+    {
+      "text": "谢",
+      "standardPinyin": "xie",
+      "isTypeable": true,
+      "articleIndex": 606
+    },
+    {
+      "text": "家",
+      "standardPinyin": "jia",
+      "isTypeable": true,
+      "articleIndex": 607
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 608
+    },
+    {
+      "text": "宝",
+      "standardPinyin": "bao",
+      "isTypeable": true,
+      "articleIndex": 609
+    },
+    {
+      "text": "树",
+      "standardPinyin": "shu",
+      "isTypeable": true,
+      "articleIndex": 610
+    },
+    {
+      "text": "接",
+      "standardPinyin": "jie",
+      "isTypeable": true,
+      "articleIndex": 611
+    },
+    {
+      "text": "孟",
+      "standardPinyin": "meng",
+      "isTypeable": true,
+      "articleIndex": 612
+    },
+    {
+      "text": "氏",
+      "standardPinyin": "shi",
+      "isTypeable": true,
+      "articleIndex": 613
+    },
+    {
+      "text": "之",
+      "standardPinyin": "zhi",
+      "isTypeable": true,
+      "articleIndex": 614
+    },
+    {
+      "text": "芳",
+      "standardPinyin": "fang",
+      "isTypeable": true,
+      "articleIndex": 615
+    },
+    {
+      "text": "邻",
+      "standardPinyin": "lin",
+      "isTypeable": true,
+      "articleIndex": 616
+    },
+    {
+      "text": "他",
+      "standardPinyin": "ta",
+      "isTypeable": true,
+      "articleIndex": 617
+    },
+    {
+      "text": "日",
+      "standardPinyin": "ri",
+      "isTypeable": true,
+      "articleIndex": 618
+    },
+    {
+      "text": "趋",
+      "standardPinyin": "qu",
+      "isTypeable": true,
+      "articleIndex": 619
+    },
+    {
+      "text": "庭",
+      "standardPinyin": "ting",
+      "isTypeable": true,
+      "articleIndex": 620
+    },
+    {
+      "text": "叨",
+      "standardPinyin": "dao",
+      "isTypeable": true,
+      "articleIndex": 621
+    },
+    {
+      "text": "陪",
+      "standardPinyin": "pei",
+      "isTypeable": true,
+      "articleIndex": 622
+    },
+    {
+      "text": "鲤",
+      "standardPinyin": "li",
+      "isTypeable": true,
+      "articleIndex": 623
+    },
+    {
+      "text": "对",
+      "standardPinyin": "dui",
+      "isTypeable": true,
+      "articleIndex": 624
+    },
+    {
+      "text": "今",
+      "standardPinyin": "jin",
+      "isTypeable": true,
+      "articleIndex": 625
+    },
+    {
+      "text": "兹",
+      "standardPinyin": "zi",
+      "isTypeable": true,
+      "articleIndex": 626
+    },
+    {
+      "text": "捧",
+      "standardPinyin": "peng",
+      "isTypeable": true,
+      "articleIndex": 627
+    },
+    {
+      "text": "袂",
+      "standardPinyin": "mei",
+      "isTypeable": true,
+      "articleIndex": 628
+    },
+    {
+      "text": "喜",
+      "standardPinyin": "xi",
+      "isTypeable": true,
+      "articleIndex": 629
+    },
+    {
+      "text": "托",
+      "standardPinyin": "tuo",
+      "isTypeable": true,
+      "articleIndex": 630
+    },
+    {
+      "text": "龙",
+      "standardPinyin": "long",
+      "isTypeable": true,
+      "articleIndex": 631
+    },
+    {
+      "text": "门",
+      "standardPinyin": "men",
+      "isTypeable": true,
+      "articleIndex": 632
+    },
+    {
+      "text": "杨",
+      "standardPinyin": "yang",
+      "isTypeable": true,
+      "articleIndex": 633
+    },
+    {
+      "text": "意",
+      "standardPinyin": "yi",
+      "isTypeable": true,
+      "articleIndex": 634
+    },
+    {
+      "text": "不",
+      "standardPinyin": "bu",
+      "isTypeable": true,
+      "articleIndex": 635
+    },
+    {
+      "text": "逢",
+      "standardPinyin": "feng",
+      "isTypeable": true,
+      "articleIndex": 636
+    },
+    {
+      "text": "抚",
+      "standardPinyin": "fu",
+      "isTypeable": true,
+      "articleIndex": 637
+    },
+    {
+      "text": "凌",
+      "standardPinyin": "ling",
+      "isTypeable": true,
+      "articleIndex": 638
+    },
+    {
+      "text": "云",
+      "standardPinyin": "yun",
+      "isTypeable": true,
+      "articleIndex": 639
+    },
+    {
+      "text": "而",
+      "standardPinyin": "er",
+      "isTypeable": true,
+      "articleIndex": 640
+    },
+    {
+      "text": "自",
+      "standardPinyin": "zi",
+      "isTypeable": true,
+      "articleIndex": 641
+    },
+    {
+      "text": "惜",
+      "standardPinyin": "xi",
+      "isTypeable": true,
+      "articleIndex": 642
+    },
+    {
+      "text": "钟",
+      "standardPinyin": "zhong",
+      "isTypeable": true,
+      "articleIndex": 643
+    },
+    {
+      "text": "期",
+      "standardPinyin": "qi",
+      "isTypeable": true,
+      "articleIndex": 644
+    },
+    {
+      "text": "既",
+      "standardPinyin": "ji",
+      "isTypeable": true,
+      "articleIndex": 645
+    },
+    {
+      "text": "遇",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 646
+    },
+    {
+      "text": "奏",
+      "standardPinyin": "zou",
+      "isTypeable": true,
+      "articleIndex": 647
+    },
+    {
+      "text": "流",
+      "standardPinyin": "liu",
+      "isTypeable": true,
+      "articleIndex": 648
+    },
+    {
+      "text": "水",
+      "standardPinyin": "shui",
+      "isTypeable": true,
+      "articleIndex": 649
+    },
+    {
+      "text": "以",
+      "standardPinyin": "yi",
+      "isTypeable": true,
+      "articleIndex": 650
+    },
+    {
+      "text": "何",
+      "standardPinyin": "he",
+      "isTypeable": true,
+      "articleIndex": 651
+    },
+    {
+      "text": "惭",
+      "standardPinyin": "can",
+      "isTypeable": true,
+      "articleIndex": 652
+    },
+    {
+      "text": "呜",
+      "standardPinyin": "wu",
+      "isTypeable": true,
+      "articleIndex": 653
+    },
+    {
+      "text": "呼",
+      "standardPinyin": "hu",
+      "isTypeable": true,
+      "articleIndex": 654
+    },
+    {
+      "text": "胜",
+      "standardPinyin": "sheng",
+      "isTypeable": true,
+      "articleIndex": 655
+    },
+    {
+      "text": "地",
+      "standardPinyin": "di",
+      "isTypeable": true,
+      "articleIndex": 656
+    },
+    {
+      "text": "不",
+      "standardPinyin": "bu",
+      "isTypeable": true,
+      "articleIndex": 657
+    },
+    {
+      "text": "常",
+      "standardPinyin": "chang",
+      "isTypeable": true,
+      "articleIndex": 658
+    },
+    {
+      "text": "盛",
+      "standardPinyin": "sheng",
+      "isTypeable": true,
+      "articleIndex": 659
+    },
+    {
+      "text": "筵",
+      "standardPinyin": "yan",
+      "isTypeable": true,
+      "articleIndex": 660
+    },
+    {
+      "text": "难",
+      "standardPinyin": "nan",
+      "isTypeable": true,
+      "articleIndex": 661
+    },
+    {
+      "text": "再",
+      "standardPinyin": "zai",
+      "isTypeable": true,
+      "articleIndex": 662
+    },
+    {
+      "text": "兰",
+      "standardPinyin": "lan",
+      "isTypeable": true,
+      "articleIndex": 663
+    },
+    {
+      "text": "亭",
+      "standardPinyin": "ting",
+      "isTypeable": true,
+      "articleIndex": 664
+    },
+    {
+      "text": "已",
+      "standardPinyin": "yi",
+      "isTypeable": true,
+      "articleIndex": 665
+    },
+    {
+      "text": "矣",
+      "standardPinyin": "yi",
+      "isTypeable": true,
+      "articleIndex": 666
+    },
+    {
+      "text": "梓",
+      "standardPinyin": "zi",
+      "isTypeable": true,
+      "articleIndex": 667
+    },
+    {
+      "text": "泽",
+      "standardPinyin": "ze",
+      "isTypeable": true,
+      "articleIndex": 668
+    },
+    {
+      "text": "丘",
+      "standardPinyin": "qiu",
+      "isTypeable": true,
+      "articleIndex": 669
+    },
+    {
+      "text": "墟",
+      "standardPinyin": "xu",
+      "isTypeable": true,
+      "articleIndex": 670
+    },
+    {
+      "text": "临",
+      "standardPinyin": "lin",
+      "isTypeable": true,
+      "articleIndex": 671
+    },
+    {
+      "text": "别",
+      "standardPinyin": "bie",
+      "isTypeable": true,
+      "articleIndex": 672
+    },
+    {
+      "text": "赠",
+      "standardPinyin": "zeng",
+      "isTypeable": true,
+      "articleIndex": 673
+    },
+    {
+      "text": "言",
+      "standardPinyin": "yan",
+      "isTypeable": true,
+      "articleIndex": 674
+    },
+    {
+      "text": "幸",
+      "standardPinyin": "xing",
+      "isTypeable": true,
+      "articleIndex": 675
+    },
+    {
+      "text": "承",
+      "standardPinyin": "cheng",
+      "isTypeable": true,
+      "articleIndex": 676
+    },
+    {
+      "text": "恩",
+      "standardPinyin": "en",
+      "isTypeable": true,
+      "articleIndex": 677
+    },
+    {
+      "text": "于",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 678
+    },
+    {
+      "text": "伟",
+      "standardPinyin": "wei",
+      "isTypeable": true,
+      "articleIndex": 679
+    },
+    {
+      "text": "饯",
+      "standardPinyin": "jian",
+      "isTypeable": true,
+      "articleIndex": 680
+    },
+    {
+      "text": "登",
+      "standardPinyin": "deng",
+      "isTypeable": true,
+      "articleIndex": 681
+    },
+    {
+      "text": "高",
+      "standardPinyin": "gao",
+      "isTypeable": true,
+      "articleIndex": 682
+    },
+    {
+      "text": "作",
+      "standardPinyin": "zuo",
+      "isTypeable": true,
+      "articleIndex": 683
+    },
+    {
+      "text": "赋",
+      "standardPinyin": "fu",
+      "isTypeable": true,
+      "articleIndex": 684
+    },
+    {
+      "text": "是",
+      "standardPinyin": "shi",
+      "isTypeable": true,
+      "articleIndex": 685
+    },
+    {
+      "text": "所",
+      "standardPinyin": "suo",
+      "isTypeable": true,
+      "articleIndex": 686
+    },
+    {
+      "text": "望",
+      "standardPinyin": "wang",
+      "isTypeable": true,
+      "articleIndex": 687
+    },
+    {
+      "text": "于",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 688
+    },
+    {
+      "text": "群",
+      "standardPinyin": "qun",
+      "isTypeable": true,
+      "articleIndex": 689
+    },
+    {
+      "text": "公",
+      "standardPinyin": "gong",
+      "isTypeable": true,
+      "articleIndex": 690
+    },
+    {
+      "text": "敢",
+      "standardPinyin": "gan",
+      "isTypeable": true,
+      "articleIndex": 691
+    },
+    {
+      "text": "竭",
+      "standardPinyin": "jie",
+      "isTypeable": true,
+      "articleIndex": 692
+    },
+    {
+      "text": "鄙",
+      "standardPinyin": "bi",
+      "isTypeable": true,
+      "articleIndex": 693
+    },
+    {
+      "text": "怀",
+      "standardPinyin": "huai",
+      "isTypeable": true,
+      "articleIndex": 694
+    },
+    {
+      "text": "恭",
+      "standardPinyin": "gong",
+      "isTypeable": true,
+      "articleIndex": 695
+    },
+    {
+      "text": "疏",
+      "standardPinyin": "shu",
+      "isTypeable": true,
+      "articleIndex": 696
+    },
+    {
+      "text": "短",
+      "standardPinyin": "duan",
+      "isTypeable": true,
+      "articleIndex": 697
+    },
+    {
+      "text": "引",
+      "standardPinyin": "yin",
+      "isTypeable": true,
+      "articleIndex": 698
+    },
+    {
+      "text": "一",
+      "standardPinyin": "yi",
+      "isTypeable": true,
+      "articleIndex": 699
+    },
+    {
+      "text": "言",
+      "standardPinyin": "yan",
+      "isTypeable": true,
+      "articleIndex": 700
+    },
+    {
+      "text": "均",
+      "standardPinyin": "jun",
+      "isTypeable": true,
+      "articleIndex": 701
+    },
+    {
+      "text": "赋",
+      "standardPinyin": "fu",
+      "isTypeable": true,
+      "articleIndex": 702
+    },
+    {
+      "text": "四",
+      "standardPinyin": "si",
+      "isTypeable": true,
+      "articleIndex": 703
+    },
+    {
+      "text": "韵",
+      "standardPinyin": "yun",
+      "isTypeable": true,
+      "articleIndex": 704
+    },
+    {
+      "text": "俱",
+      "standardPinyin": "ju",
+      "isTypeable": true,
+      "articleIndex": 705
+    },
+    {
+      "text": "成",
+      "standardPinyin": "cheng",
+      "isTypeable": true,
+      "articleIndex": 706
+    },
+    {
+      "text": "请",
+      "standardPinyin": "qing",
+      "isTypeable": true,
+      "articleIndex": 707
+    },
+    {
+      "text": "洒",
+      "standardPinyin": "sa",
+      "isTypeable": true,
+      "articleIndex": 708
+    },
+    {
+      "text": "潘",
+      "standardPinyin": "pan",
+      "isTypeable": true,
+      "articleIndex": 709
+    },
+    {
+      "text": "江",
+      "standardPinyin": "jiang",
+      "isTypeable": true,
+      "articleIndex": 710
+    },
+    {
+      "text": "各",
+      "standardPinyin": "ge",
+      "isTypeable": true,
+      "articleIndex": 711
+    },
+    {
+      "text": "倾",
+      "standardPinyin": "qing",
+      "isTypeable": true,
+      "articleIndex": 712
+    },
+    {
+      "text": "陆",
+      "standardPinyin": "lu",
+      "isTypeable": true,
+      "articleIndex": 713
+    },
+    {
+      "text": "海",
+      "standardPinyin": "hai",
+      "isTypeable": true,
+      "articleIndex": 714
+    },
+    {
+      "text": "云",
+      "standardPinyin": "yun",
+      "isTypeable": true,
+      "articleIndex": 715
+    },
+    {
+      "text": "尔",
+      "standardPinyin": "er",
+      "isTypeable": true,
+      "articleIndex": 716
+    },
+    {
+      "text": "滕",
+      "standardPinyin": "teng",
+      "isTypeable": true,
+      "articleIndex": 717
+    },
+    {
+      "text": "王",
+      "standardPinyin": "wang",
+      "isTypeable": true,
+      "articleIndex": 718
+    },
+    {
+      "text": "高",
+      "standardPinyin": "gao",
+      "isTypeable": true,
+      "articleIndex": 719
+    },
+    {
+      "text": "阁",
+      "standardPinyin": "ge",
+      "isTypeable": true,
+      "articleIndex": 720
+    },
+    {
+      "text": "临",
+      "standardPinyin": "lin",
+      "isTypeable": true,
+      "articleIndex": 721
+    },
+    {
+      "text": "江",
+      "standardPinyin": "jiang",
+      "isTypeable": true,
+      "articleIndex": 722
+    },
+    {
+      "text": "渚",
+      "standardPinyin": "zhu",
+      "isTypeable": true,
+      "articleIndex": 723
+    },
+    {
+      "text": "佩",
+      "standardPinyin": "pei",
+      "isTypeable": true,
+      "articleIndex": 724
+    },
+    {
+      "text": "玉",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 725
+    },
+    {
+      "text": "鸣",
+      "standardPinyin": "ming",
+      "isTypeable": true,
+      "articleIndex": 726
+    },
+    {
+      "text": "鸾",
+      "standardPinyin": "luan",
+      "isTypeable": true,
+      "articleIndex": 727
+    },
+    {
+      "text": "罢",
+      "standardPinyin": "ba",
+      "isTypeable": true,
+      "articleIndex": 728
+    },
+    {
+      "text": "歌",
+      "standardPinyin": "ge",
+      "isTypeable": true,
+      "articleIndex": 729
+    },
+    {
+      "text": "舞",
+      "standardPinyin": "wu",
+      "isTypeable": true,
+      "articleIndex": 730
+    },
+    {
+      "text": "画",
+      "standardPinyin": "hua",
+      "isTypeable": true,
+      "articleIndex": 731
+    },
+    {
+      "text": "栋",
+      "standardPinyin": "dong",
+      "isTypeable": true,
+      "articleIndex": 732
+    },
+    {
+      "text": "朝",
+      "standardPinyin": "chao",
+      "isTypeable": true,
+      "articleIndex": 733
+    },
+    {
+      "text": "飞",
+      "standardPinyin": "fei",
+      "isTypeable": true,
+      "articleIndex": 734
+    },
+    {
+      "text": "南",
+      "standardPinyin": "nan",
+      "isTypeable": true,
+      "articleIndex": 735
+    },
+    {
+      "text": "浦",
+      "standardPinyin": "pu",
+      "isTypeable": true,
+      "articleIndex": 736
+    },
+    {
+      "text": "云",
+      "standardPinyin": "yun",
+      "isTypeable": true,
+      "articleIndex": 737
+    },
+    {
+      "text": "珠",
+      "standardPinyin": "zhu",
+      "isTypeable": true,
+      "articleIndex": 738
+    },
+    {
+      "text": "帘",
+      "standardPinyin": "lian",
+      "isTypeable": true,
+      "articleIndex": 739
+    },
+    {
+      "text": "暮",
+      "standardPinyin": "mu",
+      "isTypeable": true,
+      "articleIndex": 740
+    },
+    {
+      "text": "卷",
+      "standardPinyin": "juan",
+      "isTypeable": true,
+      "articleIndex": 741
+    },
+    {
+      "text": "西",
+      "standardPinyin": "xi",
+      "isTypeable": true,
+      "articleIndex": 742
+    },
+    {
+      "text": "山",
+      "standardPinyin": "shan",
+      "isTypeable": true,
+      "articleIndex": 743
+    },
+    {
+      "text": "雨",
+      "standardPinyin": "yu",
+      "isTypeable": true,
+      "articleIndex": 744
+    },
+    {
+      "text": "闲",
+      "standardPinyin": "xian",
+      "isTypeable": true,
+      "articleIndex": 745
+    },
+    {
+      "text": "云",
+      "standardPinyin": "yun",
+      "isTypeable": true,
+      "articleIndex": 746
+    },
+    {
+      "text": "潭",
+      "standardPinyin": "tan",
+      "isTypeable": true,
+      "articleIndex": 747
+    },
+    {
+      "text": "影",
+      "standardPinyin": "ying",
+      "isTypeable": true,
+      "articleIndex": 748
+    },
+    {
+      "text": "日",
+      "standardPinyin": "ri",
+      "isTypeable": true,
+      "articleIndex": 749
+    },
+    {
+      "text": "悠",
+      "standardPinyin": "you",
+      "isTypeable": true,
+      "articleIndex": 750
+    },
+    {
+      "text": "悠",
+      "standardPinyin": "you",
+      "isTypeable": true,
+      "articleIndex": 751
+    },
+    {
+      "text": "物",
+      "standardPinyin": "wu",
+      "isTypeable": true,
+      "articleIndex": 752
+    },
+    {
+      "text": "换",
+      "standardPinyin": "huan",
+      "isTypeable": true,
+      "articleIndex": 753
+    },
+    {
+      "text": "星",
+      "standardPinyin": "xing",
+      "isTypeable": true,
+      "articleIndex": 754
+    },
+    {
+      "text": "移",
+      "standardPinyin": "yi",
+      "isTypeable": true,
+      "articleIndex": 755
+    },
+    {
+      "text": "几",
+      "standardPinyin": "ji",
+      "isTypeable": true,
+      "articleIndex": 756
+    },
+    {
+      "text": "度",
+      "standardPinyin": "du",
+      "isTypeable": true,
+      "articleIndex": 757
+    },
+    {
+      "text": "秋",
+      "standardPinyin": "qiu",
+      "isTypeable": true,
+      "articleIndex": 758
+    },
+    {
+      "text": "阁",
+      "standardPinyin": "ge",
+      "isTypeable": true,
+      "articleIndex": 759
+    },
+    {
+      "text": "中",
+      "standardPinyin": "zhong",
+      "isTypeable": true,
+      "articleIndex": 760
+    },
+    {
+      "text": "帝",
+      "standardPinyin": "di",
+      "isTypeable": true,
+      "articleIndex": 761
+    },
+    {
+      "text": "子",
+      "standardPinyin": "zi",
+      "isTypeable": true,
+      "articleIndex": 762
+    },
+    {
+      "text": "今",
+      "standardPinyin": "jin",
+      "isTypeable": true,
+      "articleIndex": 763
+    },
+    {
+      "text": "何",
+      "standardPinyin": "he",
+      "isTypeable": true,
+      "articleIndex": 764
+    },
+    {
+      "text": "在",
+      "standardPinyin": "zai",
+      "isTypeable": true,
+      "articleIndex": 765
+    },
+    {
+      "text": "槛",
+      "standardPinyin": "kan",
+      "isTypeable": true,
+      "articleIndex": 766
+    },
+    {
+      "text": "外",
+      "standardPinyin": "wai",
+      "isTypeable": true,
+      "articleIndex": 767
+    },
+    {
+      "text": "长",
+      "standardPinyin": "zhang",
+      "isTypeable": true,
+      "articleIndex": 768
+    },
+    {
+      "text": "江",
+      "standardPinyin": "jiang",
+      "isTypeable": true,
+      "articleIndex": 769
+    },
+    {
+      "text": "空",
+      "standardPinyin": "kong",
+      "isTypeable": true,
+      "articleIndex": 770
+    },
+    {
+      "text": "自",
+      "standardPinyin": "zi",
+      "isTypeable": true,
+      "articleIndex": 771
+    },
+    {
+      "text": "流",
+      "standardPinyin": "liu",
+      "isTypeable": true,
+      "articleIndex": 772
+    }
+  ],
+  "sentences": [
+    {
+      "startArticleIndex": 0,
+      "endArticleIndex": 772,
+      "text": "豫章故郡洪都新府星分翼轸地接衡庐襟三江而带五湖控蛮荆而引瓯越物华天宝龙光射牛斗之墟人杰地灵徐孺下陈蕃之榻雄州雾列俊采星驰台隍枕夷夏之交宾主尽东南之美都督阎公之雅望棨戟遥临宇文新州之懿范襜帷暂驻十旬休假胜友如云千里逢迎高朋满座腾蛟起凤孟学士之词宗紫电青霜王将军之武库家君作宰路出名区童子何知躬逢胜饯时维九月序属三秋潦水尽而寒潭清烟光凝而暮山紫俨骖騑于上路访风景于崇阿临帝子之长洲得天人之旧馆层峦耸翠上出重霄飞阁流丹下临无地鹤汀凫渚穷岛屿之萦回桂殿兰宫即冈峦之体势披绣闼俯雕甍山原旷其盈视川泽纡其骇瞩闾阎扑地钟鸣鼎食之家舸舰迷津青雀黄龙之舳云销雨霁彩彻区明落霞与孤鹜齐飞秋水共长天一色渔舟唱晚响穷彭蠡之滨雁阵惊寒声断衡阳之浦遥襟甫畅逸兴遄飞爽籁发而清风生纤歌凝而白云遏睢园绿竹气凌彭泽之樽邺水朱华光照临川之笔四美具二难并穷睇眄于中天极娱游于暇日天高地迥觉宇宙之无穷兴尽悲来识盈虚之有数望长安于日下目吴会于云间地势极而南溟深天柱高而北辰远关山难越谁悲失路之人萍水相逢尽是他乡之客怀帝阍而不见奉宣室以何年嗟乎时运不齐命途多舛冯唐易老李广难封屈贾谊于长沙非无圣主窜梁鸿于海曲岂乏明时所赖君子见机达人知命老当益壮宁移白首之心穷且益坚不坠青云之志酌贪泉而觉爽处涸辙以犹欢北海虽赊扶摇可接东隅已逝桑榆非晚孟尝高洁空余报国之情阮籍猖狂岂效穷途之哭勃三尺微命一介书生无路请缨等终军之弱冠有怀投笔慕宗悫之长风舍簪笏于百龄奉晨昏于万里非谢家之宝树接孟氏之芳邻他日趋庭叨陪鲤对今兹捧袂喜托龙门杨意不逢抚凌云而自惜钟期既遇奏流水以何惭呜呼胜地不常盛筵难再兰亭已矣梓泽丘墟临别赠言幸承恩于伟饯登高作赋是所望于群公敢竭鄙怀恭疏短引一言均赋四韵俱成请洒潘江各倾陆海云尔滕王高阁临江渚佩玉鸣鸾罢歌舞画栋朝飞南浦云珠帘暮卷西山雨闲云潭影日悠悠物换星移几度秋阁中帝子今何在槛外长江空自流"
+    }
+  ]
+}

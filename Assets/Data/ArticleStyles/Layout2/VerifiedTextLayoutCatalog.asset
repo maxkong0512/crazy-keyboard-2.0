@@ -1,0 +1,14 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: VerifiedTextLayoutCatalog
+  m_EditorClassIdentifier: 
+  m_Script: {fileID: 11500000, guid: 731599306d6f425a9d5a677ea2bdffc8, type: 3}
+  entries:
+  - layoutId: qiyan_jueju
+    layout: {fileID: 11400000, guid: 7e7f3da3e08f45b8b94e2bd06651f570, type: 2}

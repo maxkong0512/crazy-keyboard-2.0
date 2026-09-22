@@ -10,36 +10,55 @@ public sealed class ArticleStyleDefinition
     [Tooltip("必须与 ArticleData.ArticleId 一致；空值仅用于默认样式。")]
     public string articleId;
 
-    [Header("固定排版")]
-    [Tooltip("可选。由排版预览工具生成的固定字符布局；为空时暂时回退到运行时排版。")]
+    // 这些字段仍然保留并序列化，供 Article Layout Builder 写入、运行时读取；
+    // 但不再作为 ArticleStyleCatalog Inspector 的直接编辑入口。
+    [HideInInspector]
     public ArticleLayoutAsset layoutAsset;
 
-    [Header("正文字体")]
+    [HideInInspector]
     public TMP_FontAsset font;
 
+    [HideInInspector]
     [Min(1)]
     public int fontSize = 48;
 
+    [HideInInspector]
     public ArticleTextFlowDirection flowDirection = ArticleTextFlowDirection.LeftToRight;
+
+    [HideInInspector]
     public TextAlignmentOptions alignment = TextAlignmentOptions.TopLeft;
+
+    [HideInInspector]
     public float lineSpacing = 1f;
 
-    [Header("排版间距")]
+    [HideInInspector]
+    [Min(0f)]
+    public float characterSpacing = 0f;
+
+    [HideInInspector]
     [Min(0f)]
     public float columnSpacing = 1f;
 
+    [HideInInspector]
     [Min(0f)]
     public float rowSpacing = 1f;
 
+    [HideInInspector]
     [Min(0f)]
     public float safeMargin = 8f;
 
-    [Header("固定排版基准")]
-    [Min(0)] public int baseRowsPerColumn;
-    [Min(0)] public int baseCharactersPerRow;
+    [HideInInspector]
+    [Min(0)]
+    public int baseRowsPerColumn;
 
-    [Header("正文颜色")]
+    [HideInInspector]
+    [Min(0)]
+    public int baseCharactersPerRow;
+
+    [HideInInspector]
     public Color normalTextColor = Color.white;
+
+    [HideInInspector]
     public Color verifiedTextColor = Color.green;
 }
 

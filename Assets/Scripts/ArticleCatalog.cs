@@ -56,6 +56,22 @@ public sealed class ArticleCatalogEntry
 }
 
 /// <summary>
+/// 一个文集目录条目，保存文集标题以及文集内文章的显示顺序。
+/// </summary>
+[Serializable]
+public sealed class ArticleCollectionCatalogEntry
+{
+    [Tooltip("文集唯一 ID，必须与 GameSession2.collectionId 一致。")]
+    public string collectionId;
+
+    [Tooltip("文集展示标题。")]
+    public string title;
+
+    [Tooltip("文集内文章 ID，顺序就是列表中的显示顺序。")]
+    public List<string> articleIds = new List<string>();
+}
+
+/// <summary>
 /// 全局文章目录表。
 /// 
 /// 主菜单使用本资产加载轻量文章列表、按 ID 查找、搜索和标签筛选；进入练习后，由文章仓库按 contentAddress 加载正文并交给预处理脚本。
@@ -68,10 +84,44 @@ public sealed class ArticleCatalog : ScriptableObject
     [Tooltip("全部内置文章目录条目。articleId 必须唯一且不可为空。")]
     private List<ArticleCatalogEntry> articles = new List<ArticleCatalogEntry>();
 
+    [SerializeField]
+    [Tooltip("全部文集目录条目。collectionId 必须唯一；articleIds 保存文集内文章的显示顺序。")]
+    private List<ArticleCollectionCatalogEntry> collections = new List<ArticleCollectionCatalogEntry>();
+
     /// <summary>只读文章目录，供主菜单按需展示；不应修改此列表作为用户待打列表。</summary>
     public IReadOnlyList<ArticleCatalogEntry> Articles
     {
         get { return articles; }
+    }
+
+    /// <summary>只读文集目录，文集内文章顺序由每个条目的 articleIds 决定。</summary>
+    public IReadOnlyList<ArticleCollectionCatalogEntry> Collections
+    {
+        get { return collections; }
+    }
+
+    /// <summary>根据文集 ID 查询文集目录信息。</summary>
+    public bool TryGetCollection(string collectionId, out ArticleCollectionCatalogEntry collection)
+    {
+        collection = null;
+        if (string.IsNullOrWhiteSpace(collectionId))
+        {
+            return false;
+        }
+
+        string normalizedCollectionId = collectionId.Trim();
+        for (int i = 0; i < collections.Count; i++)
+        {
+            ArticleCollectionCatalogEntry candidate = collections[i];
+            if (candidate != null &&
+                string.Equals(candidate.collectionId, normalizedCollectionId, StringComparison.Ordinal))
+            {
+                collection = candidate;
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /// <summary>根据文章 ID 查询一条目录信息。ID 会去除两端空白；不存在时返回 false。</summary>

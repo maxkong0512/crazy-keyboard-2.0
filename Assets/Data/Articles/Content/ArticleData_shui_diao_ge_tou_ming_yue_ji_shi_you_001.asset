@@ -1,0 +1,595 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0f2632b47647435bb213235a6964186, type: 3}
+  m_Name: ArticleData_shui_diao_ge_tou_ming_yue_ji_shi_you_001
+  m_EditorClassIdentifier: Assembly-CSharp::ArticleData
+  articleId: shui_diao_ge_tou_ming_yue_ji_shi_you_001
+  authorId: su_shi_001
+  layoutId: qiyan_jueju
+  authorName: "\u82CF\u8F7C"
+  originalText: "\u4E19\u8FB0\u4E2D\u79CB\uFF0C\u6B22\u996E\u8FBE\u65E6\uFF0C\u5927\u9189\uFF0C\u4F5C\u6B64\u7BC7\uFF0C\u517C\u6000\u5B50\u7531\u3002\u660E\u6708\u51E0\u65F6\u6709\uFF1F\u628A\u9152\u95EE\u9752\u5929\u3002\u4E0D\u77E5\u5929\u4E0A\u5BAB\u9619\uFF0C\u4ECA\u5915\u662F\u4F55\u5E74\u3002\u6211\u6B32\u4E58\u98CE\u5F52\u53BB\uFF0C\u53C8\u6050\u743C\u697C\u7389\u5B87\uFF0C\u9AD8\u5904\u4E0D\u80DC\u5BD2\u3002\u8D77\u821E\u5F04\u6E05\u5F71\uFF0C\u4F55\u4F3C\u5728\u4EBA\u95F4\u3002\u8F6C\u6731\u9601\uFF0C\u4F4E\u7EEE\u6237\uFF0C\u7167\u65E0\u7720\u3002\u4E0D\u5E94\u6709\u6068\uFF0C\u4F55\u4E8B\u957F\u5411\u522B\u65F6\u5706\uFF1F\u4EBA\u6709\u60B2\u6B22\u79BB\u5408\uFF0C\u6708\u6709\u9634\u6674\u5706\u7F3A\uFF0C\u6B64\u4E8B\u53E4\u96BE\u5168\u3002\u4F46\u613F\u4EBA\u957F\u4E45\uFF0C\u5343\u91CC\u5171\u5A75\u5A1F\u3002"
+  contentUnits:
+  - text: "\u4E19"
+    standardPinyin: bing
+    isTypeable: 1
+    articleIndex: 0
+  - text: "\u8FB0"
+    standardPinyin: chen
+    isTypeable: 1
+    articleIndex: 1
+  - text: "\u4E2D"
+    standardPinyin: zhong
+    isTypeable: 1
+    articleIndex: 2
+  - text: "\u79CB"
+    standardPinyin: qiu
+    isTypeable: 1
+    articleIndex: 3
+  - text: "\uFF0C"
+    standardPinyin: 
+    isTypeable: 0
+    articleIndex: 4
+  - text: "\u6B22"
+    standardPinyin: huan
+    isTypeable: 1
+    articleIndex: 5
+  - text: "\u996E"
+    standardPinyin: yin
+    isTypeable: 1
+    articleIndex: 6
+  - text: "\u8FBE"
+    standardPinyin: da
+    isTypeable: 1
+    articleIndex: 7
+  - text: "\u65E6"
+    standardPinyin: dan
+    isTypeable: 1
+    articleIndex: 8
+  - text: "\uFF0C"
+    standardPinyin: 
+    isTypeable: 0
+    articleIndex: 9
+  - text: "\u5927"
+    standardPinyin: da
+    isTypeable: 1
+    articleIndex: 10
+  - text: "\u9189"
+    standardPinyin: zui
+    isTypeable: 1
+    articleIndex: 11
+  - text: "\uFF0C"
+    standardPinyin: 
+    isTypeable: 0
+    articleIndex: 12
+  - text: "\u4F5C"
+    standardPinyin: zuo
+    isTypeable: 1
+    articleIndex: 13
+  - text: "\u6B64"
+    standardPinyin: ci
+    isTypeable: 1
+    articleIndex: 14
+  - text: "\u7BC7"
+    standardPinyin: pian
+    isTypeable: 1
+    articleIndex: 15
+  - text: "\uFF0C"
+    standardPinyin: 
+    isTypeable: 0
+    articleIndex: 16
+  - text: "\u517C"
+    standardPinyin: jian
+    isTypeable: 1
+    articleIndex: 17
+  - text: "\u6000"
+    standardPinyin: huai
+    isTypeable: 1
+    articleIndex: 18
+  - text: "\u5B50"
+    standardPinyin: zi
+    isTypeable: 1
+    articleIndex: 19
+  - text: "\u7531"
+    standardPinyin: you
+    isTypeable: 1
+    articleIndex: 20
+  - text: "\u3002"
+    standardPinyin: 
+    isTypeable: 0
+    articleIndex: 21
+  - text: "\u660E"
+    standardPinyin: ming
+    isTypeable: 1
+    articleIndex: 22
+  - text: "\u6708"
+    standardPinyin: yue
+    isTypeable: 1
+    articleIndex: 23
+  - text: "\u51E0"
+    standardPinyin: ji
+    isTypeable: 1
+    articleIndex: 24
+  - text: "\u65F6"
+    standardPinyin: shi
+    isTypeable: 1
+    articleIndex: 25
+  - text: "\u6709"
+    standardPinyin: you
+    isTypeable: 1
+    articleIndex: 26
+  - text: "\uFF1F"
+    standardPinyin: 
+    isTypeable: 0
+    articleIndex: 27
+  - text: "\u628A"
+    standardPinyin: ba
+    isTypeable: 1
+    articleIndex: 28
+  - text: "\u9152"
+    standardPinyin: jiu
+    isTypeable: 1
+    articleIndex: 29
+  - text: "\u95EE"
+    standardPinyin: wen
+    isTypeable: 1
+    articleIndex: 30
+  - text: "\u9752"
+    standardPinyin: qing
+    isTypeable: 1
+    articleIndex: 31
+  - text: "\u5929"
+    standardPinyin: tian
+    isTypeable: 1
+    articleIndex: 32
+  - text: "\u3002"
+    standardPinyin: 
+    isTypeable: 0
+    articleIndex: 33
+  - text: "\u4E0D"
+    standardPinyin: bu
+    isTypeable: 1
+    articleIndex: 34
+  - text: "\u77E5"
+    standardPinyin: zhi
+    isTypeable: 1
+    articleIndex: 35
+  - text: "\u5929"
+    standardPinyin: tian
+    isTypeable: 1
+    articleIndex: 36
+  - text: "\u4E0A"
+    standardPinyin: shang
+    isTypeable: 1
+    articleIndex: 37
+  - text: "\u5BAB"
+    standardPinyin: gong
+    isTypeable: 1
+    articleIndex: 38
+  - text: "\u9619"
+    standardPinyin: que
+    isTypeable: 1
+    articleIndex: 39
+  - text: "\uFF0C"
+    standardPinyin: 
+    isTypeable: 0
+    articleIndex: 40
+  - text: "\u4ECA"
+    standardPinyin: jin
+    isTypeable: 1
+    articleIndex: 41
+  - text: "\u5915"
+    standardPinyin: xi
+    isTypeable: 1
+    articleIndex: 42
+  - text: "\u662F"
+    standardPinyin: shi
+    isTypeable: 1
+    articleIndex: 43
+  - text: "\u4F55"
+    standardPinyin: he
+    isTypeable: 1
+    articleIndex: 44
+  - text: "\u5E74"
+    standardPinyin: nian
+    isTypeable: 1
+    articleIndex: 45
+  - text: "\u3002"
+    standardPinyin: 
+    isTypeable: 0
+    articleIndex: 46
+  - text: "\u6211"
+    standardPinyin: wo
+    isTypeable: 1
+    articleIndex: 47
+  - text: "\u6B32"
+    standardPinyin: yu
+    isTypeable: 1
+    articleIndex: 48
+  - text: "\u4E58"
+    standardPinyin: cheng
+    isTypeable: 1
+    articleIndex: 49
+  - text: "\u98CE"
+    standardPinyin: feng
+    isTypeable: 1
+    articleIndex: 50
+  - text: "\u5F52"
+    standardPinyin: gui
+    isTypeable: 1
+    articleIndex: 51
+  - text: "\u53BB"
+    standardPinyin: qu
+    isTypeable: 1
+    articleIndex: 52
+  - text: "\uFF0C"
+    standardPinyin: 
+    isTypeable: 0
+    articleIndex: 53
+  - text: "\u53C8"
+    standardPinyin: you
+    isTypeable: 1
+    articleIndex: 54
+  - text: "\u6050"
+    standardPinyin: kong
+    isTypeable: 1
+    articleIndex: 55
+  - text: "\u743C"
+    standardPinyin: qiong
+    isTypeable: 1
+    articleIndex: 56
+  - text: "\u697C"
+    standardPinyin: lou
+    isTypeable: 1
+    articleIndex: 57
+  - text: "\u7389"
+    standardPinyin: yu
+    isTypeable: 1
+    articleIndex: 58
+  - text: "\u5B87"
+    standardPinyin: yu
+    isTypeable: 1
+    articleIndex: 59
+  - text: "\uFF0C"
+    standardPinyin: 
+    isTypeable: 0
+    articleIndex: 60
+  - text: "\u9AD8"
+    standardPinyin: gao
+    isTypeable: 1
+    articleIndex: 61
+  - text: "\u5904"
+    standardPinyin: chu
+    isTypeable: 1
+    articleIndex: 62
+  - text: "\u4E0D"
+    standardPinyin: bu
+    isTypeable: 1
+    articleIndex: 63
+  - text: "\u80DC"
+    standardPinyin: sheng
+    isTypeable: 1
+    articleIndex: 64
+  - text: "\u5BD2"
+    standardPinyin: han
+    isTypeable: 1
+    articleIndex: 65
+  - text: "\u3002"
+    standardPinyin: 
+    isTypeable: 0
+    articleIndex: 66
+  - text: "\u8D77"
+    standardPinyin: qi
+    isTypeable: 1
+    articleIndex: 67
+  - text: "\u821E"
+    standardPinyin: wu
+    isTypeable: 1
+    articleIndex: 68
+  - text: "\u5F04"
+    standardPinyin: nong
+    isTypeable: 1
+    articleIndex: 69
+  - text: "\u6E05"
+    standardPinyin: qing
+    isTypeable: 1
+    articleIndex: 70
+  - text: "\u5F71"
+    standardPinyin: ying
+    isTypeable: 1
+    articleIndex: 71
+  - text: "\uFF0C"
+    standardPinyin: 
+    isTypeable: 0
+    articleIndex: 72
+  - text: "\u4F55"
+    standardPinyin: he
+    isTypeable: 1
+    articleIndex: 73
+  - text: "\u4F3C"
+    standardPinyin: shi
+    isTypeable: 1
+    articleIndex: 74
+  - text: "\u5728"
+    standardPinyin: zai
+    isTypeable: 1
+    articleIndex: 75
+  - text: "\u4EBA"
+    standardPinyin: ren
+    isTypeable: 1
+    articleIndex: 76
+  - text: "\u95F4"
+    standardPinyin: jian
+    isTypeable: 1
+    articleIndex: 77
+  - text: "\u3002"
+    standardPinyin: 
+    isTypeable: 0
+    articleIndex: 78
+  - text: "\u8F6C"
+    standardPinyin: zhuan
+    isTypeable: 1
+    articleIndex: 79
+  - text: "\u6731"
+    standardPinyin: zhu
+    isTypeable: 1
+    articleIndex: 80
+  - text: "\u9601"
+    standardPinyin: ge
+    isTypeable: 1
+    articleIndex: 81
+  - text: "\uFF0C"
+    standardPinyin: 
+    isTypeable: 0
+    articleIndex: 82
+  - text: "\u4F4E"
+    standardPinyin: di
+    isTypeable: 1
+    articleIndex: 83
+  - text: "\u7EEE"
+    standardPinyin: qi
+    isTypeable: 1
+    articleIndex: 84
+  - text: "\u6237"
+    standardPinyin: hu
+    isTypeable: 1
+    articleIndex: 85
+  - text: "\uFF0C"
+    standardPinyin: 
+    isTypeable: 0
+    articleIndex: 86
+  - text: "\u7167"
+    standardPinyin: zhao
+    isTypeable: 1
+    articleIndex: 87
+  - text: "\u65E0"
+    standardPinyin: wu
+    isTypeable: 1
+    articleIndex: 88
+  - text: "\u7720"
+    standardPinyin: mian
+    isTypeable: 1
+    articleIndex: 89
+  - text: "\u3002"
+    standardPinyin: 
+    isTypeable: 0
+    articleIndex: 90
+  - text: "\u4E0D"
+    standardPinyin: bu
+    isTypeable: 1
+    articleIndex: 91
+  - text: "\u5E94"
+    standardPinyin: ying
+    isTypeable: 1
+    articleIndex: 92
+  - text: "\u6709"
+    standardPinyin: you
+    isTypeable: 1
+    articleIndex: 93
+  - text: "\u6068"
+    standardPinyin: hen
+    isTypeable: 1
+    articleIndex: 94
+  - text: "\uFF0C"
+    standardPinyin: 
+    isTypeable: 0
+    articleIndex: 95
+  - text: "\u4F55"
+    standardPinyin: he
+    isTypeable: 1
+    articleIndex: 96
+  - text: "\u4E8B"
+    standardPinyin: shi
+    isTypeable: 1
+    articleIndex: 97
+  - text: "\u957F"
+    standardPinyin: zhang
+    isTypeable: 1
+    articleIndex: 98
+  - text: "\u5411"
+    standardPinyin: xiang
+    isTypeable: 1
+    articleIndex: 99
+  - text: "\u522B"
+    standardPinyin: bie
+    isTypeable: 1
+    articleIndex: 100
+  - text: "\u65F6"
+    standardPinyin: shi
+    isTypeable: 1
+    articleIndex: 101
+  - text: "\u5706"
+    standardPinyin: yuan
+    isTypeable: 1
+    articleIndex: 102
+  - text: "\uFF1F"
+    standardPinyin: 
+    isTypeable: 0
+    articleIndex: 103
+  - text: "\u4EBA"
+    standardPinyin: ren
+    isTypeable: 1
+    articleIndex: 104
+  - text: "\u6709"
+    standardPinyin: you
+    isTypeable: 1
+    articleIndex: 105
+  - text: "\u60B2"
+    standardPinyin: bei
+    isTypeable: 1
+    articleIndex: 106
+  - text: "\u6B22"
+    standardPinyin: huan
+    isTypeable: 1
+    articleIndex: 107
+  - text: "\u79BB"
+    standardPinyin: li
+    isTypeable: 1
+    articleIndex: 108
+  - text: "\u5408"
+    standardPinyin: he
+    isTypeable: 1
+    articleIndex: 109
+  - text: "\uFF0C"
+    standardPinyin: 
+    isTypeable: 0
+    articleIndex: 110
+  - text: "\u6708"
+    standardPinyin: yue
+    isTypeable: 1
+    articleIndex: 111
+  - text: "\u6709"
+    standardPinyin: you
+    isTypeable: 1
+    articleIndex: 112
+  - text: "\u9634"
+    standardPinyin: yin
+    isTypeable: 1
+    articleIndex: 113
+  - text: "\u6674"
+    standardPinyin: qing
+    isTypeable: 1
+    articleIndex: 114
+  - text: "\u5706"
+    standardPinyin: yuan
+    isTypeable: 1
+    articleIndex: 115
+  - text: "\u7F3A"
+    standardPinyin: que
+    isTypeable: 1
+    articleIndex: 116
+  - text: "\uFF0C"
+    standardPinyin: 
+    isTypeable: 0
+    articleIndex: 117
+  - text: "\u6B64"
+    standardPinyin: ci
+    isTypeable: 1
+    articleIndex: 118
+  - text: "\u4E8B"
+    standardPinyin: shi
+    isTypeable: 1
+    articleIndex: 119
+  - text: "\u53E4"
+    standardPinyin: gu
+    isTypeable: 1
+    articleIndex: 120
+  - text: "\u96BE"
+    standardPinyin: nan
+    isTypeable: 1
+    articleIndex: 121
+  - text: "\u5168"
+    standardPinyin: quan
+    isTypeable: 1
+    articleIndex: 122
+  - text: "\u3002"
+    standardPinyin: 
+    isTypeable: 0
+    articleIndex: 123
+  - text: "\u4F46"
+    standardPinyin: dan
+    isTypeable: 1
+    articleIndex: 124
+  - text: "\u613F"
+    standardPinyin: yuan
+    isTypeable: 1
+    articleIndex: 125
+  - text: "\u4EBA"
+    standardPinyin: ren
+    isTypeable: 1
+    articleIndex: 126
+  - text: "\u957F"
+    standardPinyin: zhang
+    isTypeable: 1
+    articleIndex: 127
+  - text: "\u4E45"
+    standardPinyin: jiu
+    isTypeable: 1
+    articleIndex: 128
+  - text: "\uFF0C"
+    standardPinyin: 
+    isTypeable: 0
+    articleIndex: 129
+  - text: "\u5343"
+    standardPinyin: qian
+    isTypeable: 1
+    articleIndex: 130
+  - text: "\u91CC"
+    standardPinyin: li
+    isTypeable: 1
+    articleIndex: 131
+  - text: "\u5171"
+    standardPinyin: gong
+    isTypeable: 1
+    articleIndex: 132
+  - text: "\u5A75"
+    standardPinyin: chan
+    isTypeable: 1
+    articleIndex: 133
+  - text: "\u5A1F"
+    standardPinyin: juan
+    isTypeable: 1
+    articleIndex: 134
+  - text: "\u3002"
+    standardPinyin: 
+    isTypeable: 0
+    articleIndex: 135
+  sentences:
+  - startArticleIndex: 0
+    endArticleIndex: 21
+    text: "\u4E19\u8FB0\u4E2D\u79CB\uFF0C\u6B22\u996E\u8FBE\u65E6\uFF0C\u5927\u9189\uFF0C\u4F5C\u6B64\u7BC7\uFF0C\u517C\u6000\u5B50\u7531\u3002"
+  - startArticleIndex: 22
+    endArticleIndex: 27
+    text: "\u660E\u6708\u51E0\u65F6\u6709\uFF1F"
+  - startArticleIndex: 28
+    endArticleIndex: 33
+    text: "\u628A\u9152\u95EE\u9752\u5929\u3002"
+  - startArticleIndex: 34
+    endArticleIndex: 46
+    text: "\u4E0D\u77E5\u5929\u4E0A\u5BAB\u9619\uFF0C\u4ECA\u5915\u662F\u4F55\u5E74\u3002"
+  - startArticleIndex: 47
+    endArticleIndex: 66
+    text: "\u6211\u6B32\u4E58\u98CE\u5F52\u53BB\uFF0C\u53C8\u6050\u743C\u697C\u7389\u5B87\uFF0C\u9AD8\u5904\u4E0D\u80DC\u5BD2\u3002"
+  - startArticleIndex: 67
+    endArticleIndex: 78
+    text: "\u8D77\u821E\u5F04\u6E05\u5F71\uFF0C\u4F55\u4F3C\u5728\u4EBA\u95F4\u3002"
+  - startArticleIndex: 79
+    endArticleIndex: 90
+    text: "\u8F6C\u6731\u9601\uFF0C\u4F4E\u7EEE\u6237\uFF0C\u7167\u65E0\u7720\u3002"
+  - startArticleIndex: 91
+    endArticleIndex: 103
+    text: "\u4E0D\u5E94\u6709\u6068\uFF0C\u4F55\u4E8B\u957F\u5411\u522B\u65F6\u5706\uFF1F"
+  - startArticleIndex: 104
+    endArticleIndex: 123
+    text: "\u4EBA\u6709\u60B2\u6B22\u79BB\u5408\uFF0C\u6708\u6709\u9634\u6674\u5706\u7F3A\uFF0C\u6B64\u4E8B\u53E4\u96BE\u5168\u3002"
+  - startArticleIndex: 124
+    endArticleIndex: 135
+    text: "\u4F46\u613F\u4EBA\u957F\u4E45\uFF0C\u5343\u91CC\u5171\u5A75\u5A1F\u3002"
