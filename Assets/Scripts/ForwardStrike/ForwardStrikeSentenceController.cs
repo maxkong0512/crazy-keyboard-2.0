@@ -1,0 +1,270 @@
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+
+public sealed class ForwardStrikeSentenceController : MonoBehaviour
+{
+    [SerializeField, HideInInspector] private SentenceFocusArticleData articleData;
+    [SerializeField] private SentenceFocusArticleLoader articleLoader;
+    [SerializeField] private SentenceFocusCurrentSentenceStyleAsset style;
+    [SerializeField] private RectTransform contentRoot;
+    [SerializeField] private TMP_Text characterTemplate;
+    [SerializeField] private int sentenceIndex;
+    [SerializeField] private float characterSpacing = 8f;
+    [SerializeField] private float baselineY;
+    [SerializeField, Min(0f)] private float leftPadding = 20f;
+
+    private readonly List<ForwardStrikeTextCharacter> characters = new List<ForwardStrikeTextCharacter>();
+    private readonly Dictionary<int, ForwardStrikeTextCharacter> byArticleIndex = new Dictionary<int, ForwardStrikeTextCharacter>();
+    private readonly HashSet<int> verifiedIndices = new HashSet<int>();
+
+    public SentenceFocusArticleData ArticleData => articleData;
+    public int SentenceIndex => sentenceIndex;
+    public IReadOnlyList<ForwardStrikeTextCharacter> Characters => characters;
+
+    private void Awake()
+    {
+        if (articleLoader == null)
+        {
+            articleLoader = FindFirstObjectByType<SentenceFocusArticleLoader>();
+        }
+    }
+
+    private void OnEnable()
+    {
+        if (articleLoader != null)
+        {
+            articleLoader.ArticleLoaded += HandleArticleLoaded;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (articleLoader != null)
+        {
+            articleLoader.ArticleLoaded -= HandleArticleLoaded;
+        }
+    }
+
+    private void Start()
+    {
+        if (articleData == null && articleLoader != null)
+        {
+            articleData = articleLoader.ArticleData;
+        }
+    }
+
+    private void HandleArticleLoaded(SentenceFocusArticleData article, SentenceFocusLayoutAsset layout)
+    {
+        articleData = article;
+    }
+
+    public void LoadSentence(SentenceFocusArticleData data, int index)
+    {
+        articleData = data;
+        sentenceIndex = index;
+        verifiedIndices.Clear();
+        ClearCharacters();
+
+        if (articleData == null || contentRoot == null || !articleData.TryGetSentence(index, out SentenceFocusSentenceRange sentence))
+        {
+            return;
+        }
+
+        Canvas.ForceUpdateCanvases();
+        float cursor = -contentRoot.rect.width * 0.5f + leftPadding;
+        for (int i = 0; i < articleData.ContentUnits.Count; i++)
+        {
+            SentenceFocusContentUnit unit = articleData.ContentUnits[i];
+            if (unit == null || unit.articleIndex < sentence.startArticleIndex || unit.articleIndex > sentence.endArticleIndex)
+            {
+                continue;
+            }
+
+            ForwardStrikeTextCharacter character = CreateCharacter(unit);
+            RectTransform rect = character.transform as RectTransform;
+            if (rect != null)
+            {
+                float width = Mathf.Max(1f, rect.rect.width);
+                rect.anchorMin = new Vector2(0.5f, 0.5f);
+                rect.anchorMax = new Vector2(0.5f, 0.5f);
+                rect.pivot = new Vector2(0.5f, 0.5f);
+                rect.anchoredPosition = new Vector2(cursor + width * 0.5f, baselineY);
+                cursor += width + characterSpacing;
+            }
+            characters.Add(character);
+            byArticleIndex[unit.articleIndex] = character;
+        }
+    }
+
+    public List<JudgeTargetCharacter> BuildRemainingTargets()
+    {
+        List<JudgeTargetCharacter> targets = new List<JudgeTargetCharacter>();
+        if (articleData == null || !articleData.TryGetSentence(sentenceIndex, out SentenceFocusSentenceRange sentence))
+        {
+            return targets;
+        }
+
+        for (int i = 0; i < articleData.ContentUnits.Count; i++)
+        {
+            SentenceFocusContentUnit unit = articleData.ContentUnits[i];
+            if (unit == null || !unit.isTypeable ||
+                unit.articleIndex < sentence.startArticleIndex || unit.articleIndex > sentence.endArticleIndex ||
+                verifiedIndices.Contains(unit.articleIndex))
+            {
+                continue;
+            }
+            targets.Add(new JudgeTargetCharacter(unit.text, unit.standardPinyin, unit.articleIndex));
+        }
+        return targets;
+    }
+
+    public bool ApplyResult(JudgeBatchResult result, out int lastAcceptedArticleIndex)
+    {
+        lastAcceptedArticleIndex = -1;
+        bool hasFailure = false;
+        if (result == null || result.characterResults == null)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < result.characterResults.Count; i++)
+        {
+            JudgeCharacterResult item = result.characterResults[i];
+            if (item == null)
+            {
+                continue;
+            }
+
+            if (item.verdict == JudgeVerdict.PASS || item.verdict == JudgeVerdict.FUZZY_PASS)
+            {
+                verifiedIndices.Add(item.articleIndex);
+                lastAcceptedArticleIndex = Mathf.Max(lastAcceptedArticleIndex, item.articleIndex);
+                FadeCharacterAndFollowingPunctuation(item.articleIndex);
+            }
+            else if (item.verdict == JudgeVerdict.FAIL)
+            {
+                hasFailure = true;
+                if (byArticleIndex.TryGetValue(item.articleIndex, out ForwardStrikeTextCharacter failed))
+                {
+                    failed.PulseFailure();
+                }
+            }
+        }
+
+        return !hasFailure && lastAcceptedArticleIndex >= 0;
+    }
+
+    public bool TryGetCharacterPosition(int articleIndex, out Vector3 position)
+    {
+        if (byArticleIndex.TryGetValue(articleIndex, out ForwardStrikeTextCharacter character) && character != null)
+        {
+            position = character.transform.position;
+            return true;
+        }
+        position = Vector3.zero;
+        return false;
+    }
+
+    public bool IsSentenceComplete()
+    {
+        return BuildRemainingTargets().Count == 0;
+    }
+
+    private void FadeCharacterAndFollowingPunctuation(int articleIndex)
+    {
+        if (byArticleIndex.TryGetValue(articleIndex, out ForwardStrikeTextCharacter character) && character != null)
+        {
+            character.FadeOut();
+        }
+
+        if (articleData == null || !articleData.TryGetSentence(sentenceIndex, out SentenceFocusSentenceRange sentence))
+        {
+            return;
+        }
+
+        int unitPosition = -1;
+        for (int i = 0; i < articleData.ContentUnits.Count; i++)
+        {
+            if (articleData.ContentUnits[i] != null && articleData.ContentUnits[i].articleIndex == articleIndex)
+            {
+                unitPosition = i;
+                break;
+            }
+        }
+        if (unitPosition < 0)
+        {
+            return;
+        }
+
+        for (int i = unitPosition + 1; i < articleData.ContentUnits.Count; i++)
+        {
+            SentenceFocusContentUnit following = articleData.ContentUnits[i];
+            if (following == null || following.articleIndex > sentence.endArticleIndex || following.articleIndex < sentence.startArticleIndex)
+            {
+                break;
+            }
+            if (following.isTypeable)
+            {
+                break;
+            }
+            if (byArticleIndex.TryGetValue(following.articleIndex, out ForwardStrikeTextCharacter punctuation))
+            {
+                punctuation.FadeOut();
+            }
+        }
+    }
+
+    private ForwardStrikeTextCharacter CreateCharacter(SentenceFocusContentUnit unit)
+    {
+        TMP_Text text;
+        if (characterTemplate != null)
+        {
+            text = Instantiate(characterTemplate, contentRoot);
+            text.gameObject.SetActive(true);
+        }
+        else
+        {
+            GameObject objectRoot = new GameObject("ForwardStrikeCharacter_" + unit.articleIndex, typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+            objectRoot.transform.SetParent(contentRoot, false);
+            text = objectRoot.GetComponent<TextMeshProUGUI>();
+            if (style != null)
+            {
+                text.font = style.Font;
+                text.fontSize = style.FontSize;
+                text.characterSpacing = style.CharacterSpacing;
+                text.lineSpacing = style.LineSpacing;
+                text.alignment = TextAlignmentOptions.MidlineLeft;
+                text.color = style.TextColor;
+            }
+            text.textWrappingMode = TextWrappingModes.NoWrap;
+            text.overflowMode = TextOverflowModes.Overflow;
+        }
+
+        text.text = unit.text ?? string.Empty;
+        text.ForceMeshUpdate();
+        RectTransform rect = text.transform as RectTransform;
+        if (rect != null)
+        {
+            rect.sizeDelta = new Vector2(Mathf.Max(1f, text.preferredWidth), Mathf.Max(1f, style == null ? 60f : style.FontSize * 1.25f));
+        }
+
+        ForwardStrikeTextCharacter result = text.GetComponent<ForwardStrikeTextCharacter>();
+        if (result == null)
+        {
+            result = text.gameObject.AddComponent<ForwardStrikeTextCharacter>();
+        }
+        result.Initialize(unit.text, unit.articleIndex, unit.isTypeable);
+        return result;
+    }
+
+    private void ClearCharacters()
+    {
+        for (int i = contentRoot == null ? 0 : contentRoot.childCount - 1; i >= 0; i--)
+        {
+            Destroy(contentRoot.GetChild(i).gameObject);
+        }
+        characters.Clear();
+        byArticleIndex.Clear();
+    }
+}
