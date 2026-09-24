@@ -185,7 +185,7 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
             int targetSentence = dynamicTargetSentence;
             int targetArticle = dynamicTargetArticle;
 
-            while (hasDynamicTarget &&
+            while (hasDynamicTarget && !dynamicTargetIsSentenceComplete &&
                 Mathf.Abs(transform.position.x - dynamicTargetPosition.x) > arrivalDistance)
             {
                 float nextX = Mathf.MoveTowards(transform.position.x, dynamicTargetPosition.x, moveSpeed * Time.deltaTime);
@@ -233,34 +233,25 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
     {
         lockedWorldY = transform.position.y;
         State = ForwardStrikeState.ReturningToSpawnPoint;
-        SetRun(true);
-        while (!hasDynamicTarget && spawnPoint != null &&
-            Mathf.Abs(transform.position.x - spawnPoint.position.x) > arrivalDistance)
-        {
-            float nextX = Mathf.MoveTowards(transform.position.x, spawnPoint.position.x, returnSpeed * Time.deltaTime);
-            if (body != null)
-            {
-                body.MovePosition(new Vector2(nextX, lockedWorldY));
-            }
-            else
-            {
-                transform.position = new Vector3(nextX, lockedWorldY, transform.position.z);
-            }
-            yield return null;
-        }
 
-        if (!hasDynamicTarget && spawnPoint != null)
+        // 当前句完成后不再等待 Fighter 到达最后一个文字，
+        // 只使用 SpawnPoint 的 X 坐标立即返回起点；Y 坐标继续保持锁定值。
+        if (spawnPoint != null)
         {
-            Vector3 finalPosition = new Vector3(spawnPoint.position.x, lockedWorldY, transform.position.z);
+            Vector2 finalPosition = new Vector2(spawnPoint.position.x, lockedWorldY);
             if (body != null)
             {
                 body.position = finalPosition;
+                body.linearVelocity = Vector2.zero;
+                body.angularVelocity = 0f;
             }
             else
             {
-                transform.position = finalPosition;
+                transform.position = new Vector3(finalPosition.x, finalPosition.y, transform.position.z);
             }
         }
+        yield return null;
+
         SetRun(false);
         movementRoutine = null;
         State = ForwardStrikeState.Idle;

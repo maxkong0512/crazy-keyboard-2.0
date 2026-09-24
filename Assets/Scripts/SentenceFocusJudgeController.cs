@@ -15,6 +15,20 @@ public sealed class SentenceFocusJudgeController : MonoBehaviour
     public IReadOnlyCollection<int> VerifiedIndices => _verifiedIndices;
     public int LogicalSentenceIndex => _logicalSentenceIndex;
 
+    public bool TryGetCurrentTargetArticleIndex(out int articleIndex)
+    {
+        EnsureLogicalSentenceInitialized();
+        List<JudgeTargetCharacter> targets = BuildRemainingTargets();
+        if (targets.Count > 0)
+        {
+            articleIndex = targets[0].articleIndex;
+            return true;
+        }
+
+        articleIndex = -1;
+        return false;
+    }
+
     public JudgeBatchResult SubmitPinyin(string submittedPinyin)
     {
         return SubmitPinyin(submittedPinyin, false);

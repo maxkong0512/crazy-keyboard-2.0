@@ -72,7 +72,8 @@ public sealed class ForwardStrikeSentenceController : MonoBehaviour
         }
 
         Canvas.ForceUpdateCanvases();
-        float cursor = -contentRoot.rect.width * 0.5f + leftPadding;
+        float layoutStart = -contentRoot.rect.width * 0.5f + leftPadding;
+        float cursor = layoutStart;
         for (int i = 0; i < articleData.ContentUnits.Count; i++)
         {
             SentenceFocusContentUnit unit = articleData.ContentUnits[i];
@@ -94,6 +95,21 @@ public sealed class ForwardStrikeSentenceController : MonoBehaviour
             }
             characters.Add(character);
             byArticleIndex[unit.articleIndex] = character;
+        }
+
+        // 当前句过长时，按“容器宽度 / 当前句总宽度”整体缩小，保持左侧起点不变。
+        // 比例大于等于 1 表示句子没有超出容器，不进行任何缩放。
+        float sentenceWidth = characters.Count > 0
+            ? cursor - layoutStart - characterSpacing
+            : 0f;
+        float containerWidth = contentRoot.rect.width;
+        if (sentenceWidth > 0f && containerWidth > 0f)
+        {
+            float sentenceScale = containerWidth / sentenceWidth;
+            if (sentenceScale < 1f)
+            {
+                ApplySentenceScale(layoutStart, sentenceScale);
+            }
         }
     }
 
@@ -256,6 +272,29 @@ public sealed class ForwardStrikeSentenceController : MonoBehaviour
         }
         result.Initialize(unit.text, unit.articleIndex, unit.isTypeable);
         return result;
+    }
+
+    private void ApplySentenceScale(float layoutStart, float sentenceScale)
+    {
+        for (int i = 0; i < characters.Count; i++)
+        {
+            ForwardStrikeTextCharacter character = characters[i];
+            if (character == null)
+            {
+                continue;
+            }
+
+            RectTransform rect = character.transform as RectTransform;
+            if (rect == null)
+            {
+                continue;
+            }
+
+            Vector2 position = rect.anchoredPosition;
+            position.x = layoutStart + (position.x - layoutStart) * sentenceScale;
+            rect.anchoredPosition = position;
+            rect.localScale *= sentenceScale;
+        }
     }
 
     private void ClearCharacters()

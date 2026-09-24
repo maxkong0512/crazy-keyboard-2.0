@@ -97,6 +97,13 @@ public sealed class SentenceFocusRuntimeCoordinator : MonoBehaviour
 
     public bool NotifyTypingStarted()
     {
+        int targetArticleIndex;
+        if (historyController != null && judgeController != null &&
+            judgeController.TryGetCurrentTargetArticleIndex(out targetArticleIndex))
+        {
+            historyController.ShowPageForArticleIndex(targetArticleIndex);
+        }
+
         if (fighter2DController == null || fighter2DController.IsBusy)
         {
             SentenceFocusDataFlowLogger.LogFlow(

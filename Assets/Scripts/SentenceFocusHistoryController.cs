@@ -14,6 +14,10 @@ public sealed class SentenceFocusHistoryController : MonoBehaviour
 
     private readonly Dictionary<int, GameObject> _characters = new Dictionary<int, GameObject>();
     private readonly List<GameObject> _runtimeObjects = new List<GameObject>();
+    private readonly List<GameObject> _pageObjects = new List<GameObject>();
+    private readonly List<int> _pageLastTypeableIndices = new List<int>();
+    private readonly Dictionary<int, int> _articleIndexToPage = new Dictionary<int, int>();
+    private int _currentPage;
 
     private void OnEnable()
     {
@@ -59,6 +63,12 @@ public sealed class SentenceFocusHistoryController : MonoBehaviour
             return;
         }
 
+        SentenceFocusDataFlowLogger.LogFlow(
+            "HISTORY_LAYOUT_BUILD_BEGIN article=" + article.ArticleId +
+            " layout=" + layout.LayoutId +
+            " bodyRect=" + (bodyContainer != null ? bodyContainer.rect.size.ToString() : "<null>") +
+            " bodySizeDelta=" + (bodyContainer != null ? bodyContainer.sizeDelta.ToString() : "<null>"));
+
         ApplySingleLineStyle(titleText, article.Title, layout.TitleStyle);
         string authorText = string.IsNullOrWhiteSpace(article.Dynasty)
             ? article.AuthorName
@@ -72,6 +82,11 @@ public sealed class SentenceFocusHistoryController : MonoBehaviour
 
         EnsureBodyLayout(layout);
         BuildBody(article, layout);
+        ShowPage(0);
+        SentenceFocusDataFlowLogger.LogFlow(
+            "HISTORY_LAYOUT_BUILD_END pages=" + _pageObjects.Count +
+            " characters=" + _characters.Count +
+            " currentPage=" + _currentPage);
     }
 
     public void RevealCharacter(int articleIndex)
@@ -90,6 +105,32 @@ public sealed class SentenceFocusHistoryController : MonoBehaviour
         }
 
         StartCoroutine(Reveal(group, characterObject.transform as RectTransform));
+
+        if (_articleIndexToPage.TryGetValue(articleIndex, out int pageIndex) &&
+            pageIndex == _currentPage &&
+            pageIndex < _pageLastTypeableIndices.Count &&
+            articleIndex == _pageLastTypeableIndices[pageIndex])
+        {
+            ShowPage(pageIndex + 1);
+        }
+    }
+
+    public void ShowPreviousPage()
+    {
+        ShowPage(_currentPage - 1);
+    }
+
+    public void ShowNextPage()
+    {
+        ShowPage(_currentPage + 1);
+    }
+
+    public void ShowPageForArticleIndex(int articleIndex)
+    {
+        if (_articleIndexToPage.TryGetValue(articleIndex, out int pageIndex))
+        {
+            ShowPage(pageIndex);
+        }
     }
 
     private IEnumerator Reveal(CanvasGroup group, RectTransform rectTransform)
@@ -124,17 +165,10 @@ public sealed class SentenceFocusHistoryController : MonoBehaviour
         }
 
         VerticalLayoutGroup bodyLayout = bodyContainer.GetComponent<VerticalLayoutGroup>();
-        if (bodyLayout == null)
+        if (bodyLayout != null)
         {
-            bodyLayout = bodyContainer.gameObject.AddComponent<VerticalLayoutGroup>();
+            bodyLayout.enabled = false;
         }
-
-        bodyLayout.spacing = layout.SentenceSpacing;
-        bodyLayout.childAlignment = ConvertAlignment(layout.BodyStyle.alignment);
-        bodyLayout.childControlWidth = true;
-        bodyLayout.childControlHeight = false;
-        bodyLayout.childForceExpandWidth = true;
-        bodyLayout.childForceExpandHeight = false;
     }
 
     private void BuildBody(SentenceFocusArticleData article, SentenceFocusLayoutAsset layout)
@@ -145,6 +179,17 @@ public sealed class SentenceFocusHistoryController : MonoBehaviour
             return;
         }
 
+        Canvas.ForceUpdateCanvases();
+        float pageWidth = GetBodyWidth();
+        float pageHeight = GetBodyHeight();
+        int linesPerPage = CalculateLinesPerPage(layout, pageHeight);
+        SentenceFocusDataFlowLogger.LogFlow(
+            "HISTORY_LAYOUT_METRICS bodyWidth=" + pageWidth.ToString("F2") +
+            " bodyHeight=" + pageHeight.ToString("F2") +
+            " lineHeight=" + layout.LineHeight.ToString("F2") +
+            " sentenceSpacing=" + layout.SentenceSpacing.ToString("F2") +
+            " linesPerPage=" + linesPerPage);
+        int builtSentenceCount = 0;
         for (int sentenceIndex = 0; sentenceIndex < sentences.Count; sentenceIndex++)
         {
             SentenceFocusSentenceRange sentence = sentences[sentenceIndex];
@@ -153,15 +198,35 @@ public sealed class SentenceFocusHistoryController : MonoBehaviour
                 continue;
             }
 
+            int pageIndex = builtSentenceCount / linesPerPage;
+            int lineIndexInPage = builtSentenceCount % linesPerPage;
+            RectTransform page = GetOrCreatePage(pageIndex, pageWidth, pageHeight);
+
             GameObject lineObject = new GameObject("SentenceLine_" + sentenceIndex, typeof(RectTransform));
-            lineObject.transform.SetParent(bodyContainer, false);
+            lineObject.transform.SetParent(page, false);
             _runtimeObjects.Add(lineObject);
             RectTransform line = lineObject.GetComponent<RectTransform>();
             LayoutElement lineElement = lineObject.AddComponent<LayoutElement>();
             float lineHeight = Mathf.Max(10f, layout.LineHeight);
             lineElement.minHeight = lineHeight;
             lineElement.preferredHeight = lineHeight;
-            line.sizeDelta = new Vector2(line.sizeDelta.x, lineHeight);
+            lineElement.minWidth = pageWidth;
+            lineElement.preferredWidth = pageWidth;
+            line.anchorMin = new Vector2(0.5f, 0.5f);
+            line.anchorMax = new Vector2(0.5f, 0.5f);
+            line.pivot = new Vector2(0.5f, 0.5f);
+            line.sizeDelta = new Vector2(pageWidth, lineHeight);
+            float lineY = pageHeight * 0.5f - lineHeight * 0.5f -
+                lineIndexInPage * (lineHeight + Mathf.Max(0f, layout.SentenceSpacing));
+            line.anchoredPosition = new Vector2(0f, lineY);
+            SentenceFocusDataFlowLogger.LogFlow(
+                "HISTORY_LAYOUT_LINE page=" + pageIndex +
+                " line=" + lineIndexInPage +
+                " sentence=" + sentenceIndex +
+                " range=" + sentence.startArticleIndex + "-" + sentence.endArticleIndex +
+                " pageRect=" + page.rect.size.ToString() +
+                " lineRect=" + line.rect.size.ToString() +
+                " lineAnchored=" + line.anchoredPosition.ToString());
 
             List<GameObject> lineCharacters = new List<GameObject>();
             for (int i = 0; i < article.ContentUnits.Count; i++)
@@ -180,16 +245,120 @@ public sealed class SentenceFocusHistoryController : MonoBehaviour
                 if (characterObject != null)
                 {
                     _characters[unit.articleIndex] = characterObject;
+                    _articleIndexToPage[unit.articleIndex] = pageIndex;
+                    if (unit.isTypeable)
+                    {
+                        _pageLastTypeableIndices[pageIndex] = unit.articleIndex;
+                    }
                     _runtimeObjects.Add(characterObject);
                     lineCharacters.Add(characterObject);
+                    RectTransform characterRect = characterObject.transform as RectTransform;
+                    LayoutElement characterElement = characterObject.GetComponent<LayoutElement>();
+                    SentenceFocusDataFlowLogger.LogFlow(
+                        "HISTORY_LAYOUT_CHAR_CREATE page=" + pageIndex +
+                        " line=" + lineIndexInPage +
+                        " articleIndex=" + unit.articleIndex +
+                        " text=" + unit.text +
+                        " preferredWidth=" + (characterElement != null ? characterElement.preferredWidth.ToString("F2") : "<null>") +
+                        " rect=" + (characterRect != null ? characterRect.rect.size.ToString() : "<null>"));
                 }
             }
 
-            ArrangeLineCharacters(line, lineCharacters, layout.BodyStyle);
+            ArrangeLineCharacters(line, lineCharacters, layout.BodyStyle, pageWidth, pageIndex, lineIndexInPage);
+            builtSentenceCount++;
         }
     }
 
-    private static void ArrangeLineCharacters(RectTransform line, List<GameObject> characters, SentenceFocusLayoutAsset.TextStyle style)
+    private float GetBodyWidth()
+    {
+        if (bodyContainer == null)
+        {
+            return 1f;
+        }
+
+        float width = bodyContainer.rect.width;
+        if (width <= 0f)
+        {
+            width = bodyContainer.sizeDelta.x;
+        }
+        if (width <= 0f && bodyContainer.parent is RectTransform parent)
+        {
+            width = parent.rect.width;
+        }
+        return Mathf.Max(1f, width);
+    }
+
+    private float GetBodyHeight()
+    {
+        if (bodyContainer == null)
+        {
+            return 1f;
+        }
+
+        float height = bodyContainer.rect.height;
+        if (height <= 0f)
+        {
+            height = bodyContainer.sizeDelta.y;
+        }
+        if (height <= 0f && bodyContainer.parent is RectTransform parent)
+        {
+            height = parent.rect.height;
+        }
+        return Mathf.Max(1f, height);
+    }
+
+    private int CalculateLinesPerPage(SentenceFocusLayoutAsset layout, float pageHeight)
+    {
+        float lineHeight = Mathf.Max(10f, layout.LineHeight);
+        float spacing = Mathf.Max(0f, layout.SentenceSpacing);
+        return Mathf.Max(1, Mathf.FloorToInt((pageHeight + spacing) / (lineHeight + spacing)));
+    }
+
+    private RectTransform GetOrCreatePage(int pageIndex, float pageWidth, float pageHeight)
+    {
+        while (_pageObjects.Count <= pageIndex)
+        {
+            int newPageIndex = _pageObjects.Count;
+            GameObject pageObject = new GameObject("HistoryPage_" + newPageIndex, typeof(RectTransform));
+            pageObject.transform.SetParent(bodyContainer, false);
+
+            RectTransform page = pageObject.GetComponent<RectTransform>();
+            page.anchorMin = new Vector2(0.5f, 0.5f);
+            page.anchorMax = new Vector2(0.5f, 0.5f);
+            page.pivot = new Vector2(0.5f, 0.5f);
+            page.sizeDelta = new Vector2(pageWidth, pageHeight);
+
+            // 生成阶段必须保持页面 Active，否则隐藏页面中的 TMP 可能返回错误的
+            // preferredWidth，导致后续页面字符宽度异常并发生重叠。
+            pageObject.SetActive(true);
+            _pageObjects.Add(pageObject);
+            _pageLastTypeableIndices.Add(-1);
+            _runtimeObjects.Add(pageObject);
+        }
+
+        return _pageObjects[pageIndex].GetComponent<RectTransform>();
+    }
+
+    private void ShowPage(int pageIndex)
+    {
+        if (_pageObjects.Count == 0)
+        {
+            _currentPage = 0;
+            return;
+        }
+
+        _currentPage = Mathf.Clamp(pageIndex, 0, _pageObjects.Count - 1);
+        for (int i = 0; i < _pageObjects.Count; i++)
+        {
+            if (_pageObjects[i] != null)
+            {
+                _pageObjects[i].SetActive(i == _currentPage);
+            }
+        }
+
+    }
+
+    private static void ArrangeLineCharacters(RectTransform line, List<GameObject> characters, SentenceFocusLayoutAsset.TextStyle style, float containerWidth, int pageIndex, int lineIndexInPage)
     {
         if (line == null || characters == null || characters.Count == 0 || style == null)
         {
@@ -203,7 +372,6 @@ public sealed class SentenceFocusHistoryController : MonoBehaviour
             totalCharacterWidth += element != null ? element.preferredWidth : 0f;
         }
 
-        float containerWidth = line.parent is RectTransform parent ? parent.rect.width : line.rect.width;
         float containerHeight = line.rect.height > 0f ? line.rect.height : style.fontSize * 1.25f;
         float baseSpacing = style.characterSpacing;
         float availableExtra = Mathf.Max(0f, containerWidth - totalCharacterWidth - baseSpacing * Mathf.Max(0, characters.Count - 1));
@@ -229,6 +397,15 @@ public sealed class SentenceFocusHistoryController : MonoBehaviour
             character.anchorMax = new Vector2(0.5f, 0.5f);
             character.pivot = new Vector2(0.5f, 0.5f);
             character.anchoredPosition = new Vector2(cursor + width * 0.5f, y);
+            SentenceFocusDataFlowLogger.LogFlow(
+                "HISTORY_LAYOUT_CHAR_POS page=" + pageIndex +
+                " line=" + lineIndexInPage +
+                " object=" + characters[i].name +
+                " width=" + width.ToString("F2") +
+                " x=" + character.anchoredPosition.x.ToString("F2") +
+                " y=" + character.anchoredPosition.y.ToString("F2") +
+                " lineWidth=" + line.rect.width.ToString("F2") +
+                " containerWidth=" + containerWidth.ToString("F2"));
             cursor += width + spacing;
         }
     }
@@ -350,6 +527,10 @@ public sealed class SentenceFocusHistoryController : MonoBehaviour
     private void ClearRuntimeObjects()
     {
         _characters.Clear();
+        _pageObjects.Clear();
+        _pageLastTypeableIndices.Clear();
+        _articleIndexToPage.Clear();
+        _currentPage = 0;
         for (int i = 0; i < _runtimeObjects.Count; i++)
         {
             if (_runtimeObjects[i] != null)
