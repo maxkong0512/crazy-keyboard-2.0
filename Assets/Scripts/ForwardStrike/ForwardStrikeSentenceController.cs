@@ -9,6 +9,7 @@ public sealed class ForwardStrikeSentenceController : MonoBehaviour
     [SerializeField] private SentenceFocusCurrentSentenceStyleAsset style;
     [SerializeField] private RectTransform contentRoot;
     [SerializeField] private TMP_Text characterTemplate;
+    [SerializeField] private ForwardStrikePinyinHintController pinyinHintController;
     [SerializeField] private int sentenceIndex;
     [SerializeField] private float characterSpacing = 8f;
     [SerializeField] private float baselineY;
@@ -27,6 +28,10 @@ public sealed class ForwardStrikeSentenceController : MonoBehaviour
         if (articleLoader == null)
         {
             articleLoader = FindFirstObjectByType<SentenceFocusArticleLoader>();
+        }
+        if (pinyinHintController == null)
+        {
+            pinyinHintController = FindFirstObjectByType<ForwardStrikePinyinHintController>();
         }
     }
 
@@ -65,6 +70,10 @@ public sealed class ForwardStrikeSentenceController : MonoBehaviour
         sentenceIndex = index;
         verifiedIndices.Clear();
         ClearCharacters();
+        if (pinyinHintController != null)
+        {
+            pinyinHintController.ClearHints();
+        }
 
         if (articleData == null || contentRoot == null || !articleData.TryGetSentence(index, out SentenceFocusSentenceRange sentence))
         {
@@ -95,6 +104,13 @@ public sealed class ForwardStrikeSentenceController : MonoBehaviour
             }
             characters.Add(character);
             byArticleIndex[unit.articleIndex] = character;
+            if (pinyinHintController != null && unit.isTypeable)
+            {
+                pinyinHintController.CreateHint(
+                    character.transform as RectTransform,
+                    unit.standardPinyin,
+                    unit.articleIndex);
+            }
         }
 
         // 当前句过长时，按“容器宽度 / 当前句总宽度”整体缩小，保持左侧起点不变。

@@ -12,4 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e19db735806b84c3fb317f00027dc116, type: 3}
   m_Name: SentenceFocusLayoutCatalog
   m_EditorClassIdentifier: Assembly-CSharp::SentenceFocusLayoutCatalog
-  entries: []
+  entries:
+  - layoutId: guwen
+    layout: {fileID: 11400000, guid: 3235446c055454a1582de90fc997ecb7, type: 2}
+  - layoutId: qiyan_jueju
+    layout: {fileID: 11400000, guid: 42f2ff0b532ac4b60b5a6a6634578c39, type: 2}

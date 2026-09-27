@@ -11,6 +11,7 @@ public sealed class SentenceFocusLayoutAssetEditor : Editor
     private SerializedProperty _sentenceSpacing;
     private SerializedProperty _characterSpacing;
     private SerializedProperty _includePunctuation;
+    private SerializedProperty _breakLineBySentence;
     private SerializedProperty _enterAnimation;
     private SerializedProperty _animationDuration;
     private SerializedProperty _initialScale;
@@ -24,6 +25,7 @@ public sealed class SentenceFocusLayoutAssetEditor : Editor
         _sentenceSpacing = serializedObject.FindProperty("sentenceSpacing");
         _characterSpacing = serializedObject.FindProperty("characterSpacing");
         _includePunctuation = serializedObject.FindProperty("includePunctuation");
+        _breakLineBySentence = serializedObject.FindProperty("breakLineBySentence");
         _enterAnimation = serializedObject.FindProperty("enterAnimation");
         _animationDuration = serializedObject.FindProperty("animationDuration");
         _initialScale = serializedObject.FindProperty("initialScale");
@@ -48,6 +50,14 @@ public sealed class SentenceFocusLayoutAssetEditor : Editor
         EditorGUILayout.HelpBox("Line Height 是每个历史句子行的基础高度，数值越小句子越紧；最小值为 10。Sentence Spacing 只表示句子之间额外增加的距离。", MessageType.Info);
         EditorGUILayout.PropertyField(_characterSpacing, new GUIContent("Character Spacing"));
         EditorGUILayout.PropertyField(_includePunctuation, new GUIContent("Include Punctuation"));
+        if (_breakLineBySentence != null)
+        {
+            EditorGUILayout.PropertyField(_breakLineBySentence, new GUIContent("Break Line By Sentence"));
+        }
+        else
+        {
+            EditorGUILayout.HelpBox("Break Line By Sentence 字段尚未完成重新编译，请等待 Unity 编译完成后重新选择资源。", MessageType.Warning);
+        }
 
         EditorGUILayout.Space(6f);
         EditorGUILayout.LabelField("历史字符动画", EditorStyles.boldLabel);

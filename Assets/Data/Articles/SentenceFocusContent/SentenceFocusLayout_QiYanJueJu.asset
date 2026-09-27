@@ -14,30 +14,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SentenceFocusLayoutAsset
   layoutId: qiyan_jueju
   titleStyle:
-    font: {fileID: 11400000, guid: 883d156e789734bc08494e66fd017dc7, type: 2}
+    font: {fileID: 11400000, guid: 2b0a44fc8e80546d39f13aba3d67170a, type: 2}
     fontSize: 48
-    color: {r: 0.2, g: 0.2, b: 0.2, a: 1}
+    color: {r: 0, g: 0, b: 0, a: 1}
     characterSpacing: 0
     lineSpacing: 20
     alignment: 514
   authorStyle:
-    font: {fileID: 11400000, guid: 883d156e789734bc08494e66fd017dc7, type: 2}
+    font: {fileID: 11400000, guid: 2b0a44fc8e80546d39f13aba3d67170a, type: 2}
     fontSize: 30
-    color: {r: 0.2, g: 0.2, b: 0.2, a: 1}
+    color: {r: 0, g: 0, b: 0, a: 1}
     characterSpacing: 0
     lineSpacing: 20
-    alignment: 514
+    alignment: 258
   bodyStyle:
-    font: {fileID: 11400000, guid: 883d156e789734bc08494e66fd017dc7, type: 2}
+    font: {fileID: 11400000, guid: 2b0a44fc8e80546d39f13aba3d67170a, type: 2}
     fontSize: 42
-    color: {r: 0.2, g: 0.2, b: 0.2, a: 1}
+    color: {r: 0, g: 0, b: 0, a: 1}
     characterSpacing: 0
     lineSpacing: 20
-    alignment: 514
+    alignment: 258
   sentenceSpacing: 20
   lineHeight: 30
   characterSpacing: 0
   includePunctuation: 1
+  breakLineBySentence: 1
   enterAnimation: 3
   animationDuration: 0.24
   initialScale: 0.7

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab39bdd9003fe41cd8d82aad8c3041c6, type: 3}
   m_Name: SentenceFocusCurrentSentenceStyle
   m_EditorClassIdentifier: Assembly-CSharp::SentenceFocusCurrentSentenceStyleAsset
-  font: {fileID: 11400000, guid: 883d156e789734bc08494e66fd017dc7, type: 2}
-  fontSize: 50
+  font: {fileID: 11400000, guid: 2b0a44fc8e80546d39f13aba3d67170a, type: 2}
+  fontSize: 40
   characterSpacing: 0
   lineSpacing: 0
   alignment: 513

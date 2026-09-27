@@ -56,6 +56,7 @@ public sealed class SentenceFocusLayoutAsset : ScriptableObject
     [SerializeField, Min(10f)] private float lineHeight = 10f;
     [SerializeField, Min(0f)] private float characterSpacing;
     [SerializeField] private bool includePunctuation = true;
+    [SerializeField] private bool breakLineBySentence = true;
 
     [Header("历史字符动画")]
     [SerializeField] private EnterAnimation enterAnimation = EnterAnimation.FadeAndScaleIn;
@@ -70,6 +71,7 @@ public sealed class SentenceFocusLayoutAsset : ScriptableObject
     public float LineHeight => lineHeight;
     public float CharacterSpacing => characterSpacing;
     public bool IncludePunctuation => includePunctuation;
+    public bool BreakLineBySentence => breakLineBySentence;
     public EnterAnimation Animation => enterAnimation;
     public float AnimationDuration => animationDuration;
     public float InitialScale => initialScale;

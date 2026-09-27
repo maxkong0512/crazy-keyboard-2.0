@@ -118,6 +118,21 @@ MonoBehaviour:
     baseCharactersPerRow: 0
     normalTextColor: {r: 1, g: 1, b: 1, a: 1}
     verifiedTextColor: {r: 0, g: 1, b: 0, a: 1}
+  - articleId: teng_wang_ge_xu_003
+    layoutAsset: {fileID: 0}
+    font: {fileID: 11400000, guid: 883d156e789734bc08494e66fd017dc7, type: 2}
+    fontSize: 50
+    flowDirection: 0
+    alignment: 257
+    lineSpacing: 25
+    characterSpacing: 20
+    columnSpacing: 0
+    rowSpacing: 0
+    safeMargin: 22
+    baseRowsPerColumn: 16
+    baseCharactersPerRow: 42
+    normalTextColor: {r: 0, g: 0, b: 0, a: 1}
+    verifiedTextColor: {r: 1, g: 0, b: 0, a: 1}
   defaultStyle:
     articleId: 
     layoutAsset: {fileID: 0}
