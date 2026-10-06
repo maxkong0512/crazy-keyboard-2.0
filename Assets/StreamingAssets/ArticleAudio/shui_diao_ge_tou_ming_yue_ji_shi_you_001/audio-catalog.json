@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 2,
+  "articleId": "shui_diao_ge_tou_ming_yue_ji_shi_you_001",
+  "title": "水调歌头·明月几时有",
+  "introText": "《水调歌头·明月几时有》，作者：苏轼，朝代：宋。",
+  "bodySentenceAudioOffset": 1,
+  "defaultVoiceId": "narrator",
+  "resourceId": "seed-icl-2.0",
+  "voices": [
+    {
+      "voiceId": "narrator",
+      "displayName": "narrator",
+      "voiceType": "S_5OtmmCCg2",
+      "manifestUrl": "narrator/manifest.json",
+      "enabled": true
+    }
+  ]
+}

@@ -17,6 +17,8 @@ public sealed class SentenceFocusRuntimeCoordinator : MonoBehaviour
     [SerializeField] private FighterAttackTextDisappearController textDisappearController;
     [Tooltip("单行文字传送带控制器。为空时运行时自动创建；建议将其加入场景后调节速度参数。")]
     [SerializeField] private SentenceFocusConveyorController conveyorController;
+    [Tooltip("多配音逐句音频控制器。为空时运行时自动查找或创建。")]
+    [SerializeField] private SentenceFocusAudioController audioController;
     [SerializeField, Min(0f)] private float characterDisappearDuration = 0.2f;
     [Tooltip("输出验证批次、句子完成状态和下一目标日志。仅用于诊断。") ]
     [SerializeField] private bool logPositionDiagnostics;
@@ -70,6 +72,15 @@ public sealed class SentenceFocusRuntimeCoordinator : MonoBehaviour
             conveyorController = gameObject.AddComponent<SentenceFocusConveyorController>();
         }
         conveyorController.Initialize(currentSentenceController);
+
+        if (audioController == null)
+        {
+            audioController = FindFirstObjectByType<SentenceFocusAudioController>();
+        }
+        if (audioController == null)
+        {
+            audioController = gameObject.AddComponent<SentenceFocusAudioController>();
+        }
     }
 
     private void OnEnable()
@@ -173,6 +184,11 @@ public sealed class SentenceFocusRuntimeCoordinator : MonoBehaviour
                     hasAcceptedBatch |= HasAcceptedResults(pendingBatch.result);
 
                     yield return ProcessBatch(pendingBatch.result, pendingBatch.attackAlreadyPlayed);
+
+                    if (pendingBatch.sentenceCompleted && audioController != null)
+                    {
+                        audioController.EnqueueSentence(pendingBatch.result.sentenceIndex);
+                    }
 
                     // 当前视觉句完成后，先等待它的传送带内容离场并加载下一句，
                     // 再处理队列中可能已经提前验证的下一句结果。否则下一句结果会

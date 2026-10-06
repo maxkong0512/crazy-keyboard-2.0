@@ -8,6 +8,8 @@ public sealed class ForwardStrikeRuntimeCoordinator : MonoBehaviour
     [SerializeField] private ForwardStrikeSentenceController sentenceController;
     [SerializeField] private ForwardStrikeFighterController fighter;
     [SerializeField] private SentenceFocusHistoryController historyController;
+    [Tooltip("逐句多配音音频控制器。为空时运行时自动查找场景中的音频控制器。")]
+    [SerializeField] private SentenceFocusAudioController audioController;
     [SerializeField] private JudgeDifficulty difficulty = JudgeDifficulty.Normal;
     [SerializeField] private int startSentenceIndex;
     [SerializeField] private bool loadOnStart = true;
@@ -34,9 +36,41 @@ public sealed class ForwardStrikeRuntimeCoordinator : MonoBehaviour
         {
             historyController = FindFirstObjectByType<SentenceFocusHistoryController>();
         }
+        if (audioController == null)
+        {
+            audioController = FindFirstObjectByType<SentenceFocusAudioController>();
+        }
         if (loadOnStart)
         {
             LoadSentence(startSentenceIndex);
+            StartCoroutine(EnqueueOpeningSentenceWhenReady());
+        }
+    }
+
+    private IEnumerator EnqueueOpeningSentenceWhenReady()
+    {
+        if (audioController == null || articleData == null || activeSentenceIndex < 0)
+        {
+            yield break;
+        }
+
+        // ArticleLoader 与 AudioController 的 Awake/Start 顺序可能不同，
+        // 等待音频控制器完成当前文章初始化后再播放开场句。
+        while (audioController != null && audioController.ArticleId != articleData.ArticleId)
+        {
+            yield return null;
+        }
+
+        if (audioController != null)
+        {
+            audioController.EnqueueSentence(activeSentenceIndex);
+
+            // 标题音频播放完成后无条件播放正文第一句，
+            // 不等待第一句验证，也不改变后续正文按验证结果入队的逻辑。
+            if (articleData.TryGetSentence(activeSentenceIndex, out SentenceFocusSentenceRange firstBodySentence))
+            {
+                audioController.EnqueueSentence(activeSentenceIndex + 1);
+            }
         }
     }
 
@@ -106,6 +140,14 @@ public sealed class ForwardStrikeRuntimeCoordinator : MonoBehaviour
             int nextIndex = activeSentenceIndex + 1;
             if (articleData != null && articleData.TryGetSentence(nextIndex, out SentenceFocusSentenceRange nextSentence))
             {
+                // 当前句验证通过后才允许下一句进入音频队列；
+                // AudioController 会等当前音频播放完后再顺序播放它。
+                if (audioController != null)
+                {
+                    // 音频 0 是标题元数据，正文句子的音频索引整体 +1。
+                    audioController.EnqueueSentence(nextIndex + 1);
+                }
+
                 LoadSentence(nextIndex);
             }
         }

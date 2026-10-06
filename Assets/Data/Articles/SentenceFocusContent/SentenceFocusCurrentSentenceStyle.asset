@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: SentenceFocusCurrentSentenceStyle
   m_EditorClassIdentifier: Assembly-CSharp::SentenceFocusCurrentSentenceStyleAsset
   font: {fileID: 11400000, guid: 2b0a44fc8e80546d39f13aba3d67170a, type: 2}
-  fontSize: 40
+  fontSize: 42
   characterSpacing: 0
   lineSpacing: 0
   alignment: 513
-  textColor: {r: 0, g: 0, b: 0, a: 1}
+  textColor: {r: 0.9411765, g: 0.9019608, b: 0.5490196, a: 1}
