@@ -6,6 +6,9 @@ public sealed class ForwardStrikeRuntimeCoordinator : MonoBehaviour
 {
     [SerializeField, HideInInspector] private SentenceFocusArticleData articleData;
     [SerializeField] private ForwardStrikeSentenceController sentenceController;
+    [Tooltip("多个角色的统一控制器。配置后优先使用当前角色；为空时兼容旧版单 Fighter 引用。")]
+    [SerializeField] private ForwardStrikeFighterGroupController fighterGroupController;
+    [Tooltip("旧版单 Fighter 引用。仅当 Fighter Group Controller 为空时使用。")]
     [SerializeField] private ForwardStrikeFighterController fighter;
     [SerializeField] private SentenceFocusHistoryController historyController;
     [Tooltip("逐句多配音音频控制器。为空时运行时自动查找场景中的音频控制器。")]
@@ -16,6 +19,9 @@ public sealed class ForwardStrikeRuntimeCoordinator : MonoBehaviour
 
     private int activeSentenceIndex = -1;
     private Coroutine loadNextRoutine;
+
+    private ForwardStrikeFighterController ActiveFighter =>
+        fighterGroupController != null ? fighterGroupController.CurrentFighter : fighter;
 
     private void Start()
     {
@@ -28,7 +34,11 @@ public sealed class ForwardStrikeRuntimeCoordinator : MonoBehaviour
         {
             sentenceController = FindFirstObjectByType<ForwardStrikeSentenceController>();
         }
-        if (fighter == null)
+        if (fighterGroupController == null)
+        {
+            fighterGroupController = FindFirstObjectByType<ForwardStrikeFighterGroupController>();
+        }
+        if (fighter == null && fighterGroupController == null)
         {
             fighter = FindFirstObjectByType<ForwardStrikeFighterController>();
         }
@@ -76,17 +86,17 @@ public sealed class ForwardStrikeRuntimeCoordinator : MonoBehaviour
 
     public void NotifyTypingStarted()
     {
-        if (fighter != null)
+        if (ActiveFighter != null)
         {
-            fighter.BeginContinuousAttack();
+            ActiveFighter.BeginContinuousAttack();
         }
     }
 
     public void Submit(string submittedPinyin)
     {
-        if (fighter != null)
+        if (ActiveFighter != null)
         {
-            fighter.StopAttackAndReturnToIdle();
+            ActiveFighter.StopAttackAndReturnToIdle();
         }
         if (string.IsNullOrWhiteSpace(submittedPinyin) || sentenceController == null)
         {
@@ -124,14 +134,14 @@ public sealed class ForwardStrikeRuntimeCoordinator : MonoBehaviour
         }
         // 失败不会撤销已经通过的结果，也不会改变 Fighter 当前目标。
         // 只要本次提交中存在通过项，就继续使用最后一个通过字符作为最新目标。
-        if (lastAcceptedArticleIndex < 0 || fighter == null ||
+        if (lastAcceptedArticleIndex < 0 || ActiveFighter == null ||
             !sentenceController.TryGetCharacterPosition(lastAcceptedArticleIndex, out Vector3 targetPosition))
         {
             return;
         }
 
         bool complete = sentenceController.IsSentenceComplete();
-        fighter.SetOrUpdateDynamicTarget(activeSentenceIndex, lastAcceptedArticleIndex, targetPosition.x, complete);
+        ActiveFighter.SetOrUpdateDynamicTarget(activeSentenceIndex, lastAcceptedArticleIndex, targetPosition.x, complete);
 
         if (complete)
         {
@@ -162,9 +172,9 @@ public sealed class ForwardStrikeRuntimeCoordinator : MonoBehaviour
 
         activeSentenceIndex = index;
         sentenceController.LoadSentence(articleData, index);
-        if (fighter != null)
+        if (ActiveFighter != null)
         {
-            fighter.StopAttackAndReturnToIdle();
+            ActiveFighter.StopAttackAndReturnToIdle();
         }
     }
 
@@ -172,11 +182,11 @@ public sealed class ForwardStrikeRuntimeCoordinator : MonoBehaviour
     {
         // SetOrUpdateDynamicTarget 启动协程后，状态会在下一帧进入移动；先让移动流程建立。
         yield return null;
-        while (fighter != null && (fighter.IsMoving || fighter.HasPendingTarget))
+        while (ActiveFighter != null && (ActiveFighter.IsMoving || ActiveFighter.HasPendingTarget))
         {
             yield return null;
         }
-        while (fighter != null && fighter.State != ForwardStrikeFighterController.ForwardStrikeState.Idle)
+        while (ActiveFighter != null && ActiveFighter.State != ForwardStrikeFighterController.ForwardStrikeState.Idle)
         {
             yield return null;
         }

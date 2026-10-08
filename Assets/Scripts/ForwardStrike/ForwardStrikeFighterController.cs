@@ -58,9 +58,62 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
         {
             // ForwardStrike 只允许水平移动，避免重力、碰撞或物理求解改变 Y。
             body.constraints |= RigidbodyConstraints2D.FreezePositionY;
-            lockedWorldY = body.position.y;
         }
+        SnapToSpawnPointIfConfigured();
         StopAttackAndReturnToIdle();
+    }
+
+    /// <summary>
+    /// 当前 Fighter 的独立 SpawnPoint 的世界 Y。未配置时回退到自身位置。
+    /// </summary>
+    public float SpawnPointWorldY => spawnPoint != null ? spawnPoint.position.y : transform.position.y;
+
+    /// <summary>
+    /// 当前 Fighter 的世界 X，优先读取 Rigidbody2D，避免 Transform 尚未同步。
+    /// </summary>
+    public float WorldPositionX => body != null ? body.position.x : transform.position.x;
+
+    /// <summary>
+    /// 切换角色时保留传入的世界 X，使用本 Fighter SpawnPoint 的 Y。
+    /// </summary>
+    public void PlaceAtHorizontalPosition(float worldX)
+    {
+        Vector3 current = transform.position;
+        Vector3 target = new Vector3(worldX, SpawnPointWorldY, current.z);
+        lockedWorldY = target.y;
+
+        if (body != null)
+        {
+            body.position = new Vector2(target.x, target.y);
+            body.linearVelocity = Vector2.zero;
+            body.angularVelocity = 0f;
+        }
+        else
+        {
+            transform.position = target;
+        }
+    }
+
+    private void SnapToSpawnPointIfConfigured()
+    {
+        if (spawnPoint == null || spawnPoint == transform)
+        {
+            lockedWorldY = body != null ? body.position.y : transform.position.y;
+            return;
+        }
+
+        Vector3 spawnPosition = spawnPoint.position;
+        lockedWorldY = spawnPosition.y;
+        if (body != null)
+        {
+            body.position = new Vector2(spawnPosition.x, spawnPosition.y);
+            body.linearVelocity = Vector2.zero;
+            body.angularVelocity = 0f;
+        }
+        else
+        {
+            transform.position = new Vector3(spawnPosition.x, spawnPosition.y, transform.position.z);
+        }
     }
 
     private void FixedUpdate()
@@ -116,6 +169,26 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
         {
             movementRoutine = StartCoroutine(ReturnToSpawnRoutine());
         }
+    }
+
+    /// <summary>
+    /// 清除当前动作和所有移动目标，供 Fighter 角色切换时使用。
+    /// 不修改文章、验证或音频状态，只重置本 Fighter 的运行状态。
+    /// </summary>
+    public void ResetToIdle()
+    {
+        StopMovementRoutine();
+        hasDynamicTarget = false;
+        hasDeferredTarget = false;
+        dynamicTargetIsSentenceComplete = false;
+        deferredTargetIsSentenceComplete = false;
+        dynamicTargetSentence = -1;
+        dynamicTargetArticle = -1;
+        deferredTargetSentence = -1;
+        deferredTargetArticle = -1;
+        SetAttack(false);
+        SetRun(false);
+        State = ForwardStrikeState.Idle;
     }
 
     /// <summary>
@@ -231,14 +304,13 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
 
     private IEnumerator ReturnToSpawnRoutine()
     {
-        lockedWorldY = transform.position.y;
+        lockedWorldY = SpawnPointWorldY;
         State = ForwardStrikeState.ReturningToSpawnPoint;
 
-        // 当前句完成后不再等待 Fighter 到达最后一个文字，
-        // 只使用 SpawnPoint 的 X 坐标立即返回起点；Y 坐标继续保持锁定值。
+        // 当前句完成后返回本 Fighter 自己的 SpawnPoint，X/Y 均使用独立 SpawnPoint 坐标。
         if (spawnPoint != null)
         {
-            Vector2 finalPosition = new Vector2(spawnPoint.position.x, lockedWorldY);
+            Vector2 finalPosition = new Vector2(spawnPoint.position.x, spawnPoint.position.y);
             if (body != null)
             {
                 body.position = finalPosition;
