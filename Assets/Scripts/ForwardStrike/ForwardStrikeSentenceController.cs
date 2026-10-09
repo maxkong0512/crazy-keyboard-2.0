@@ -198,6 +198,62 @@ public sealed class ForwardStrikeSentenceController : MonoBehaviour
         return false;
     }
 
+    /// <summary>
+    /// 获取 Fighter 的目标位置。若通过的可输入字符后紧跟标点，使用连续标点中最后一个标点的 X；
+    /// 标点仍然不参与验证，句子是否完成由调用方单独判断。
+    /// </summary>
+    public bool TryGetFighterTargetPosition(int articleIndex, out Vector3 position)
+    {
+        position = Vector3.zero;
+        if (articleData == null || !articleData.TryGetSentence(sentenceIndex, out SentenceFocusSentenceRange sentence))
+        {
+            return false;
+        }
+
+        int unitPosition = -1;
+        for (int i = 0; i < articleData.ContentUnits.Count; i++)
+        {
+            SentenceFocusContentUnit unit = articleData.ContentUnits[i];
+            if (unit != null && unit.articleIndex == articleIndex)
+            {
+                unitPosition = i;
+                break;
+            }
+        }
+
+        if (unitPosition < 0 || !TryGetCharacterPosition(articleIndex, out position))
+        {
+            return false;
+        }
+
+        Vector3 punctuationPosition = position;
+        bool foundPunctuation = false;
+        for (int i = unitPosition + 1; i < articleData.ContentUnits.Count; i++)
+        {
+            SentenceFocusContentUnit following = articleData.ContentUnits[i];
+            if (following == null || following.articleIndex < sentence.startArticleIndex || following.articleIndex > sentence.endArticleIndex)
+            {
+                break;
+            }
+            if (following.isTypeable)
+            {
+                break;
+            }
+
+            if (byArticleIndex.TryGetValue(following.articleIndex, out ForwardStrikeTextCharacter punctuation) && punctuation != null)
+            {
+                punctuationPosition = punctuation.transform.position;
+                foundPunctuation = true;
+            }
+        }
+
+        if (foundPunctuation)
+        {
+            position = punctuationPosition;
+        }
+        return true;
+    }
+
     public bool IsSentenceComplete()
     {
         return BuildRemainingTargets().Count == 0;

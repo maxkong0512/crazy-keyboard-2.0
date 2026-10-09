@@ -15,6 +15,8 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private Rigidbody2D body;
     [SerializeField] private Transform spawnPoint;
+    [Tooltip("角色可见位置的锚点。运行时会让该锚点与 SpawnPoint 重合；为空时自动查找名称包含 VisualAnchor 的子物体。")]
+    [SerializeField] private Transform visualAnchor;
     [SerializeField, Min(0f)] private float moveSpeed = 7f;
     [Tooltip("Fighter 返回 SpawnPoint 时使用的速度。")]
     [SerializeField, Min(0f)] private float returnSpeed = 7f;
@@ -23,6 +25,9 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
     [SerializeField, Min(0f)] private float targetLeftOffset = 0f;
     [SerializeField] private string attackBool = "Attack";
     [SerializeField] private string runBool = "MoveForward";
+    [Header("位置诊断")]
+    [Tooltip("输出 SpawnPoint、Transform 和 Rigidbody2D 的世界/局部坐标。仅用于排查定位问题。")]
+    [SerializeField] private bool logPositionDiagnostics = true;
 
     private Coroutine movementRoutine;
     private Vector3 dynamicTargetPosition;
@@ -54,13 +59,34 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
         {
             body = GetComponent<Rigidbody2D>();
         }
+        ResolveVisualAnchor();
         if (body != null)
         {
             // ForwardStrike 只允许水平移动，避免重力、碰撞或物理求解改变 Y。
             body.constraints |= RigidbodyConstraints2D.FreezePositionY;
         }
+        LogPositionDiagnostics("AWAKE_BEFORE_SNAP");
         SnapToSpawnPointIfConfigured();
+        LogPositionDiagnostics("AWAKE_AFTER_SNAP");
         StopAttackAndReturnToIdle();
+    }
+
+    public void LogPositionDiagnostics(string phase)
+    {
+        if (!logPositionDiagnostics)
+        {
+            return;
+        }
+
+        string spawn = spawnPoint == null
+            ? "null"
+            : $"name={spawnPoint.name} local={spawnPoint.localPosition} world={spawnPoint.position} parent={(spawnPoint.parent != null ? spawnPoint.parent.name : "<root>")}";
+        string bodyPosition = body == null ? "null" : body.position.ToString();
+        Debug.Log(
+            $"[ForwardStrikePosition] phase={phase} fighter={name} " +
+            $"fighterLocal={transform.localPosition} fighterWorld={transform.position} " +
+            $"bodyWorld={bodyPosition} lockedY={lockedWorldY} spawn={spawn}",
+            this);
     }
 
     /// <summary>
@@ -73,13 +99,44 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
     /// </summary>
     public float WorldPositionX => body != null ? body.position.x : transform.position.x;
 
+    private void ResolveVisualAnchor()
+    {
+        if (visualAnchor != null)
+        {
+            return;
+        }
+
+        Transform[] children = GetComponentsInChildren<Transform>(true);
+        foreach (Transform child in children)
+        {
+            if (child != transform && child.name.IndexOf("VisualAnchor", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                visualAnchor = child;
+                return;
+            }
+        }
+    }
+
+    private Vector3 GetAnchorOffset()
+    {
+        return visualAnchor != null ? visualAnchor.position - transform.position : Vector3.zero;
+    }
+
+    private Vector3 GetRootPositionForSpawnPoint()
+    {
+        Vector3 spawnPosition = spawnPoint != null ? spawnPoint.position : transform.position;
+        return spawnPosition - GetAnchorOffset();
+    }
+
     /// <summary>
     /// 切换角色时保留传入的世界 X，使用本 Fighter SpawnPoint 的 Y。
     /// </summary>
     public void PlaceAtHorizontalPosition(float worldX)
     {
+        ResolveVisualAnchor();
         Vector3 current = transform.position;
-        Vector3 target = new Vector3(worldX, SpawnPointWorldY, current.z);
+        Vector3 anchorOffset = GetAnchorOffset();
+        Vector3 target = new Vector3(worldX - anchorOffset.x, SpawnPointWorldY - anchorOffset.y, current.z);
         lockedWorldY = target.y;
 
         if (body != null)
@@ -102,17 +159,18 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
             return;
         }
 
-        Vector3 spawnPosition = spawnPoint.position;
-        lockedWorldY = spawnPosition.y;
+        ResolveVisualAnchor();
+        Vector3 target = GetRootPositionForSpawnPoint();
+        lockedWorldY = target.y;
         if (body != null)
         {
-            body.position = new Vector2(spawnPosition.x, spawnPosition.y);
+            body.position = new Vector2(target.x, target.y);
             body.linearVelocity = Vector2.zero;
             body.angularVelocity = 0f;
         }
         else
         {
-            transform.position = new Vector3(spawnPosition.x, spawnPosition.y, transform.position.z);
+            transform.position = new Vector3(target.x, target.y, transform.position.z);
         }
     }
 
@@ -304,13 +362,16 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
 
     private IEnumerator ReturnToSpawnRoutine()
     {
-        lockedWorldY = SpawnPointWorldY;
         State = ForwardStrikeState.ReturningToSpawnPoint;
 
-        // 当前句完成后返回本 Fighter 自己的 SpawnPoint，X/Y 均使用独立 SpawnPoint 坐标。
+        // VisualAnchor 完成初始化/切换对齐后，lockedWorldY 就是本 Fighter 的固定根节点 Y。
+        // 返回阶段只重新计算 X，不能再次使用 SpawnPoint 的原始 Y 覆盖已锁定的 Y。
         if (spawnPoint != null)
         {
-            Vector2 finalPosition = new Vector2(spawnPoint.position.x, spawnPoint.position.y);
+            ResolveVisualAnchor();
+            Vector3 anchorOffset = GetAnchorOffset();
+            float targetX = spawnPoint.position.x - anchorOffset.x;
+            Vector2 finalPosition = new Vector2(targetX, lockedWorldY);
             if (body != null)
             {
                 body.position = finalPosition;

@@ -135,7 +135,7 @@ public sealed class ForwardStrikeRuntimeCoordinator : MonoBehaviour
         // 失败不会撤销已经通过的结果，也不会改变 Fighter 当前目标。
         // 只要本次提交中存在通过项，就继续使用最后一个通过字符作为最新目标。
         if (lastAcceptedArticleIndex < 0 || ActiveFighter == null ||
-            !sentenceController.TryGetCharacterPosition(lastAcceptedArticleIndex, out Vector3 targetPosition))
+            !sentenceController.TryGetFighterTargetPosition(lastAcceptedArticleIndex, out Vector3 targetPosition))
         {
             return;
         }

@@ -180,6 +180,8 @@ public sealed class ForwardStrikeFighterGroupController : MonoBehaviour
         }
 
         float currentWorldX = oldFighter.WorldPositionX;
+        oldFighter.LogPositionDiagnostics("SWITCH_OLD_BEFORE_RESET");
+        nextFighter.LogPositionDiagnostics("SWITCH_NEXT_BEFORE_ACTIVATE");
         oldFighter.ResetToIdle();
         if (hideInactiveFighters)
         {
@@ -190,6 +192,8 @@ public sealed class ForwardStrikeFighterGroupController : MonoBehaviour
         nextFighter.gameObject.SetActive(true);
         nextFighter.ResetToIdle();
         nextFighter.PlaceAtHorizontalPosition(currentWorldX);
+        oldFighter.LogPositionDiagnostics("SWITCH_OLD_AFTER_HIDE");
+        nextFighter.LogPositionDiagnostics("SWITCH_NEXT_AFTER_PLACE");
 
         return true;
     }
