@@ -62,8 +62,15 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
         ResolveVisualAnchor();
         if (body != null)
         {
-            // ForwardStrike 只允许水平移动，避免重力、碰撞或物理求解改变 Y。
+            // ForwardStrike 只允许水平移动，使用与旧 Fighter 控制器一致的
+            // Rigidbody2D 初始化，避免重力、碰撞或物理求解改变 Y。
+            body.bodyType = RigidbodyType2D.Dynamic;
+            body.gravityScale = 0f;
+            body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+            body.interpolation = RigidbodyInterpolation2D.Interpolate;
             body.constraints |= RigidbodyConstraints2D.FreezePositionY;
+            body.constraints |= RigidbodyConstraints2D.FreezeRotation;
+            StopRigidbodyMotion();
         }
         LogPositionDiagnostics("AWAKE_BEFORE_SNAP");
         SnapToSpawnPointIfConfigured();
@@ -99,6 +106,16 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
     /// </summary>
     public float WorldPositionX => body != null ? body.position.x : transform.position.x;
 
+    /// <summary>
+    /// 动态实例化 Fighter 后绑定它对应的 SpawnPoint，并立即刷新固定 Y。
+    /// </summary>
+    public void ConfigureSpawnPoint(Transform configuredSpawnPoint)
+    {
+        spawnPoint = configuredSpawnPoint;
+        ResolveVisualAnchor();
+        SnapToSpawnPointIfConfigured();
+    }
+
     private void ResolveVisualAnchor()
     {
         if (visualAnchor != null)
@@ -128,6 +145,18 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
         return spawnPosition - GetAnchorOffset();
     }
 
+    private void SetSynchronizedWorldPosition(Vector3 target)
+    {
+        if (body != null)
+        {
+            body.position = new Vector2(target.x, target.y);
+            body.linearVelocity = Vector2.zero;
+            body.angularVelocity = 0f;
+        }
+
+        transform.position = target;
+    }
+
     /// <summary>
     /// 切换角色时保留传入的世界 X，使用本 Fighter SpawnPoint 的 Y。
     /// </summary>
@@ -139,16 +168,7 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
         Vector3 target = new Vector3(worldX - anchorOffset.x, SpawnPointWorldY - anchorOffset.y, current.z);
         lockedWorldY = target.y;
 
-        if (body != null)
-        {
-            body.position = new Vector2(target.x, target.y);
-            body.linearVelocity = Vector2.zero;
-            body.angularVelocity = 0f;
-        }
-        else
-        {
-            transform.position = target;
-        }
+        SetSynchronizedWorldPosition(target);
     }
 
     private void SnapToSpawnPointIfConfigured()
@@ -162,16 +182,18 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
         ResolveVisualAnchor();
         Vector3 target = GetRootPositionForSpawnPoint();
         lockedWorldY = target.y;
-        if (body != null)
-        {
-            body.position = new Vector2(target.x, target.y);
-            body.linearVelocity = Vector2.zero;
-            body.angularVelocity = 0f;
-        }
-        else
-        {
-            transform.position = new Vector3(target.x, target.y, transform.position.z);
-        }
+        SetSynchronizedWorldPosition(new Vector3(target.x, target.y, transform.position.z));
+    }
+
+    /// <summary>
+    /// 切换文章时清理当前动作、目标和物理状态，并立即回到本 Fighter 的 SpawnPoint。
+    /// 与角色切换时保留 X 的 PlaceAtHorizontalPosition 不同，这里使用 SpawnPoint 的完整对齐位置。
+    /// </summary>
+    public void ResetToSpawnPointImmediate()
+    {
+        ResetToIdle();
+        SnapToSpawnPointIfConfigured();
+        StopRigidbodyMotion();
     }
 
     private void FixedUpdate()
@@ -211,8 +233,13 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
     public void StopAttackAndReturnToIdle()
     {
         SetAttack(false);
+        StopRigidbodyMotion();
         if (State == ForwardStrikeState.ContinuousAttacking)
         {
+            if (animator != null)
+            {
+                animator.Play("Idle", 0, 0f);
+            }
             State = ForwardStrikeState.Idle;
         }
     }
@@ -306,6 +333,7 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
     private IEnumerator MoveToDynamicTargetRoutine()
     {
         lockedWorldY = transform.position.y;
+        StopRigidbodyMotion();
         SetAttack(false);
         State = ForwardStrikeState.MovingToDynamicTarget;
         SetRun(true);
@@ -423,6 +451,17 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
         }
         SetRun(false);
         State = ForwardStrikeState.Idle;
+    }
+
+    private void StopRigidbodyMotion()
+    {
+        if (body == null)
+        {
+            return;
+        }
+
+        body.linearVelocity = Vector2.zero;
+        body.angularVelocity = 0f;
     }
 
     private void SetAttack(bool value)

@@ -61,7 +61,10 @@ public sealed class ForwardStrikeGameplayController : MonoBehaviour
             return;
         }
 
-        if (isOpen && mouse != null && mouse.leftButton.wasPressedThisFrame &&
+        bool fighterSwitching = fighterGroupController != null && fighterGroupController.IsSwitching;
+        SetControlPanelInteractable(!fighterSwitching);
+
+        if (isOpen && !fighterSwitching && mouse != null && mouse.leftButton.wasPressedThisFrame &&
             !IsPointerInsideControlPanel(mouse.position.ReadValue()))
         {
             ResumeGameplay();
@@ -77,8 +80,22 @@ public sealed class ForwardStrikeGameplayController : MonoBehaviour
         {
             if (isOpen)
             {
-                ResumeGameplay();
+                if (fighterSwitching)
+                {
+                    fighterGroupController.CancelPendingSwitch();
+                    SetControlPanelInteractable(true);
+                }
+                else
+                {
+                    ResumeGameplay();
+                }
             }
+            return;
+        }
+
+        // 动态加载期间严格只允许 Esc；其他键盘输入全部丢弃。
+        if (fighterSwitching)
+        {
             return;
         }
 
@@ -221,6 +238,11 @@ public sealed class ForwardStrikeGameplayController : MonoBehaviour
 
     private void ActivateSelectedButton()
     {
+        if (fighterGroupController != null && fighterGroupController.IsSwitching)
+        {
+            return;
+        }
+
         if (menuButtons == null || menuButtons.Length == 0 ||
             selectedButtonIndex < 0 || selectedButtonIndex >= menuButtons.Length)
         {
@@ -251,6 +273,16 @@ public sealed class ForwardStrikeGameplayController : MonoBehaviour
         if (controlPanel != null)
         {
             controlPanel.SetActive(visible);
+        }
+    }
+
+    private void SetControlPanelInteractable(bool interactable)
+    {
+        if (menuButtons == null) return;
+        for (int i = 0; i < menuButtons.Length; i++)
+        {
+            Button button = menuButtons[i];
+            if (button != null) button.interactable = interactable;
         }
     }
 

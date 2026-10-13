@@ -1,32 +1,42 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// 统一管理多个 ForwardStrike Fighter。
-/// RuntimeCoordinator 只向本组件发送动作，当前角色由本组件转发。
+/// 统一管理 ForwardStrike Fighter。
+/// 默认兼容场景内预置 Fighter；启用本地资源模式后，切换目标只在需要时实例化目标 Prefab。
 /// </summary>
 public sealed class ForwardStrikeFighterGroupController : MonoBehaviour
 {
-    [Header("角色列表")]
+    [Header("场景内角色（兼容模式）")]
     [SerializeField] private ForwardStrikeFighterController[] fighters;
     [SerializeField, Min(0)] private int currentFighterIndex;
     [SerializeField] private bool autoDiscoverChildFighters = true;
     [SerializeField] private bool hideInactiveFighters = true;
 
+    [Header("本地动态加载（开发阶段）")]
+    [SerializeField] private bool useLocalRuntimeLoading;
+    [SerializeField] private ForwardStrikeLocalFighterResource[] localFighterResources;
+    [SerializeField, Min(0f)] private float simulatedLoadDelay = 0.5f;
+    [SerializeField] private bool allowEscCancel = true;
+
     private bool switchPending;
     private int pendingFighterIndex = -1;
+    private bool isSwitching;
+    private Coroutine localSwitchRoutine;
 
     public int CurrentFighterIndex => currentFighterIndex;
     public int FighterCount => fighters == null ? 0 : fighters.Length;
+    public bool IsSwitching => isSwitching;
+    public bool CanCancelSwitch => isSwitching && allowEscCancel;
+    public string CurrentFighterId => CurrentFighter == null ? string.Empty : CurrentFighter.gameObject.name;
 
     public ForwardStrikeFighterController CurrentFighter
     {
         get
         {
-            if (fighters == null || fighters.Length == 0)
-            {
-                return null;
-            }
-
+            if (fighters == null || fighters.Length == 0) return null;
             currentFighterIndex = Mathf.Clamp(currentFighterIndex, 0, fighters.Length - 1);
             return fighters[currentFighterIndex];
         }
@@ -41,7 +51,7 @@ public sealed class ForwardStrikeFighterGroupController : MonoBehaviour
 
     private void Update()
     {
-        if (switchPending && CanSwitch)
+        if (!useLocalRuntimeLoading && switchPending && CanSwitch)
         {
             int requestedIndex = pendingFighterIndex;
             switchPending = false;
@@ -52,94 +62,48 @@ public sealed class ForwardStrikeFighterGroupController : MonoBehaviour
 
     private void DiscoverFightersIfNeeded()
     {
-        if (!autoDiscoverChildFighters || fighters != null && fighters.Length > 0)
-        {
-            return;
-        }
-
+        if (!autoDiscoverChildFighters || (fighters != null && fighters.Length > 0)) return;
         fighters = GetComponentsInChildren<ForwardStrikeFighterController>(true);
     }
 
     private void NormalizeCurrentFighterIndex()
     {
-        if (fighters == null || fighters.Length == 0)
-        {
-            currentFighterIndex = 0;
-            return;
-        }
-
+        if (fighters == null || fighters.Length == 0) { currentFighterIndex = 0; return; }
         currentFighterIndex = Mathf.Clamp(currentFighterIndex, 0, fighters.Length - 1);
     }
 
     private void ApplyInitialVisibility()
     {
-        if (fighters == null || fighters.Length == 0)
-        {
-            return;
-        }
-
+        if (fighters == null || fighters.Length == 0) return;
         for (int i = 0; i < fighters.Length; i++)
         {
             ForwardStrikeFighterController fighter = fighters[i];
-            if (fighter == null)
-            {
-                continue;
-            }
-
+            if (fighter == null) continue;
             bool shouldBeActive = !hideInactiveFighters || i == currentFighterIndex;
-            if (fighter.gameObject.activeSelf != shouldBeActive)
-            {
-                fighter.gameObject.SetActive(shouldBeActive);
-            }
+            if (fighter.gameObject.activeSelf != shouldBeActive) fighter.gameObject.SetActive(shouldBeActive);
         }
-
-        if (CurrentFighter != null)
-        {
-            CurrentFighter.ResetToIdle();
-        }
+        CurrentFighter?.ResetToIdle();
     }
 
-    public void BeginContinuousAttack()
-    {
-        CurrentFighter?.BeginContinuousAttack();
-    }
-
-    public void StopAttackAndReturnToIdle()
-    {
-        CurrentFighter?.StopAttackAndReturnToIdle();
-    }
-
+    public void BeginContinuousAttack() { if (!isSwitching) CurrentFighter?.BeginContinuousAttack(); }
+    public void StopAttackAndReturnToIdle() { CurrentFighter?.StopAttackAndReturnToIdle(); }
     public void SetOrUpdateDynamicTarget(int sentenceIndex, int articleIndex, float worldX, bool sentenceComplete)
-    {
-        CurrentFighter?.SetOrUpdateDynamicTarget(sentenceIndex, articleIndex, worldX, sentenceComplete);
-    }
+    { if (!isSwitching) CurrentFighter?.SetOrUpdateDynamicTarget(sentenceIndex, articleIndex, worldX, sentenceComplete); }
+    public void ReturnToSpawnPoint() { if (!isSwitching) CurrentFighter?.ReturnToSpawnPoint(); }
 
-    public void ReturnToSpawnPoint()
-    {
-        CurrentFighter?.ReturnToSpawnPoint();
-    }
+    public bool CanSwitch => !isSwitching && CurrentFighter != null &&
+        CurrentFighter.State == ForwardStrikeFighterController.ForwardStrikeState.Idle &&
+        !CurrentFighter.IsMoving && !CurrentFighter.HasPendingTarget;
 
-    public bool CanSwitch
-    {
-        get
-        {
-            return CurrentFighter != null &&
-                CurrentFighter.State == ForwardStrikeFighterController.ForwardStrikeState.Idle &&
-                !CurrentFighter.IsMoving &&
-                !CurrentFighter.HasPendingTarget;
-        }
-    }
-
-    /// <summary>
-    /// 给 UI Button 使用：当前 Fighter 非 Idle 时先记录请求，进入 Idle 后自动切换。
-    /// </summary>
     public void SwitchToNextFighter()
     {
-        if (fighters == null || fighters.Length < 2)
+        if (useLocalRuntimeLoading)
         {
+            RequestLocalNextFighter();
             return;
         }
 
+        if (fighters == null || fighters.Length < 2) return;
         int nextIndex = (currentFighterIndex + 1) % fighters.Length;
         if (!CanSwitch)
         {
@@ -148,58 +112,133 @@ public sealed class ForwardStrikeFighterGroupController : MonoBehaviour
             Debug.Log("[ForwardStrikeFighterGroupController] 已请求切换，等待当前 Fighter 进入 Idle。", this);
             return;
         }
-
         SwitchTo(nextIndex);
     }
 
     public bool SwitchTo(int index)
     {
-        if (fighters == null || index < 0 || index >= fighters.Length || index == currentFighterIndex)
-        {
-            return false;
-        }
-
+        if (useLocalRuntimeLoading) return RequestLocalFighterByIndex(index);
+        if (fighters == null || index < 0 || index >= fighters.Length || index == currentFighterIndex) return false;
         if (!CanSwitch)
         {
             switchPending = true;
             pendingFighterIndex = index;
-            Debug.Log("[ForwardStrikeFighterGroupController] 已请求切换，等待当前 Fighter 进入 Idle。", this);
             return false;
         }
-
         ForwardStrikeFighterController oldFighter = CurrentFighter;
-        if (oldFighter == null)
-        {
-            return false;
-        }
-
         ForwardStrikeFighterController nextFighter = fighters[index];
-        if (nextFighter == null)
-        {
-            return false;
-        }
-
+        if (oldFighter == null || nextFighter == null) return false;
         float currentWorldX = oldFighter.WorldPositionX;
-        oldFighter.LogPositionDiagnostics("SWITCH_OLD_BEFORE_RESET");
-        nextFighter.LogPositionDiagnostics("SWITCH_NEXT_BEFORE_ACTIVATE");
         oldFighter.ResetToIdle();
-        if (hideInactiveFighters)
-        {
-            oldFighter.gameObject.SetActive(false);
-        }
-
+        if (hideInactiveFighters) oldFighter.gameObject.SetActive(false);
         currentFighterIndex = index;
         nextFighter.gameObject.SetActive(true);
         nextFighter.ResetToIdle();
         nextFighter.PlaceAtHorizontalPosition(currentWorldX);
-        oldFighter.LogPositionDiagnostics("SWITCH_OLD_AFTER_HIDE");
-        nextFighter.LogPositionDiagnostics("SWITCH_NEXT_AFTER_PLACE");
-
         return true;
     }
 
-    public void ResetCurrentFighterToIdle()
+    public bool SelectFighterById(string fighterId)
     {
+        if (string.IsNullOrWhiteSpace(fighterId)) return false;
+        if (useLocalRuntimeLoading)
+        {
+            for (int i = 0; i < LocalResourceCount; i++)
+                if (string.Equals(localFighterResources[i].fighterId, fighterId, StringComparison.OrdinalIgnoreCase))
+                    return RequestLocalFighterByIndex(i);
+            return false;
+        }
+        if (fighters == null) return false;
+        for (int i = 0; i < fighters.Length; i++)
+            if (fighters[i] != null && string.Equals(fighters[i].gameObject.name, fighterId, StringComparison.OrdinalIgnoreCase))
+                return i == currentFighterIndex || SwitchTo(i);
+        return false;
+    }
+
+    public void ResetCurrentFighterToIdle() { CurrentFighter?.ResetToIdle(); }
+    public void ResetCurrentFighterToSpawnPoint() { CurrentFighter?.ResetToSpawnPointImmediate(); }
+
+    public void SetAttackSoundEnabled(bool enabled)
+    {
+        ForwardStrikeFighterAttackAudio[] audioComponents = GetComponentsInChildren<ForwardStrikeFighterAttackAudio>(true);
+        foreach (ForwardStrikeFighterAttackAudio component in audioComponents)
+            if (component != null) component.SetSoundEnabled(enabled);
+    }
+
+    public void CancelPendingSwitch()
+    {
+        if (!isSwitching || !allowEscCancel) return;
+        if (localSwitchRoutine != null) StopCoroutine(localSwitchRoutine);
+        localSwitchRoutine = null;
+        isSwitching = false;
+        Debug.Log("[ForwardStrikeFighterGroupController] 已取消 Fighter 切换，保留当前角色。", this);
         CurrentFighter?.ResetToIdle();
+    }
+
+    private int LocalResourceCount => localFighterResources == null ? 0 : localFighterResources.Length;
+
+    private void RequestLocalNextFighter()
+    {
+        if (LocalResourceCount == 0 || isSwitching) return;
+        int next = FindLocalResourceIndex(CurrentFighterId) + 1;
+        if (next <= 0 || next >= LocalResourceCount) next = 0;
+        RequestLocalFighterByIndex(next);
+    }
+
+    private bool RequestLocalFighterByIndex(int resourceIndex)
+    {
+        if (resourceIndex < 0 || resourceIndex >= LocalResourceCount || isSwitching) return false;
+        ForwardStrikeLocalFighterResource resource = localFighterResources[resourceIndex];
+        if (resource != null && resource.prefab == null && !string.IsNullOrWhiteSpace(resource.resourcesPath))
+        {
+            resource.prefab = Resources.Load<GameObject>(resource.resourcesPath.Trim());
+        }
+        if (resource == null || resource.prefab == null || resource.spawnPoint == null)
+        {
+            Debug.LogWarning("[ForwardStrikeFighterGroupController] 本地 Fighter 配置不完整，需要 prefab 和 spawnPoint。", this);
+            return false;
+        }
+        if (CurrentFighter != null && string.Equals(CurrentFighterId, resource.fighterId, StringComparison.OrdinalIgnoreCase)) return true;
+        localSwitchRoutine = StartCoroutine(LoadLocalFighterRoutine(resource));
+        return true;
+    }
+
+    private int FindLocalResourceIndex(string fighterId)
+    {
+        if (string.IsNullOrWhiteSpace(fighterId)) return -1;
+        for (int i = 0; i < LocalResourceCount; i++)
+        {
+            ForwardStrikeLocalFighterResource resource = localFighterResources[i];
+            if (resource != null && string.Equals(resource.fighterId, fighterId, StringComparison.OrdinalIgnoreCase)) return i;
+        }
+        return -1;
+    }
+
+    private IEnumerator LoadLocalFighterRoutine(ForwardStrikeLocalFighterResource resource)
+    {
+        isSwitching = true;
+        ForwardStrikeFighterController oldFighter = CurrentFighter;
+        float preservedX = oldFighter != null ? oldFighter.WorldPositionX : resource.spawnPoint.position.x;
+        oldFighter?.ResetToIdle();
+
+        if (simulatedLoadDelay > 0f)
+            yield return new WaitForSecondsRealtime(simulatedLoadDelay);
+
+        GameObject instance = Instantiate(resource.prefab, transform);
+        instance.name = resource.fighterId;
+        instance.SetActive(false);
+        ForwardStrikeFighterController nextFighter = instance.GetComponent<ForwardStrikeFighterController>();
+        if (nextFighter == null) nextFighter = instance.AddComponent<ForwardStrikeFighterController>();
+        nextFighter.ConfigureSpawnPoint(resource.spawnPoint);
+        nextFighter.ResetToIdle();
+        nextFighter.PlaceAtHorizontalPosition(preservedX);
+        instance.SetActive(true);
+
+        if (oldFighter != null && hideInactiveFighters) oldFighter.gameObject.SetActive(false);
+        fighters = new[] { nextFighter };
+        currentFighterIndex = 0;
+        isSwitching = false;
+        localSwitchRoutine = null;
+        Debug.Log("[ForwardStrikeFighterGroupController] 本地 Fighter 加载完成：" + resource.fighterId, this);
     }
 }
