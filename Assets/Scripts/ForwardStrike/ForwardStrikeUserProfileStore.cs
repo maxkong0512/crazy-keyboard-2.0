@@ -1,0 +1,155 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+
+[Serializable]
+public sealed class ForwardStrikeArticleCompletionStatistic
+{
+    public string articleId = string.Empty;
+    public long completedCount;
+}
+
+[Serializable]
+public sealed class ForwardStrikeTypingStatistics
+{
+    public long totalTypedCharacters;
+    public long totalCompletedArticles;
+    public List<ForwardStrikeArticleCompletionStatistic> articles = new List<ForwardStrikeArticleCompletionStatistic>();
+}
+
+[Serializable]
+public sealed class ForwardStrikeUserProfile
+{
+    public string userId = string.Empty;
+    public string lastBackgroundId = string.Empty;
+    public string lastFighterId = string.Empty;
+    public bool narrationEnabled = true;
+    public bool attackSoundEnabled = true;
+    public bool pinyinEnabled;
+    public JudgeDifficulty difficulty = JudgeDifficulty.Normal;
+    public ForwardStrikeTypingStatistics statistics = new ForwardStrikeTypingStatistics();
+}
+
+public sealed class ForwardStrikeUserProfileStore : MonoBehaviour
+{
+    private static ForwardStrikeUserProfileStore instance;
+    private const string FileName = "forward-strike-user-profile.json";
+
+    [SerializeField] private ForwardStrikeUserProfile currentProfile = new ForwardStrikeUserProfile();
+    private bool loaded;
+
+    public static ForwardStrikeUserProfileStore Instance => instance;
+    public ForwardStrikeUserProfile CurrentProfile { get { EnsureLoaded(); return currentProfile; } }
+    public string ProfilePath => Path.Combine(Application.persistentDataPath, FileName);
+
+    private void Awake()
+    {
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        instance = this;
+        DontDestroyOnLoad(gameObject);
+        Load();
+    }
+
+    public void Load()
+    {
+        if (loaded) return;
+        loaded = true;
+        if (File.Exists(ProfilePath))
+        {
+            try
+            {
+                ForwardStrikeUserProfile loadedProfile = JsonUtility.FromJson<ForwardStrikeUserProfile>(File.ReadAllText(ProfilePath));
+                if (loadedProfile != null) currentProfile = loadedProfile;
+            }
+            catch (Exception exception)
+            {
+                Debug.LogWarning("ForwardStrikeUserProfileStore：读取用户资料失败，将使用默认资料。" + exception.Message, this);
+            }
+        }
+        if (currentProfile == null) currentProfile = new ForwardStrikeUserProfile();
+        if (currentProfile.statistics == null) currentProfile.statistics = new ForwardStrikeTypingStatistics();
+        if (currentProfile.statistics.articles == null) currentProfile.statistics.articles = new List<ForwardStrikeArticleCompletionStatistic>();
+        if (string.IsNullOrWhiteSpace(currentProfile.userId))
+        {
+            currentProfile.userId = "user_" + Guid.NewGuid().ToString("N");
+            Save();
+        }
+    }
+
+    public void Save()
+    {
+        EnsureLoaded();
+        string temporaryPath = ProfilePath + ".tmp";
+        try
+        {
+            File.WriteAllText(temporaryPath, JsonUtility.ToJson(currentProfile, true));
+            if (File.Exists(ProfilePath)) File.Delete(ProfilePath);
+            File.Move(temporaryPath, ProfilePath);
+        }
+        catch (Exception exception)
+        {
+            Debug.LogWarning("ForwardStrikeUserProfileStore：保存用户资料失败。" + exception.Message, this);
+            if (File.Exists(temporaryPath)) File.Delete(temporaryPath);
+        }
+    }
+
+    public void SetPreferences(string backgroundId, string fighterId, bool narration, bool attackSound, bool pinyin, JudgeDifficulty difficulty)
+    {
+        EnsureLoaded();
+        currentProfile.lastBackgroundId = backgroundId ?? string.Empty;
+        currentProfile.lastFighterId = fighterId ?? string.Empty;
+        currentProfile.narrationEnabled = narration;
+        currentProfile.attackSoundEnabled = attackSound;
+        currentProfile.pinyinEnabled = pinyin;
+        currentProfile.difficulty = difficulty;
+        Save();
+    }
+
+    public void RecordTypedCharacters(string articleId, int count)
+    {
+        EnsureLoaded();
+        if (count <= 0) return;
+        currentProfile.statistics.totalTypedCharacters += count;
+        Save();
+    }
+
+    public void RecordArticleCompleted(string articleId)
+    {
+        EnsureLoaded();
+        if (string.IsNullOrWhiteSpace(articleId)) return;
+        currentProfile.statistics.totalCompletedArticles++;
+        ForwardStrikeArticleCompletionStatistic statistic = currentProfile.statistics.articles.Find(item => item != null && item.articleId == articleId);
+        if (statistic == null)
+        {
+            statistic = new ForwardStrikeArticleCompletionStatistic { articleId = articleId };
+            currentProfile.statistics.articles.Add(statistic);
+        }
+        statistic.completedCount++;
+        Save();
+    }
+
+    private void EnsureLoaded()
+    {
+        if (!loaded) Load();
+    }
+
+    private void OnApplicationPause(bool pauseStatus)
+    {
+        if (pauseStatus) Save();
+    }
+
+    private void OnApplicationQuit()
+    {
+        Save();
+    }
+
+    private void OnDestroy()
+    {
+        if (instance == this) instance = null;
+    }
+}

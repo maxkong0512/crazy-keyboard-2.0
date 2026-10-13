@@ -1,0 +1,583 @@
+{
+  "schemaVersion": 2,
+  "articleId": "teng_wang_ge_xu_003",
+  "voiceId": "narrator",
+  "speakerId": "S_5OtmmCCg2",
+  "resourceId": "seed-icl-2.0",
+  "audioFormat": "mp3",
+  "introText": "《滕王阁序》，作者：王勃，朝代：唐。",
+  "introAudioFile": "sentence_0000.mp3",
+  "bodySentenceAudioOffset": 1,
+  "sentences": [
+    {
+      "sentenceIndex": 0,
+      "startArticleIndex": -1,
+      "endArticleIndex": -1,
+      "text": "《滕王阁序》，作者：王勃，朝代：唐。",
+      "audioRole": "intro",
+      "audioFile": "sentence_0000.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 1,
+      "startArticleIndex": 0,
+      "endArticleIndex": 9,
+      "text": "豫章故郡，洪都新府。",
+      "audioRole": "body",
+      "audioFile": "sentence_0001.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 2,
+      "startArticleIndex": 10,
+      "endArticleIndex": 19,
+      "text": "星分翼轸，地接衡庐。",
+      "audioRole": "body",
+      "audioFile": "sentence_0002.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 3,
+      "startArticleIndex": 20,
+      "endArticleIndex": 35,
+      "text": "襟三江而带五湖，控蛮荆而引瓯越。",
+      "audioRole": "body",
+      "audioFile": "sentence_0003.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 4,
+      "startArticleIndex": 36,
+      "endArticleIndex": 61,
+      "text": "物华天宝，龙光射牛斗之墟；人杰地灵，徐孺下陈蕃之榻。",
+      "audioRole": "body",
+      "audioFile": "sentence_0004.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 5,
+      "startArticleIndex": 62,
+      "endArticleIndex": 71,
+      "text": "雄州雾列，俊采星驰。",
+      "audioRole": "body",
+      "audioFile": "sentence_0005.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 6,
+      "startArticleIndex": 72,
+      "endArticleIndex": 87,
+      "text": "台隍枕夷夏之交，宾主尽东南之美。",
+      "audioRole": "body",
+      "audioFile": "sentence_0006.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 7,
+      "startArticleIndex": 88,
+      "endArticleIndex": 113,
+      "text": "都督阎公之雅望，棨戟遥临；宇文新州之懿范，襜帷暂驻。",
+      "audioRole": "body",
+      "audioFile": "sentence_0007.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 8,
+      "startArticleIndex": 114,
+      "endArticleIndex": 133,
+      "text": "十旬休假，胜友如云；千里逢迎，高朋满座。",
+      "audioRole": "body",
+      "audioFile": "sentence_0008.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 9,
+      "startArticleIndex": 134,
+      "endArticleIndex": 157,
+      "text": "腾蛟起凤，孟学士之词宗；紫电青霜，王将军之武库。",
+      "audioRole": "body",
+      "audioFile": "sentence_0009.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 10,
+      "startArticleIndex": 158,
+      "endArticleIndex": 177,
+      "text": "家君作宰，路出名区；童子何知，躬逢胜饯。",
+      "audioRole": "body",
+      "audioFile": "sentence_0010.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 11,
+      "startArticleIndex": 178,
+      "endArticleIndex": 187,
+      "text": "时维九月，序属三秋。",
+      "audioRole": "body",
+      "audioFile": "sentence_0011.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 12,
+      "startArticleIndex": 188,
+      "endArticleIndex": 203,
+      "text": "潦水尽而寒潭清，烟光凝而暮山紫。",
+      "audioRole": "body",
+      "audioFile": "sentence_0012.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 13,
+      "startArticleIndex": 204,
+      "endArticleIndex": 217,
+      "text": "俨骖騑于上路，访风景于崇阿。",
+      "audioRole": "body",
+      "audioFile": "sentence_0013.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 14,
+      "startArticleIndex": 218,
+      "endArticleIndex": 231,
+      "text": "临帝子之长洲，得天人之旧馆。",
+      "audioRole": "body",
+      "audioFile": "sentence_0014.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 15,
+      "startArticleIndex": 232,
+      "endArticleIndex": 251,
+      "text": "层峦耸翠，上出重霄；飞阁流丹，下临无地。",
+      "audioRole": "body",
+      "audioFile": "sentence_0015.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 16,
+      "startArticleIndex": 252,
+      "endArticleIndex": 275,
+      "text": "鹤汀凫渚，穷岛屿之萦回；桂殿兰宫，即冈峦之体势。",
+      "audioRole": "body",
+      "audioFile": "sentence_0016.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 17,
+      "startArticleIndex": 276,
+      "endArticleIndex": 297,
+      "text": "披绣闼，俯雕甍，山原旷其盈视，川泽纡其骇瞩。",
+      "audioRole": "body",
+      "audioFile": "sentence_0017.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 18,
+      "startArticleIndex": 298,
+      "endArticleIndex": 321,
+      "text": "闾阎扑地，钟鸣鼎食之家；舸舰迷津，青雀黄龙之舳。",
+      "audioRole": "body",
+      "audioFile": "sentence_0018.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 19,
+      "startArticleIndex": 322,
+      "endArticleIndex": 331,
+      "text": "云销雨霁，彩彻区明。",
+      "audioRole": "body",
+      "audioFile": "sentence_0019.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 20,
+      "startArticleIndex": 332,
+      "endArticleIndex": 347,
+      "text": "落霞与孤鹜齐飞，秋水共长天一色。",
+      "audioRole": "body",
+      "audioFile": "sentence_0020.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 21,
+      "startArticleIndex": 348,
+      "endArticleIndex": 371,
+      "text": "渔舟唱晚，响穷彭蠡之滨；雁阵惊寒，声断衡阳之浦。",
+      "audioRole": "body",
+      "audioFile": "sentence_0021.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 22,
+      "startArticleIndex": 372,
+      "endArticleIndex": 381,
+      "text": "遥襟甫畅，逸兴遄飞。",
+      "audioRole": "body",
+      "audioFile": "sentence_0022.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 23,
+      "startArticleIndex": 382,
+      "endArticleIndex": 397,
+      "text": "爽籁发而清风生，纤歌凝而白云遏。",
+      "audioRole": "body",
+      "audioFile": "sentence_0023.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 24,
+      "startArticleIndex": 398,
+      "endArticleIndex": 421,
+      "text": "睢园绿竹，气凌彭泽之樽；邺水朱华，光照临川之笔。",
+      "audioRole": "body",
+      "audioFile": "sentence_0024.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 25,
+      "startArticleIndex": 422,
+      "endArticleIndex": 429,
+      "text": "四美具，二难并。",
+      "audioRole": "body",
+      "audioFile": "sentence_0025.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 26,
+      "startArticleIndex": 430,
+      "endArticleIndex": 443,
+      "text": "穷睇眄于中天，极娱游于暇日。",
+      "audioRole": "body",
+      "audioFile": "sentence_0026.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 27,
+      "startArticleIndex": 444,
+      "endArticleIndex": 467,
+      "text": "天高地迥，觉宇宙之无穷；兴尽悲来，识盈虚之有数。",
+      "audioRole": "body",
+      "audioFile": "sentence_0027.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 28,
+      "startArticleIndex": 468,
+      "endArticleIndex": 481,
+      "text": "望长安于日下，目吴会于云间。",
+      "audioRole": "body",
+      "audioFile": "sentence_0028.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 29,
+      "startArticleIndex": 482,
+      "endArticleIndex": 497,
+      "text": "地势极而南溟深，天柱高而北辰远。",
+      "audioRole": "body",
+      "audioFile": "sentence_0029.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 30,
+      "startArticleIndex": 498,
+      "endArticleIndex": 521,
+      "text": "关山难越，谁悲失路之人；萍水相逢，尽是他乡之客。",
+      "audioRole": "body",
+      "audioFile": "sentence_0030.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 31,
+      "startArticleIndex": 522,
+      "endArticleIndex": 535,
+      "text": "怀帝阍而不见，奉宣室以何年？",
+      "audioRole": "body",
+      "audioFile": "sentence_0031.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 32,
+      "startArticleIndex": 536,
+      "endArticleIndex": 538,
+      "text": "嗟乎！",
+      "audioRole": "body",
+      "audioFile": "sentence_0032.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 33,
+      "startArticleIndex": 539,
+      "endArticleIndex": 548,
+      "text": "时运不齐，命途多舛。",
+      "audioRole": "body",
+      "audioFile": "sentence_0033.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 34,
+      "startArticleIndex": 549,
+      "endArticleIndex": 558,
+      "text": "冯唐易老，李广难封。",
+      "audioRole": "body",
+      "audioFile": "sentence_0034.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 35,
+      "startArticleIndex": 559,
+      "endArticleIndex": 582,
+      "text": "屈贾谊于长沙，非无圣主；窜梁鸿于海曲，岂乏明时？",
+      "audioRole": "body",
+      "audioFile": "sentence_0035.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 36,
+      "startArticleIndex": 583,
+      "endArticleIndex": 594,
+      "text": "所赖君子见机，达人知命。",
+      "audioRole": "body",
+      "audioFile": "sentence_0036.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 37,
+      "startArticleIndex": 595,
+      "endArticleIndex": 606,
+      "text": "老当益壮，宁移白首之心？",
+      "audioRole": "body",
+      "audioFile": "sentence_0037.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 38,
+      "startArticleIndex": 607,
+      "endArticleIndex": 618,
+      "text": "穷且益坚，不坠青云之志。",
+      "audioRole": "body",
+      "audioFile": "sentence_0038.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 39,
+      "startArticleIndex": 619,
+      "endArticleIndex": 632,
+      "text": "酌贪泉而觉爽，处涸辙以犹欢。",
+      "audioRole": "body",
+      "audioFile": "sentence_0039.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 40,
+      "startArticleIndex": 633,
+      "endArticleIndex": 652,
+      "text": "北海虽赊，扶摇可接；东隅已逝，桑榆非晚。",
+      "audioRole": "body",
+      "audioFile": "sentence_0040.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 41,
+      "startArticleIndex": 653,
+      "endArticleIndex": 676,
+      "text": "孟尝高洁，空余报国之情；阮籍猖狂，岂效穷途之哭！",
+      "audioRole": "body",
+      "audioFile": "sentence_0041.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 42,
+      "startArticleIndex": 677,
+      "endArticleIndex": 688,
+      "text": "勃，三尺微命，一介书生。",
+      "audioRole": "body",
+      "audioFile": "sentence_0042.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 43,
+      "startArticleIndex": 689,
+      "endArticleIndex": 712,
+      "text": "无路请缨，等终军之弱冠；有怀投笔，慕宗悫之长风。",
+      "audioRole": "body",
+      "audioFile": "sentence_0043.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 44,
+      "startArticleIndex": 713,
+      "endArticleIndex": 726,
+      "text": "舍簪笏于百龄，奉晨昏于万里。",
+      "audioRole": "body",
+      "audioFile": "sentence_0044.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 45,
+      "startArticleIndex": 727,
+      "endArticleIndex": 740,
+      "text": "非谢家之宝树，接孟氏之芳邻。",
+      "audioRole": "body",
+      "audioFile": "sentence_0045.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 46,
+      "startArticleIndex": 741,
+      "endArticleIndex": 760,
+      "text": "他日趋庭，叨陪鲤对；今兹捧袂，喜托龙门。",
+      "audioRole": "body",
+      "audioFile": "sentence_0046.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 47,
+      "startArticleIndex": 761,
+      "endArticleIndex": 784,
+      "text": "杨意不逢，抚凌云而自惜；钟期既遇，奏流水以何惭？",
+      "audioRole": "body",
+      "audioFile": "sentence_0047.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 48,
+      "startArticleIndex": 785,
+      "endArticleIndex": 787,
+      "text": "呜呼！",
+      "audioRole": "body",
+      "audioFile": "sentence_0048.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 49,
+      "startArticleIndex": 788,
+      "endArticleIndex": 807,
+      "text": "胜地不常，盛筵难再；兰亭已矣，梓泽丘墟。",
+      "audioRole": "body",
+      "audioFile": "sentence_0049.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 50,
+      "startArticleIndex": 808,
+      "endArticleIndex": 831,
+      "text": "临别赠言，幸承恩于伟饯；登高作赋，是所望于群公。",
+      "audioRole": "body",
+      "audioFile": "sentence_0050.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 51,
+      "startArticleIndex": 832,
+      "endArticleIndex": 851,
+      "text": "敢竭鄙怀，恭疏短引；一言均赋，四韵俱成。",
+      "audioRole": "body",
+      "audioFile": "sentence_0051.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 52,
+      "startArticleIndex": 852,
+      "endArticleIndex": 863,
+      "text": "请洒潘江，各倾陆海云尔。",
+      "audioRole": "body",
+      "audioFile": "sentence_0052.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 53,
+      "startArticleIndex": 864,
+      "endArticleIndex": 879,
+      "text": "滕王高阁临江渚，佩玉鸣鸾罢歌舞。",
+      "audioRole": "body",
+      "audioFile": "sentence_0053.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 54,
+      "startArticleIndex": 880,
+      "endArticleIndex": 895,
+      "text": "画栋朝飞南浦云，珠帘暮卷西山雨。",
+      "audioRole": "body",
+      "audioFile": "sentence_0054.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 55,
+      "startArticleIndex": 896,
+      "endArticleIndex": 911,
+      "text": "闲云潭影日悠悠，物换星移几度秋。",
+      "audioRole": "body",
+      "audioFile": "sentence_0055.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    },
+    {
+      "sentenceIndex": 56,
+      "startArticleIndex": 912,
+      "endArticleIndex": 919,
+      "text": "阁中帝子今何在？槛外长江空自流。",
+      "audioRole": "body",
+      "audioFile": "sentence_0056.mp3",
+      "durationSeconds": 0.0,
+      "status": "ready"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 2,
+  "articleId": "teng_wang_ge_xu_003",
+  "title": "滕王阁序",
+  "introText": "《滕王阁序》，作者：王勃，朝代：唐。",
+  "bodySentenceAudioOffset": 1,
+  "defaultVoiceId": "narrator",
+  "resourceId": "seed-icl-2.0",
+  "voices": [
+    {
+      "voiceId": "narrator",
+      "displayName": "narrator",
+      "voiceType": "S_5OtmmCCg2",
+      "manifestUrl": "narrator/manifest.json",
+      "enabled": true
+    }
+  ]
+}
