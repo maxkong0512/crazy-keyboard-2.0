@@ -22,6 +22,9 @@ public sealed class ForwardStrikeTypingStatistics
 public sealed class ForwardStrikeUserProfile
 {
     public string userId = string.Empty;
+    public string lastCollectionId = string.Empty;
+    public string lastCollectionTitle = string.Empty;
+    public List<string> lastCollectionArticleIds = new List<string>();
     public string lastBackgroundId = string.Empty;
     public string lastFighterId = string.Empty;
     public bool narrationEnabled = true;
@@ -107,6 +110,17 @@ public sealed class ForwardStrikeUserProfileStore : MonoBehaviour
         currentProfile.attackSoundEnabled = attackSound;
         currentProfile.pinyinEnabled = pinyin;
         currentProfile.difficulty = difficulty;
+        Save();
+    }
+
+    public void SetLastArticleCollection(string collectionId, string collectionTitle, IList<string> articleIds)
+    {
+        EnsureLoaded();
+        currentProfile.lastCollectionId = collectionId ?? string.Empty;
+        currentProfile.lastCollectionTitle = collectionTitle ?? string.Empty;
+        currentProfile.lastCollectionArticleIds = articleIds == null
+            ? new List<string>()
+            : new List<string>(articleIds);
         Save();
     }
 
