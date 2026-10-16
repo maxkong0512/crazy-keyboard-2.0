@@ -95,10 +95,10 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
                     definitions.Add(ToDefinition(entry, MenuArticleCollectionSource.LocalFixed));
             }
 
-            for (int i = Mathf.Max(0, recommendedCollectionStartIndex); i < articleCatalog.Collections.Count; i++)
+            for (int i = 0; i < articleCatalog.Collections.Count; i++)
             {
                 ArticleCollectionCatalogEntry entry = articleCatalog.Collections[i];
-                if (entry != null && !ContainsCollection(definitions, entry.collectionId))
+                if (entry != null && entry.showInMenu && !ContainsCollection(definitions, entry.collectionId))
                     definitions.Add(ToDefinition(entry, MenuArticleCollectionSource.ServerRecommended));
             }
         }
@@ -130,7 +130,8 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
 
     private MenuArticleCollectionSearchResult BuildSearchResult(ArticleCollectionCatalogEntry entry, string query)
     {
-        bool collectionMatched = Contains(entry.collectionId, query) || Contains(entry.title, query);
+        bool collectionMatched = Contains(entry.collectionId, query) || Contains(entry.title, query) ||
+            Contains(entry.description, query) || Contains(entry.category, query) || ContainsAny(entry.tags, query);
         List<string> matchedArticleTitles = new List<string>();
         List<string> matchedArticleIds = new List<string>();
         if (entry.articleIds != null)
@@ -275,7 +276,11 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
             collectionId = entry.collectionId,
             title = entry.title,
             subtitle = source == MenuArticleCollectionSource.ServerRecommended ? "推荐文集" : "本地文集",
-            category = "文章集合",
+            description = entry.description,
+            coverSprite = entry.coverSprite,
+            category = entry.category,
+            difficulty = entry.difficulty,
+            tags = entry.tags == null ? new List<string>() : new List<string>(entry.tags),
             articleIds = entry.articleIds == null ? new List<string>() : new List<string>(entry.articleIds),
             source = source,
             isEmpty = entry.articleIds == null || entry.articleIds.Count == 0
@@ -292,6 +297,14 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
     private static bool Contains(string value, string query)
     {
         return !string.IsNullOrWhiteSpace(value) && value.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0;
+    }
+
+    private static bool ContainsAny(List<string> values, string query)
+    {
+        if (values == null) return false;
+        for (int i = 0; i < values.Count; i++)
+            if (Contains(values[i], query)) return true;
+        return false;
     }
 
     private void ClearCards()

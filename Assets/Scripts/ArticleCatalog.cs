@@ -67,6 +67,29 @@ public sealed class ArticleCollectionCatalogEntry
     [Tooltip("文集展示标题。")]
     public string title;
 
+    [TextArea(2, 6)]
+    [Tooltip("文集卡片展示的简介。")]
+    public string description;
+
+    [Tooltip("文集卡片展示的封面图片。")]
+    public Sprite coverSprite;
+
+    [Tooltip("文集分类。")]
+    public string category;
+
+    [Tooltip("文集搜索和筛选使用的标签。")]
+    public List<string> tags = new List<string>();
+
+    [Range(1, 5)]
+    [Tooltip("文集整体难度，仅用于展示。")]
+    public int difficulty = 1;
+
+    [Tooltip("是否在 Menu 展示区显示。")]
+    public bool showInMenu = true;
+
+    [Tooltip("展示区排序权重，数值越小越靠前。")]
+    public int sortOrder;
+
     [Tooltip("文集内文章 ID，顺序就是列表中的显示顺序。")]
     public List<string> articleIds = new List<string>();
 }

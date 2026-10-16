@@ -6,8 +6,10 @@ using UnityEngine.UI;
 public sealed class MenuArticleCollectionCard : MonoBehaviour
 {
     [SerializeField] private Button button;
+    [SerializeField] private Image coverImage;
     [SerializeField] private TMP_Text titleText;
     [SerializeField] private TMP_Text subtitleText;
+    [SerializeField] private TMP_Text descriptionText;
     [SerializeField] private TMP_Text metadataText;
     [SerializeField] private TMP_Text matchedArticlesText;
     [SerializeField] private GameObject emptyState;
@@ -66,10 +68,18 @@ public sealed class MenuArticleCollectionCard : MonoBehaviour
         if (emptyState != null) emptyState.SetActive(isEmpty);
         if (titleText != null) titleText.text = isEmpty ? "暂无最近使用记录" : collection.title;
         if (subtitleText != null) subtitleText.text = isEmpty ? "完成一次练习后会显示在这里" : collection.subtitle;
+        if (descriptionText != null) descriptionText.text = isEmpty ? string.Empty : collection.description;
+        if (coverImage != null)
+        {
+            coverImage.sprite = isEmpty ? null : collection.coverSprite;
+            coverImage.enabled = coverImage.sprite != null;
+        }
         if (metadataText != null)
         {
             int count = collection == null || collection.articleIds == null ? 0 : collection.articleIds.Count;
-            metadataText.text = isEmpty ? string.Empty : count + " 篇 · " + collection.category;
+            string category = collection == null ? string.Empty : collection.category;
+            string difficulty = collection == null ? string.Empty : "难度 " + Mathf.Clamp(collection.difficulty, 1, 5);
+            metadataText.text = isEmpty ? string.Empty : count + " 篇 · " + category + " · " + difficulty;
         }
         if (matchedArticlesText != null)
         {
