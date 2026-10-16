@@ -79,9 +79,9 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
         List<MenuArticleCollectionDefinition> definitions = new List<MenuArticleCollectionDefinition>();
         definitions.Add(BuildRecentCollection());
 
-        if (articleCatalog != null && articleCatalog.Collections != null)
+        if (articleCatalog != null && articleCatalog.CollectionAssets != null)
         {
-            if (articleCatalog.Collections.Count == 0)
+            if (articleCatalog.CollectionAssets.Count == 0)
             {
                 definitions.Add(BuildFallbackCollection());
                 RenderDefinitions(definitions);
@@ -90,14 +90,14 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
 
             for (int i = 0; i < fixedCollectionIds.Count && definitions.Count < 4; i++)
             {
-                ArticleCollectionCatalogEntry entry;
+                ArticleCollectionAsset entry;
                 if (articleCatalog.TryGetCollection(fixedCollectionIds[i], out entry))
                     definitions.Add(ToDefinition(entry, MenuArticleCollectionSource.LocalFixed));
             }
 
-            for (int i = 0; i < articleCatalog.Collections.Count; i++)
+            for (int i = 0; i < articleCatalog.CollectionAssets.Count; i++)
             {
-                ArticleCollectionCatalogEntry entry = articleCatalog.Collections[i];
+                ArticleCollectionAsset entry = articleCatalog.CollectionAssets[i];
                 if (entry != null && entry.showInMenu && !ContainsCollection(definitions, entry.collectionId))
                     definitions.Add(ToDefinition(entry, MenuArticleCollectionSource.ServerRecommended));
             }
@@ -109,18 +109,18 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
     private List<MenuArticleCollectionSearchResult> SearchCollections(string query)
     {
         List<MenuArticleCollectionSearchResult> results = new List<MenuArticleCollectionSearchResult>();
-        if (articleCatalog == null || articleCatalog.Collections == null) return results;
+        if (articleCatalog == null || articleCatalog.CollectionAssets == null) return results;
 
-        if (articleCatalog.Collections.Count == 0)
+        if (articleCatalog.CollectionAssets.Count == 0)
         {
             MenuArticleCollectionSearchResult fallbackResult = BuildSearchResult(BuildFallbackCatalogEntry(), query);
             if (fallbackResult != null) results.Add(fallbackResult);
             return results;
         }
 
-        for (int i = 0; i < articleCatalog.Collections.Count; i++)
+        for (int i = 0; i < articleCatalog.CollectionAssets.Count; i++)
         {
-            ArticleCollectionCatalogEntry entry = articleCatalog.Collections[i];
+            ArticleCollectionAsset entry = articleCatalog.CollectionAssets[i];
             if (entry == null) continue;
             MenuArticleCollectionSearchResult result = BuildSearchResult(entry, query);
             if (result != null) results.Add(result);
@@ -128,7 +128,7 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
         return results;
     }
 
-    private MenuArticleCollectionSearchResult BuildSearchResult(ArticleCollectionCatalogEntry entry, string query)
+    private MenuArticleCollectionSearchResult BuildSearchResult(ArticleCollectionAsset entry, string query)
     {
         bool collectionMatched = Contains(entry.collectionId, query) || Contains(entry.title, query) ||
             Contains(entry.description, query) || Contains(entry.category, query) || ContainsAny(entry.tags, query);
@@ -250,13 +250,11 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
         return ToDefinition(BuildFallbackCatalogEntry(), MenuArticleCollectionSource.LocalFixed);
     }
 
-    private ArticleCollectionCatalogEntry BuildFallbackCatalogEntry()
+    private ArticleCollectionAsset BuildFallbackCatalogEntry()
     {
-        ArticleCollectionCatalogEntry entry = new ArticleCollectionCatalogEntry
-        {
-            collectionId = "local-all-articles",
-            title = "全部本地文章"
-        };
+        ArticleCollectionAsset entry = ScriptableObject.CreateInstance<ArticleCollectionAsset>();
+        entry.collectionId = "local-all-articles";
+        entry.title = "全部本地文章";
         if (articleCatalog != null && articleCatalog.Articles != null)
         {
             for (int i = 0; i < articleCatalog.Articles.Count; i++)
@@ -269,7 +267,7 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
         return entry;
     }
 
-    private MenuArticleCollectionDefinition ToDefinition(ArticleCollectionCatalogEntry entry, MenuArticleCollectionSource source)
+    private MenuArticleCollectionDefinition ToDefinition(ArticleCollectionAsset entry, MenuArticleCollectionSource source)
     {
         return new MenuArticleCollectionDefinition
         {

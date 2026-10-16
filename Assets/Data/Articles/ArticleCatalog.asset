@@ -161,4 +161,4 @@ MonoBehaviour:
     estimatedDurationSeconds: 900
     localArticleData: {fileID: 11400000, guid: 183f637bf08d84327a591fc12fa3dfb7, type: 2}
     contentAddress: 
-  collections: []
+  collectionAssets: []

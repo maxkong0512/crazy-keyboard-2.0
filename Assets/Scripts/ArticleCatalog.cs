@@ -56,9 +56,10 @@ public sealed class ArticleCatalogEntry
 }
 
 /// <summary>
-/// 一个文集目录条目，保存文集标题以及文集内文章的显示顺序。
+/// 旧版嵌入式文集记录。仅用于兼容旧数据，新集合应使用 ArticleCollectionAsset。
 /// </summary>
 [Serializable]
+[System.Obsolete("请使用 ArticleCollectionAsset；该类型仅保留旧数据兼容。")]
 public sealed class ArticleCollectionCatalogEntry
 {
     [Tooltip("文集唯一 ID，必须与 GameSession2.collectionId 一致。")]
@@ -108,8 +109,8 @@ public sealed class ArticleCatalog : ScriptableObject
     private List<ArticleCatalogEntry> articles = new List<ArticleCatalogEntry>();
 
     [SerializeField]
-    [Tooltip("全部文集目录条目。collectionId 必须唯一；articleIds 保存文集内文章的显示顺序。")]
-    private List<ArticleCollectionCatalogEntry> collections = new List<ArticleCollectionCatalogEntry>();
+    [Tooltip("全部文章集合 Asset 的索引。每个集合的完整数据保存在独立 ArticleCollection*.asset 中。")]
+    private List<ArticleCollectionAsset> collectionAssets = new List<ArticleCollectionAsset>();
 
     /// <summary>只读文章目录，供主菜单按需展示；不应修改此列表作为用户待打列表。</summary>
     public IReadOnlyList<ArticleCatalogEntry> Articles
@@ -117,14 +118,14 @@ public sealed class ArticleCatalog : ScriptableObject
         get { return articles; }
     }
 
-    /// <summary>只读文集目录，文集内文章顺序由每个条目的 articleIds 决定。</summary>
-    public IReadOnlyList<ArticleCollectionCatalogEntry> Collections
+    /// <summary>只读文章集合 Asset 索引。</summary>
+    public IReadOnlyList<ArticleCollectionAsset> CollectionAssets
     {
-        get { return collections; }
+        get { return collectionAssets; }
     }
 
-    /// <summary>根据文集 ID 查询文集目录信息。</summary>
-    public bool TryGetCollection(string collectionId, out ArticleCollectionCatalogEntry collection)
+    /// <summary>根据文集 ID 查询独立文章集合 Asset。</summary>
+    public bool TryGetCollection(string collectionId, out ArticleCollectionAsset collection)
     {
         collection = null;
         if (string.IsNullOrWhiteSpace(collectionId))
@@ -133,9 +134,9 @@ public sealed class ArticleCatalog : ScriptableObject
         }
 
         string normalizedCollectionId = collectionId.Trim();
-        for (int i = 0; i < collections.Count; i++)
+        for (int i = 0; i < collectionAssets.Count; i++)
         {
-            ArticleCollectionCatalogEntry candidate = collections[i];
+            ArticleCollectionAsset candidate = collectionAssets[i];
             if (candidate != null &&
                 string.Equals(candidate.collectionId, normalizedCollectionId, StringComparison.Ordinal))
             {

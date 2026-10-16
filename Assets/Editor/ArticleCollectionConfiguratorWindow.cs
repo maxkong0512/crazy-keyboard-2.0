@@ -5,10 +5,13 @@ using UnityEngine;
 
 public sealed class ArticleCollectionConfiguratorWindow : EditorWindow
 {
+    private const string CollectionFolder = "Assets/Data/Articles/Collections";
     private ArticleCatalog articleCatalog;
     private SerializedObject catalogObject;
     private SerializedProperty articlesProperty;
-    private SerializedProperty collectionsProperty;
+    private SerializedProperty collectionAssetsProperty;
+    private SerializedObject selectedAssetObject;
+    private ArticleCollectionAsset selectedAsset;
     private int selectedCollectionIndex = -1;
     private Vector2 collectionScroll;
     private Vector2 detailScroll;
@@ -26,8 +29,7 @@ public sealed class ArticleCollectionConfiguratorWindow : EditorWindow
     {
         DrawCatalogSelector();
         if (articleCatalog == null) return;
-
-        EnsureSerializedObject();
+        EnsureCatalogObject();
         catalogObject.Update();
         DrawToolbar();
 
@@ -47,67 +49,60 @@ public sealed class ArticleCollectionConfiguratorWindow : EditorWindow
     {
         EditorGUI.BeginChangeCheck();
         articleCatalog = (ArticleCatalog)EditorGUILayout.ObjectField(
-            new GUIContent("ArticleCatalog.asset", "单篇文章和文章集合的统一记录器"),
+            new GUIContent("ArticleCatalog.asset", "单篇文章目录和文章集合 Asset 索引"),
             articleCatalog,
             typeof(ArticleCatalog),
             false);
         if (EditorGUI.EndChangeCheck())
         {
             catalogObject = null;
+            selectedAssetObject = null;
+            selectedAsset = null;
             selectedCollectionIndex = -1;
         }
-
         if (articleCatalog == null)
         {
-            EditorGUILayout.HelpBox(
-                "请将 Assets/Data/Articles/ArticleCatalog.asset 拖到这里，或先选中该资产后重新打开配置器。",
-                MessageType.Info);
+            EditorGUILayout.HelpBox("请将 Assets/Data/Articles/ArticleCatalog.asset 拖到这里。", MessageType.Info);
         }
     }
 
-    private void EnsureSerializedObject()
+    private void EnsureCatalogObject()
     {
         if (catalogObject != null && catalogObject.targetObject == articleCatalog) return;
         catalogObject = new SerializedObject(articleCatalog);
         articlesProperty = catalogObject.FindProperty("articles");
-        collectionsProperty = catalogObject.FindProperty("collections");
+        collectionAssetsProperty = catalogObject.FindProperty("collectionAssets");
+        if (collectionAssetsProperty == null)
+        {
+            EditorGUILayout.HelpBox("ArticleCatalog 仍是旧版本脚本，请等待 Unity 编译完成后重试。", MessageType.Error);
+        }
     }
 
     private void DrawToolbar()
     {
         EditorGUILayout.BeginHorizontal(EditorStyles.toolbar);
-        if (GUILayout.Button("新建文章集合", EditorStyles.toolbarButton, GUILayout.Width(110f)))
-        {
-            collectionsProperty.arraySize++;
-            selectedCollectionIndex = collectionsProperty.arraySize - 1;
-            SerializedProperty collection = GetSelectedCollection();
-            collection.FindPropertyRelative("collectionId").stringValue = "collection_" + selectedCollectionIndex;
-            collection.FindPropertyRelative("title").stringValue = "新文章集合";
-            collection.FindPropertyRelative("description").stringValue = string.Empty;
-            collection.FindPropertyRelative("category").stringValue = string.Empty;
-            collection.FindPropertyRelative("showInMenu").boolValue = true;
-            collection.FindPropertyRelative("difficulty").intValue = 1;
-        }
+        if (GUILayout.Button("新建文章集合 Asset", EditorStyles.toolbarButton, GUILayout.Width(145f))) CreateCollectionAsset();
         if (GUILayout.Button("复制当前集合", EditorStyles.toolbarButton, GUILayout.Width(110f))) DuplicateSelectedCollection();
         if (GUILayout.Button("删除当前集合", EditorStyles.toolbarButton, GUILayout.Width(110f))) DeleteSelectedCollection();
         GUILayout.FlexibleSpace();
-        GUILayout.Label("集合数量：" + collectionsProperty.arraySize, EditorStyles.miniLabel);
+        GUILayout.Label("集合索引数量：" + (collectionAssetsProperty == null ? 0 : collectionAssetsProperty.arraySize), EditorStyles.miniLabel);
         EditorGUILayout.EndHorizontal();
     }
 
     private void DrawCollectionList()
     {
-        EditorGUILayout.BeginVertical(GUILayout.Width(230f));
-        EditorGUILayout.LabelField("文章集合", EditorStyles.boldLabel);
+        EditorGUILayout.BeginVertical(GUILayout.Width(250f));
+        EditorGUILayout.LabelField("ArticleCollection*.asset", EditorStyles.boldLabel);
         collectionScroll = EditorGUILayout.BeginScrollView(collectionScroll);
-        for (int i = 0; i < collectionsProperty.arraySize; i++)
+        if (collectionAssetsProperty != null)
         {
-            SerializedProperty collection = collectionsProperty.GetArrayElementAtIndex(i);
-            string title = collection.FindPropertyRelative("title").stringValue;
-            string id = collection.FindPropertyRelative("collectionId").stringValue;
-            string label = string.IsNullOrWhiteSpace(title) ? (string.IsNullOrWhiteSpace(id) ? "未命名集合" : id) : title;
-            GUIStyle style = i == selectedCollectionIndex ? EditorStyles.selectionRect : EditorStyles.label;
-            if (GUILayout.Button(label, style)) selectedCollectionIndex = i;
+            for (int i = 0; i < collectionAssetsProperty.arraySize; i++)
+            {
+                ArticleCollectionAsset asset = collectionAssetsProperty.GetArrayElementAtIndex(i).objectReferenceValue as ArticleCollectionAsset;
+                string label = asset == null ? "缺失的集合 Asset" : (string.IsNullOrWhiteSpace(asset.title) ? asset.name : asset.title);
+                GUIStyle style = i == selectedCollectionIndex ? EditorStyles.selectionRect : EditorStyles.label;
+                if (GUILayout.Button(label, style)) SelectCollection(i);
+            }
         }
         EditorGUILayout.EndScrollView();
         EditorGUILayout.EndVertical();
@@ -116,46 +111,51 @@ public sealed class ArticleCollectionConfiguratorWindow : EditorWindow
     private void DrawCollectionDetails()
     {
         EditorGUILayout.BeginVertical();
-        if (selectedCollectionIndex < 0 || selectedCollectionIndex >= collectionsProperty.arraySize)
+        if (selectedAsset == null || selectedAssetObject == null)
         {
-            EditorGUILayout.HelpBox("请选择左侧集合，或点击“新建文章集合”。", MessageType.Info);
+            EditorGUILayout.HelpBox("请点击“新建文章集合 Asset”，或选择左侧已有集合。", MessageType.Info);
             EditorGUILayout.EndVertical();
             return;
         }
 
+        selectedAssetObject.Update();
         detailScroll = EditorGUILayout.BeginScrollView(detailScroll);
-        SerializedProperty collection = GetSelectedCollection();
-        EditorGUILayout.LabelField("集合信息", EditorStyles.boldLabel);
-        EditorGUILayout.PropertyField(collection.FindPropertyRelative("collectionId"), new GUIContent("Collection ID"));
-        EditorGUILayout.PropertyField(collection.FindPropertyRelative("title"), new GUIContent("集合标题"));
-        EditorGUILayout.PropertyField(collection.FindPropertyRelative("description"), new GUIContent("集合简介"), GUILayout.MinHeight(55f));
-        EditorGUILayout.PropertyField(collection.FindPropertyRelative("coverSprite"), new GUIContent("集合封面图片"));
-        EditorGUILayout.PropertyField(collection.FindPropertyRelative("category"), new GUIContent("分类"));
-        EditorGUILayout.PropertyField(collection.FindPropertyRelative("tags"), new GUIContent("标签"), true);
-        EditorGUILayout.PropertyField(collection.FindPropertyRelative("difficulty"), new GUIContent("难度"));
-        EditorGUILayout.PropertyField(collection.FindPropertyRelative("showInMenu"), new GUIContent("在 Menu 展示"));
-        EditorGUILayout.PropertyField(collection.FindPropertyRelative("sortOrder"), new GUIContent("展示排序"));
-
+        EditorGUILayout.LabelField("集合 Asset 信息", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField("资源路径", AssetDatabase.GetAssetPath(selectedAsset), EditorStyles.miniLabel);
+        EditorGUILayout.PropertyField(selectedAssetObject.FindProperty("collectionId"), new GUIContent("Collection ID"));
+        EditorGUILayout.PropertyField(selectedAssetObject.FindProperty("title"), new GUIContent("集合标题"));
+        EditorGUILayout.PropertyField(selectedAssetObject.FindProperty("description"), new GUIContent("集合简介"), GUILayout.MinHeight(55f));
+        EditorGUILayout.PropertyField(selectedAssetObject.FindProperty("coverSprite"), new GUIContent("集合封面图片"));
+        EditorGUILayout.PropertyField(selectedAssetObject.FindProperty("category"), new GUIContent("分类"));
+        EditorGUILayout.PropertyField(selectedAssetObject.FindProperty("tags"), new GUIContent("标签"), true);
+        EditorGUILayout.PropertyField(selectedAssetObject.FindProperty("difficulty"), new GUIContent("难度"));
+        EditorGUILayout.PropertyField(selectedAssetObject.FindProperty("showInMenu"), new GUIContent("在 Menu 展示"));
+        EditorGUILayout.PropertyField(selectedAssetObject.FindProperty("sortOrder"), new GUIContent("展示排序"));
         EditorGUILayout.Space(8f);
-        DrawCurrentArticles(collection);
+        DrawCurrentArticles();
         EditorGUILayout.Space(8f);
-        DrawAvailableArticles(collection);
+        DrawAvailableArticles();
         EditorGUILayout.Space(8f);
-        DrawValidation(collection);
+        DrawValidation();
         EditorGUILayout.EndScrollView();
+
+        if (selectedAssetObject.ApplyModifiedProperties())
+        {
+            EditorUtility.SetDirty(selectedAsset);
+            AssetDatabase.SaveAssets();
+        }
         EditorGUILayout.EndVertical();
     }
 
-    private void DrawCurrentArticles(SerializedProperty collection)
+    private void DrawCurrentArticles()
     {
-        SerializedProperty ids = collection.FindPropertyRelative("articleIds");
+        SerializedProperty ids = selectedAssetObject.FindProperty("articleIds");
         EditorGUILayout.LabelField("当前集合文章（顺序即播放顺序）", EditorStyles.boldLabel);
         if (ids.arraySize == 0)
         {
-            EditorGUILayout.HelpBox("当前集合还没有文章。请在下方点击“加入”。", MessageType.Warning);
+            EditorGUILayout.HelpBox("当前集合还没有文章，请在下方点击“加入”。", MessageType.Warning);
             return;
         }
-
         for (int i = 0; i < ids.arraySize; i++)
         {
             string articleId = ids.GetArrayElementAtIndex(i).stringValue;
@@ -169,9 +169,9 @@ public sealed class ArticleCollectionConfiguratorWindow : EditorWindow
         }
     }
 
-    private void DrawAvailableArticles(SerializedProperty collection)
+    private void DrawAvailableArticles()
     {
-        SerializedProperty ids = collection.FindPropertyRelative("articleIds");
+        SerializedProperty ids = selectedAssetObject.FindProperty("articleIds");
         EditorGUILayout.LabelField("可加入文章", EditorStyles.boldLabel);
         articleFilter = EditorGUILayout.TextField("搜索文章", articleFilter);
         for (int i = 0; i < articlesProperty.arraySize; i++)
@@ -180,9 +180,7 @@ public sealed class ArticleCollectionConfiguratorWindow : EditorWindow
             string id = article.FindPropertyRelative("articleId").stringValue;
             string title = article.FindPropertyRelative("title").stringValue;
             if (string.IsNullOrWhiteSpace(id) || ContainsArticleId(ids, id)) continue;
-            if (!string.IsNullOrWhiteSpace(articleFilter) &&
-                !Contains(id, articleFilter) && !Contains(title, articleFilter)) continue;
-
+            if (!string.IsNullOrWhiteSpace(articleFilter) && !Contains(id, articleFilter) && !Contains(title, articleFilter)) continue;
             EditorGUILayout.BeginHorizontal();
             EditorGUILayout.LabelField(string.IsNullOrWhiteSpace(title) ? id : title);
             if (GUILayout.Button("加入", GUILayout.Width(45f)))
@@ -194,30 +192,28 @@ public sealed class ArticleCollectionConfiguratorWindow : EditorWindow
         }
     }
 
-    private void DrawValidation(SerializedProperty collection)
+    private void DrawValidation()
     {
-        List<string> errors = ValidateCollection(collection);
+        List<string> errors = ValidateSelectedAsset();
         if (errors.Count == 0)
         {
-            EditorGUILayout.HelpBox("状态：有效。集合可以被 Menu 选择器读取。", MessageType.Info);
+            EditorGUILayout.HelpBox("状态：有效。集合 Asset 已挂接到 ArticleCatalog 索引。", MessageType.Info);
             return;
         }
         for (int i = 0; i < errors.Count; i++) EditorGUILayout.HelpBox(errors[i], MessageType.Error);
     }
 
-    private List<string> ValidateCollection(SerializedProperty collection)
+    private List<string> ValidateSelectedAsset()
     {
         List<string> errors = new List<string>();
-        string id = collection.FindPropertyRelative("collectionId").stringValue;
-        string title = collection.FindPropertyRelative("title").stringValue;
-        if (string.IsNullOrWhiteSpace(id)) errors.Add("Collection ID 不能为空。");
-        if (string.IsNullOrWhiteSpace(title)) errors.Add("集合标题不能为空。");
-        if (!string.IsNullOrWhiteSpace(id) && HasDuplicateCollectionId(id)) errors.Add("Collection ID 重复：" + id);
-        SerializedProperty ids = collection.FindPropertyRelative("articleIds");
+        if (selectedAsset == null) return errors;
+        if (string.IsNullOrWhiteSpace(selectedAsset.collectionId)) errors.Add("Collection ID 不能为空。");
+        if (string.IsNullOrWhiteSpace(selectedAsset.title)) errors.Add("集合标题不能为空。");
+        if (HasDuplicateCollectionId(selectedAsset.collectionId)) errors.Add("ArticleCatalog 索引中 Collection ID 重复：" + selectedAsset.collectionId);
         HashSet<string> seen = new HashSet<string>();
-        for (int i = 0; i < ids.arraySize; i++)
+        for (int i = 0; i < selectedAsset.articleIds.Count; i++)
         {
-            string articleId = ids.GetArrayElementAtIndex(i).stringValue;
+            string articleId = selectedAsset.articleIds[i];
             if (string.IsNullOrWhiteSpace(articleId)) { errors.Add("第 " + (i + 1) + " 个文章 ID 为空。"); continue; }
             if (!seen.Add(articleId)) errors.Add("文章 ID 重复：" + articleId);
             if (!ArticleExists(articleId)) errors.Add("文章 ID 不存在于 ArticleCatalog.articles：" + articleId);
@@ -225,38 +221,90 @@ public sealed class ArticleCollectionConfiguratorWindow : EditorWindow
         return errors;
     }
 
-    private bool HasDuplicateCollectionId(string collectionId)
+    private void CreateCollectionAsset()
     {
-        int count = 0;
-        for (int i = 0; i < collectionsProperty.arraySize; i++)
-        {
-            string candidate = collectionsProperty.GetArrayElementAtIndex(i).FindPropertyRelative("collectionId").stringValue;
-            if (string.Equals(candidate, collectionId, System.StringComparison.OrdinalIgnoreCase)) count++;
-        }
-        return count > 1;
+        EnsureCollectionFolder();
+        ArticleCollectionAsset asset = CreateInstance<ArticleCollectionAsset>();
+        asset.collectionId = "collection_" + System.Guid.NewGuid().ToString("N").Substring(0, 8);
+        asset.title = "新文章集合";
+        string path = AssetDatabase.GenerateUniqueAssetPath(CollectionFolder + "/ArticleCollection.asset");
+        AssetDatabase.CreateAsset(asset, path);
+        AssetDatabase.SaveAssets();
+        catalogObject.Update();
+        collectionAssetsProperty.arraySize++;
+        collectionAssetsProperty.GetArrayElementAtIndex(collectionAssetsProperty.arraySize - 1).objectReferenceValue = asset;
+        catalogObject.ApplyModifiedProperties();
+        EditorUtility.SetDirty(articleCatalog);
+        AssetDatabase.SaveAssets();
+        SelectCollection(collectionAssetsProperty.arraySize - 1);
     }
 
     private void DuplicateSelectedCollection()
     {
-        if (selectedCollectionIndex < 0 || selectedCollectionIndex >= collectionsProperty.arraySize) return;
-        collectionsProperty.InsertArrayElementAtIndex(selectedCollectionIndex);
-        selectedCollectionIndex++;
-        SerializedProperty copy = GetSelectedCollection();
-        copy.FindPropertyRelative("collectionId").stringValue += "_copy";
-        copy.FindPropertyRelative("title").stringValue += " 副本";
+        if (selectedAsset == null) return;
+        EnsureCollectionFolder();
+        ArticleCollectionAsset copy = Instantiate(selectedAsset);
+        copy.collectionId += "_copy";
+        copy.title += " 副本";
+        string path = AssetDatabase.GenerateUniqueAssetPath(CollectionFolder + "/" + copy.name + "_Copy.asset");
+        AssetDatabase.CreateAsset(copy, path);
+        AssetDatabase.SaveAssets();
+        catalogObject.Update();
+        collectionAssetsProperty.arraySize++;
+        collectionAssetsProperty.GetArrayElementAtIndex(collectionAssetsProperty.arraySize - 1).objectReferenceValue = copy;
+        catalogObject.ApplyModifiedProperties();
+        EditorUtility.SetDirty(articleCatalog);
+        AssetDatabase.SaveAssets();
+        SelectCollection(collectionAssetsProperty.arraySize - 1);
     }
 
     private void DeleteSelectedCollection()
     {
-        if (selectedCollectionIndex < 0 || selectedCollectionIndex >= collectionsProperty.arraySize) return;
-        if (!EditorUtility.DisplayDialog("删除文章集合", "确定删除当前文章集合记录吗？不会删除集合中的单篇文章。", "删除", "取消")) return;
-        collectionsProperty.DeleteArrayElementAtIndex(selectedCollectionIndex);
-        selectedCollectionIndex = Mathf.Clamp(selectedCollectionIndex, -1, collectionsProperty.arraySize - 1);
+        if (selectedAsset == null || selectedCollectionIndex < 0) return;
+        if (!EditorUtility.DisplayDialog("删除文章集合 Asset", "确定删除当前集合 Asset 及其 ArticleCatalog 索引吗？集合中的单篇文章不会被删除。", "删除", "取消")) return;
+        string path = AssetDatabase.GetAssetPath(selectedAsset);
+        catalogObject.Update();
+        collectionAssetsProperty.DeleteArrayElementAtIndex(selectedCollectionIndex);
+        catalogObject.ApplyModifiedProperties();
+        EditorUtility.SetDirty(articleCatalog);
+        AssetDatabase.SaveAssets();
+        if (!string.IsNullOrWhiteSpace(path)) AssetDatabase.DeleteAsset(path);
+        selectedAsset = null;
+        selectedAssetObject = null;
+        selectedCollectionIndex = -1;
+        AssetDatabase.SaveAssets();
     }
 
-    private SerializedProperty GetSelectedCollection()
+    private void SelectCollection(int index)
     {
-        return collectionsProperty.GetArrayElementAtIndex(selectedCollectionIndex);
+        selectedCollectionIndex = index;
+        if (collectionAssetsProperty == null || index < 0 || index >= collectionAssetsProperty.arraySize)
+        {
+            selectedAsset = null;
+            selectedAssetObject = null;
+            return;
+        }
+        selectedAsset = collectionAssetsProperty.GetArrayElementAtIndex(index).objectReferenceValue as ArticleCollectionAsset;
+        selectedAssetObject = selectedAsset == null ? null : new SerializedObject(selectedAsset);
+    }
+
+    private void EnsureCollectionFolder()
+    {
+        if (AssetDatabase.IsValidFolder("Assets/Data/Articles/Collections")) return;
+        if (!AssetDatabase.IsValidFolder("Assets/Data/Articles")) AssetDatabase.CreateFolder("Assets/Data", "Articles");
+        AssetDatabase.CreateFolder("Assets/Data/Articles", "Collections");
+    }
+
+    private bool HasDuplicateCollectionId(string id)
+    {
+        if (string.IsNullOrWhiteSpace(id) || collectionAssetsProperty == null) return false;
+        int count = 0;
+        for (int i = 0; i < collectionAssetsProperty.arraySize; i++)
+        {
+            ArticleCollectionAsset asset = collectionAssetsProperty.GetArrayElementAtIndex(i).objectReferenceValue as ArticleCollectionAsset;
+            if (asset != null && string.Equals(asset.collectionId, id, System.StringComparison.OrdinalIgnoreCase)) count++;
+        }
+        return count > 1;
     }
 
     private bool ArticleExists(string articleId)
@@ -271,16 +319,14 @@ public sealed class ArticleCollectionConfiguratorWindow : EditorWindow
         for (int i = 0; i < articlesProperty.arraySize; i++)
         {
             SerializedProperty article = articlesProperty.GetArrayElementAtIndex(i);
-            if (article.FindPropertyRelative("articleId").stringValue == articleId)
-                return article.FindPropertyRelative("title").stringValue;
+            if (article.FindPropertyRelative("articleId").stringValue == articleId) return article.FindPropertyRelative("title").stringValue;
         }
         return string.Empty;
     }
 
     private static bool ContainsArticleId(SerializedProperty ids, string articleId)
     {
-        for (int i = 0; i < ids.arraySize; i++)
-            if (ids.GetArrayElementAtIndex(i).stringValue == articleId) return true;
+        for (int i = 0; i < ids.arraySize; i++) if (ids.GetArrayElementAtIndex(i).stringValue == articleId) return true;
         return false;
     }
 

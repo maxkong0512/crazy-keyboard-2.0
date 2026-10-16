@@ -93,7 +93,7 @@ public sealed class ArticleList2 : MonoBehaviour
 
         string collectionId = session.CollectionId;
         string selectedArticleId = session.ArticleId;
-        ArticleCollectionCatalogEntry collection;
+        ArticleCollectionAsset collection;
         if (!catalog.TryGetCollection(collectionId, out collection) || collection == null)
         {
             string missingCollectionText = "未找到文集：" + (collectionId ?? string.Empty);
@@ -142,7 +142,7 @@ public sealed class ArticleList2 : MonoBehaviour
 
     private void BuildArticleTitles(
         ArticleCatalog catalog,
-        ArticleCollectionCatalogEntry collection,
+        ArticleCollectionAsset collection,
         string selectedArticleId,
         out string articleTitlesText,
         out string selectedArticleTitle)
