@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public sealed class ForwardStrikeSessionApplier : MonoBehaviour
@@ -14,7 +16,44 @@ public sealed class ForwardStrikeSessionApplier : MonoBehaviour
 
     private void Start()
     {
-        if (applyOnStart) ApplyCurrentSession();
+        if (applyOnStart) StartCoroutine(PrepareAndApplyCurrentSession());
+    }
+
+    private IEnumerator PrepareAndApplyCurrentSession()
+    {
+        FindMissingReferences();
+        ForwardStrikeSessionConfig session = ForwardStrikeSessionContext.Instance == null
+            ? null : ForwardStrikeSessionContext.Instance.CurrentSession;
+        if (session == null || session.articleIds == null || session.articleIds.Count == 0)
+        {
+            ApplyCurrentSession();
+            yield break;
+        }
+
+        ForwardStrikeRemoteCatalogService catalogService = FindFirstObjectByType<ForwardStrikeRemoteCatalogService>();
+        if (catalogService == null) catalogService = new GameObject("ForwardStrikeRemoteCatalogService").AddComponent<ForwardStrikeRemoteCatalogService>();
+        ForwardStrikeArticleCache cache = ForwardStrikeArticleCache.Instance;
+        if (cache == null) cache = new GameObject("ForwardStrikeArticleCache").AddComponent<ForwardStrikeArticleCache>();
+
+        ForwardStrikeRemoteCatalogDocument catalog = null;
+        string catalogError = string.Empty;
+        yield return catalogService.LoadCatalog((value, error) => { catalog = value; catalogError = error; });
+        if (catalog == null)
+        {
+            Debug.LogError(catalogError, this);
+            yield break;
+        }
+
+        List<SentenceFocusArticleData> articles = null;
+        string articleError = string.Empty;
+        yield return cache.PrepareArticles(catalog.articles, session.articleIds, (value, error) => { articles = value; articleError = error; });
+        if (articles == null || articles.Count == 0)
+        {
+            Debug.LogError(articleError, this);
+            yield break;
+        }
+        if (articleQueueController != null) articleQueueController.LoadRuntimeArticles(articles, session.currentArticleIndex);
+        ApplyNonArticleSettings(session);
     }
 
     public void ApplyCurrentSession()
@@ -33,7 +72,12 @@ public sealed class ForwardStrikeSessionApplier : MonoBehaviour
             return;
         }
 
-        if (articleQueueController != null) articleQueueController.LoadRuntimeArticleIds(session.articleIds, session.currentArticleIndex);
+        ApplyNonArticleSettings(session);
+    }
+
+    private void ApplyNonArticleSettings(ForwardStrikeSessionConfig session)
+    {
+        if (session == null) return;
         if (runtimeCoordinator != null) runtimeCoordinator.SetDifficulty(session.difficulty);
         if (typingModeController != null) typingModeController.SetPlayMode(session.playMode);
         if (pinyinHintController != null) pinyinHintController.SetPinyinVisible(session.pinyinEnabled);

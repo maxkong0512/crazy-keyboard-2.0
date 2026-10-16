@@ -6,6 +6,7 @@ using UnityEngine;
 public sealed class ForwardStrikeSessionConfig
 {
     public string userId = string.Empty;
+    public string collectionId = string.Empty;
     public List<string> articleIds = new List<string>();
     public int currentArticleIndex;
     public string backgroundId = string.Empty;
@@ -73,6 +74,7 @@ public sealed class ForwardStrikeSessionContext : MonoBehaviour
         if (source == null) return new ForwardStrikeSessionConfig();
         ForwardStrikeSessionConfig copy = new ForwardStrikeSessionConfig();
         copy.userId = source.userId ?? string.Empty;
+        copy.collectionId = source.collectionId ?? string.Empty;
         copy.articleIds = source.articleIds == null ? new List<string>() : new List<string>(source.articleIds);
         copy.currentArticleIndex = Mathf.Max(0, source.currentArticleIndex);
         copy.backgroundId = source.backgroundId ?? string.Empty;

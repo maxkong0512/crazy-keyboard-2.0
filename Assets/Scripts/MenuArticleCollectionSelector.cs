@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -32,6 +33,7 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
     private readonly List<GameObject> spawnedCards = new List<GameObject>();
     private bool showingSearchResults;
     private bool searchBusy;
+    private ForwardStrikeRemoteCatalogDocument remoteCatalog;
 
     public bool ShowingSearchResults => showingSearchResults;
 
@@ -40,6 +42,21 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
         if (searchButton != null) searchButton.onClick.AddListener(SubmitSearch);
         if (clearSearchButton != null) clearSearchButton.onClick.AddListener(ClearSearchAndShowDisplay);
         ShowDisplayArea();
+        StartCoroutine(LoadRemoteCatalog());
+    }
+
+    private IEnumerator LoadRemoteCatalog()
+    {
+        ForwardStrikeRemoteCatalogService service = FindFirstObjectByType<ForwardStrikeRemoteCatalogService>();
+        if (service == null) service = new GameObject("ForwardStrikeRemoteCatalogService").AddComponent<ForwardStrikeRemoteCatalogService>();
+        string error = string.Empty;
+        yield return service.LoadCatalog((value, message) => { remoteCatalog = value; error = message; });
+        if (remoteCatalog == null)
+        {
+            Debug.LogWarning(error, this);
+            yield break;
+        }
+        RenderDisplayCollections();
     }
 
     public void SubmitSearch()
@@ -76,6 +93,11 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
 
     private void RenderDisplayCollections()
     {
+        if (remoteCatalog != null)
+        {
+            RenderRemoteDisplayCollections();
+            return;
+        }
         List<MenuArticleCollectionDefinition> definitions = new List<MenuArticleCollectionDefinition>();
         definitions.Add(BuildRecentCollection());
 
@@ -108,6 +130,7 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
 
     private List<MenuArticleCollectionSearchResult> SearchCollections(string query)
     {
+        if (remoteCatalog != null) return SearchRemoteCollections(query);
         List<MenuArticleCollectionSearchResult> results = new List<MenuArticleCollectionSearchResult>();
         if (articleCatalog == null || articleCatalog.CollectionAssets == null) return results;
 
@@ -126,6 +149,76 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
             if (result != null) results.Add(result);
         }
         return results;
+    }
+
+    private void RenderRemoteDisplayCollections()
+    {
+        List<MenuArticleCollectionDefinition> definitions = new List<MenuArticleCollectionDefinition>();
+        definitions.Add(BuildRecentCollection());
+        if (remoteCatalog.collections != null)
+        {
+            List<ForwardStrikeRemoteCollectionMetadata> ordered = new List<ForwardStrikeRemoteCollectionMetadata>(remoteCatalog.collections);
+            ordered.Sort((a, b) => (a == null ? int.MaxValue : a.sortOrder).CompareTo(b == null ? int.MaxValue : b.sortOrder));
+            for (int i = 0; i < ordered.Count; i++)
+            {
+                ForwardStrikeRemoteCollectionMetadata collection = ordered[i];
+                if (collection != null && collection.showInMenu && !ContainsCollection(definitions, collection.collectionId))
+                    definitions.Add(ToDefinition(collection, MenuArticleCollectionSource.ServerRecommended));
+            }
+        }
+        RenderDefinitions(definitions);
+    }
+
+    private List<MenuArticleCollectionSearchResult> SearchRemoteCollections(string query)
+    {
+        List<MenuArticleCollectionSearchResult> results = new List<MenuArticleCollectionSearchResult>();
+        if (remoteCatalog.collections == null) return results;
+        for (int i = 0; i < remoteCatalog.collections.Length; i++)
+        {
+            ForwardStrikeRemoteCollectionMetadata collection = remoteCatalog.collections[i];
+            if (collection == null) continue;
+            bool matched = Contains(collection.collectionId, query) || Contains(collection.title, query) || Contains(collection.description, query) || Contains(collection.category, query) || ContainsAny(collection.tags, query);
+            List<string> titles = new List<string>();
+            if (collection.articleIds != null)
+            {
+                for (int a = 0; a < collection.articleIds.Length; a++)
+                {
+                    ForwardStrikeRemoteArticleMetadata article = FindRemoteArticle(collection.articleIds[a]);
+                    if (article != null && (Contains(article.articleId, query) || Contains(article.title, query) || Contains(article.authorName, query) || Contains(article.dynasty, query)))
+                    {
+                        matched = true;
+                        titles.Add(string.IsNullOrWhiteSpace(article.title) ? article.articleId : article.title);
+                    }
+                }
+            }
+            if (matched) results.Add(new MenuArticleCollectionSearchResult { collection = ToDefinition(collection, MenuArticleCollectionSource.SearchResult), matchedArticleIds = titles });
+        }
+        return results;
+    }
+
+    private ForwardStrikeRemoteArticleMetadata FindRemoteArticle(string articleId)
+    {
+        if (remoteCatalog == null || remoteCatalog.articles == null) return null;
+        for (int i = 0; i < remoteCatalog.articles.Length; i++)
+            if (remoteCatalog.articles[i] != null && string.Equals(remoteCatalog.articles[i].articleId, articleId, StringComparison.Ordinal)) return remoteCatalog.articles[i];
+        return null;
+    }
+
+    private MenuArticleCollectionDefinition ToDefinition(ForwardStrikeRemoteCollectionMetadata collection, MenuArticleCollectionSource source)
+    {
+        return new MenuArticleCollectionDefinition
+        {
+            collectionId = collection.collectionId,
+            title = collection.title,
+            subtitle = source == MenuArticleCollectionSource.SearchResult ? "搜索结果" : "远程目录",
+            description = collection.description,
+            category = collection.category,
+            difficulty = collection.difficulty,
+            tags = collection.tags == null ? new List<string>() : new List<string>(collection.tags),
+            articleIds = collection.articleIds == null ? new List<string>() : new List<string>(collection.articleIds),
+            source = source,
+            isEmpty = collection.articleIds == null || collection.articleIds.Length == 0
+        };
     }
 
     private MenuArticleCollectionSearchResult BuildSearchResult(ArticleCollectionAsset entry, string query)
@@ -201,6 +294,7 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
         ForwardStrikeSessionConfig config = new ForwardStrikeSessionConfig
         {
             userId = ForwardStrikeUserProfileStore.Instance == null ? string.Empty : ForwardStrikeUserProfileStore.Instance.CurrentProfile.userId,
+            collectionId = collection.collectionId,
             articleIds = new List<string>(collection.articleIds),
             currentArticleIndex = 0,
             playMode = ForwardStrikeArticlePlayMode.PlaylistLoop
@@ -301,6 +395,14 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
     {
         if (values == null) return false;
         for (int i = 0; i < values.Count; i++)
+            if (Contains(values[i], query)) return true;
+        return false;
+    }
+
+    private static bool ContainsAny(string[] values, string query)
+    {
+        if (values == null) return false;
+        for (int i = 0; i < values.Length; i++)
             if (Contains(values[i], query)) return true;
         return false;
     }

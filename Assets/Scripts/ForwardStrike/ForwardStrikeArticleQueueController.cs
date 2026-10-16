@@ -118,6 +118,30 @@ public sealed class ForwardStrikeArticleQueueController : MonoBehaviour
         return LoadCurrentArticle();
     }
 
+    public bool LoadRuntimeArticles(IReadOnlyList<SentenceFocusArticleData> articles, int selectedIndex)
+    {
+        if (articles == null || articles.Count == 0) return false;
+        List<SentenceFocusArticleData> matches = new List<SentenceFocusArticleData>();
+        for (int i = 0; i < articles.Count; i++)
+            if (articles[i] != null) matches.Add(articles[i]);
+        if (matches.Count == 0) return false;
+        runtimePlaylists = new List<ForwardStrikeArticlePlaylist>
+        {
+            new ForwardStrikeArticlePlaylist
+            {
+                playlistId = "session",
+                displayName = "当前会话",
+                articles = matches
+            }
+        };
+        initialized = false;
+        currentPlaylistIndex = 0;
+        currentArticleIndex = Mathf.Clamp(selectedIndex, 0, matches.Count - 1);
+        initialized = true;
+        NotifyPlaylistChanged();
+        return LoadCurrentArticle();
+    }
+
     public bool SelectPlaylist(int playlistIndex)
     {
         if (ActivePlaylists == null || playlistIndex < 0 || playlistIndex >= ActivePlaylists.Count || !HasArticles(playlistIndex))
