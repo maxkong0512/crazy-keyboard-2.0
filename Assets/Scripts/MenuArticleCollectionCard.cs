@@ -13,12 +13,10 @@ public sealed class MenuArticleCollectionCard : MonoBehaviour
     [SerializeField] private TMP_Text metadataText;
     [SerializeField] private TMP_Text matchedArticlesText;
     [SerializeField] private GameObject emptyState;
-    [SerializeField, Min(0.1f)] private float doubleClickInterval = 0.3f;
 
     private MenuArticleCollectionDefinition collection;
     private MenuArticleCollectionSearchResult searchResult;
     private Action<MenuArticleCollectionDefinition> activate;
-    private float lastClickTime = -10f;
 
     public MenuArticleCollectionDefinition Collection => collection;
 
@@ -52,14 +50,7 @@ public sealed class MenuArticleCollectionCard : MonoBehaviour
     private void HandleClick()
     {
         if (collection == null || collection.isEmpty) return;
-        float now = Time.unscaledTime;
-        if (now - lastClickTime <= doubleClickInterval)
-        {
-            activate?.Invoke(collection);
-            lastClickTime = -10f;
-            return;
-        }
-        lastClickTime = now;
+        activate?.Invoke(collection);
     }
 
     private void RefreshView()

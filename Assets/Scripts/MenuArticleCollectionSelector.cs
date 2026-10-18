@@ -7,8 +7,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
-/// Menu 页文章集合选择器。
-/// 搜索框输入不会改变列表，只有点击搜索按钮后才切换 List Area 内容。
+/// Menu 页文章选择器：展示区和搜索结果均通过鼠标左键追加到已选择区域，只有“开始练习”才进入 PlayScene。
 /// </summary>
 public sealed class MenuArticleCollectionSelector : MonoBehaviour
 {
@@ -26,22 +25,42 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
 
     [Header("搜索")]
     [SerializeField] private TMP_InputField searchInput;
-    [SerializeField] private Button searchButton;
+    [SerializeField] private Button searchArticleButton;
+    [SerializeField] private Button searchCollectionButton;
     [SerializeField] private Button clearSearchButton;
     [SerializeField] private TMP_Text modeLabel;
 
+    [Header("已选择区域")]
+    [SerializeField] private TMP_Text selectedArticlesText;
+    [SerializeField] private Button clearSelectedButton;
+    [SerializeField] private Button startPracticeButton;
+
     private readonly List<GameObject> spawnedCards = new List<GameObject>();
+    private readonly List<string> selectedArticleIds = new List<string>();
     private bool showingSearchResults;
     private bool searchBusy;
     private ForwardStrikeRemoteCatalogDocument remoteCatalog;
+    private SearchMode currentSearchMode;
+
+    private enum SearchMode
+    {
+        None,
+        Articles,
+        Collections
+    }
 
     public bool ShowingSearchResults => showingSearchResults;
+    public IReadOnlyList<string> SelectedArticleIds => selectedArticleIds;
 
     private void Awake()
     {
-        if (searchButton != null) searchButton.onClick.AddListener(SubmitSearch);
+        if (searchArticleButton != null) searchArticleButton.onClick.AddListener(SearchSingleArticles);
+        if (searchCollectionButton != null) searchCollectionButton.onClick.AddListener(SearchArticleCollections);
         if (clearSearchButton != null) clearSearchButton.onClick.AddListener(ClearSearchAndShowDisplay);
+        if (clearSelectedButton != null) clearSelectedButton.onClick.AddListener(ClearSelectedArticles);
+        if (startPracticeButton != null) startPracticeButton.onClick.AddListener(StartPractice);
         ShowDisplayArea();
+        RefreshSelectedArticlesView();
         StartCoroutine(LoadRemoteCatalog());
     }
 
@@ -59,7 +78,17 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
         RenderDisplayCollections();
     }
 
-    public void SubmitSearch()
+    public void SearchSingleArticles()
+    {
+        SubmitSearch(SearchMode.Articles);
+    }
+
+    public void SearchArticleCollections()
+    {
+        SubmitSearch(SearchMode.Collections);
+    }
+
+    private void SubmitSearch(SearchMode mode)
     {
         if (searchBusy) return;
         string query = searchInput == null ? string.Empty : searchInput.text.Trim();
@@ -69,10 +98,11 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
             return;
         }
 
+        currentSearchMode = mode;
         searchBusy = true;
         SetSearchLoading(true);
-        List<MenuArticleCollectionSearchResult> results = SearchCollections(query);
-        RenderSearchResults(results);
+        if (mode == SearchMode.Articles) RenderArticleSearchResults(SearchArticles(query));
+        else RenderCollectionSearchResults(SearchCollections(query));
         SetSearchLoading(false);
         searchBusy = false;
     }
@@ -80,12 +110,51 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
     public void ClearSearchAndShowDisplay()
     {
         if (searchInput != null) searchInput.SetTextWithoutNotify(string.Empty);
+        currentSearchMode = SearchMode.None;
         ShowDisplayArea();
+    }
+
+    public void ClearSelectedArticles()
+    {
+        selectedArticleIds.Clear();
+        RefreshSelectedArticlesView();
+    }
+
+    public void StartPractice()
+    {
+        if (selectedArticleIds.Count == 0)
+        {
+            Debug.LogWarning("Menu：请至少选择一篇文章后再开始练习。", this);
+            return;
+        }
+        if (ForwardStrikeSessionContext.Instance == null)
+        {
+            Debug.LogError("Menu：找不到 ForwardStrikeSessionContext。", this);
+            return;
+        }
+
+        string collectionId = "menu-selection-" + DateTime.UtcNow.Ticks;
+        string title = "Menu 选择文章";
+        ForwardStrikeSessionConfig config = new ForwardStrikeSessionConfig
+        {
+            userId = ForwardStrikeUserProfileStore.Instance == null ? string.Empty : ForwardStrikeUserProfileStore.Instance.CurrentProfile.userId,
+            collectionId = collectionId,
+            articleIds = new List<string>(selectedArticleIds),
+            currentArticleIndex = 0,
+            playMode = ForwardStrikeArticlePlayMode.PlaylistLoop
+        };
+        if (ForwardStrikeUserProfileStore.Instance != null)
+        {
+            ForwardStrikeUserProfileStore.Instance.SetLastArticleCollection(collectionId, title, selectedArticleIds);
+        }
+        ForwardStrikeSessionContext.Instance.BeginSession(config);
+        if (!string.IsNullOrWhiteSpace(playSceneName)) SceneManager.LoadScene(playSceneName.Trim());
     }
 
     public void ShowDisplayArea()
     {
         showingSearchResults = false;
+        currentSearchMode = SearchMode.None;
         if (modeLabel != null) modeLabel.text = "推荐文集";
         RenderDisplayCollections();
         SetSearchState(false);
@@ -98,9 +167,7 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
             RenderRemoteDisplayCollections();
             return;
         }
-        List<MenuArticleCollectionDefinition> definitions = new List<MenuArticleCollectionDefinition>();
-        definitions.Add(BuildRecentCollection());
-
+        List<MenuArticleCollectionDefinition> definitions = new List<MenuArticleCollectionDefinition> { BuildRecentCollection() };
         if (articleCatalog != null && articleCatalog.CollectionAssets != null)
         {
             if (articleCatalog.CollectionAssets.Count == 0)
@@ -109,23 +176,65 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
                 RenderDefinitions(definitions);
                 return;
             }
-
             for (int i = 0; i < fixedCollectionIds.Count && definitions.Count < 4; i++)
             {
                 ArticleCollectionAsset entry;
-                if (articleCatalog.TryGetCollection(fixedCollectionIds[i], out entry))
-                    definitions.Add(ToDefinition(entry, MenuArticleCollectionSource.LocalFixed));
+                if (articleCatalog.TryGetCollection(fixedCollectionIds[i], out entry)) definitions.Add(ToDefinition(entry, MenuArticleCollectionSource.LocalFixed));
             }
-
             for (int i = 0; i < articleCatalog.CollectionAssets.Count; i++)
             {
                 ArticleCollectionAsset entry = articleCatalog.CollectionAssets[i];
-                if (entry != null && entry.showInMenu && !ContainsCollection(definitions, entry.collectionId))
-                    definitions.Add(ToDefinition(entry, MenuArticleCollectionSource.ServerRecommended));
+                if (entry != null && entry.showInMenu && !ContainsCollection(definitions, entry.collectionId)) definitions.Add(ToDefinition(entry, MenuArticleCollectionSource.ServerRecommended));
             }
         }
-
         RenderDefinitions(definitions);
+    }
+
+    private void RenderRemoteDisplayCollections()
+    {
+        List<MenuArticleCollectionDefinition> definitions = new List<MenuArticleCollectionDefinition> { BuildRecentCollection() };
+        if (remoteCatalog.collections != null)
+        {
+            List<ForwardStrikeRemoteCollectionMetadata> ordered = new List<ForwardStrikeRemoteCollectionMetadata>(remoteCatalog.collections);
+            ordered.Sort((a, b) => (a == null ? int.MaxValue : a.sortOrder).CompareTo(b == null ? int.MaxValue : b.sortOrder));
+            for (int i = 0; i < ordered.Count; i++)
+            {
+                ForwardStrikeRemoteCollectionMetadata collection = ordered[i];
+                if (collection != null && collection.showInMenu && !ContainsCollection(definitions, collection.collectionId)) definitions.Add(ToDefinition(collection, MenuArticleCollectionSource.ServerRecommended));
+            }
+        }
+        RenderDefinitions(definitions);
+    }
+
+    private List<MenuArticleCollectionSearchResult> SearchArticles(string query)
+    {
+        List<MenuArticleCollectionSearchResult> results = new List<MenuArticleCollectionSearchResult>();
+        if (remoteCatalog != null && remoteCatalog.articles != null)
+        {
+            for (int i = 0; i < remoteCatalog.articles.Length; i++)
+            {
+                ForwardStrikeRemoteArticleMetadata article = remoteCatalog.articles[i];
+                if (article == null || !MatchesArticle(article, query)) continue;
+                results.Add(new MenuArticleCollectionSearchResult
+                {
+                    collection = ToSingleArticleDefinition(article),
+                    matchedArticleIds = new List<string> { article.articleId }
+                });
+            }
+            return results;
+        }
+        if (articleCatalog == null || articleCatalog.Articles == null) return results;
+        for (int i = 0; i < articleCatalog.Articles.Count; i++)
+        {
+            ArticleCatalogEntry article = articleCatalog.Articles[i];
+            if (article == null || !MatchesArticle(article, query)) continue;
+            results.Add(new MenuArticleCollectionSearchResult
+            {
+                collection = ToSingleArticleDefinition(article),
+                matchedArticleIds = new List<string> { article.articleId }
+            });
+        }
+        return results;
     }
 
     private List<MenuArticleCollectionSearchResult> SearchCollections(string query)
@@ -133,14 +242,6 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
         if (remoteCatalog != null) return SearchRemoteCollections(query);
         List<MenuArticleCollectionSearchResult> results = new List<MenuArticleCollectionSearchResult>();
         if (articleCatalog == null || articleCatalog.CollectionAssets == null) return results;
-
-        if (articleCatalog.CollectionAssets.Count == 0)
-        {
-            MenuArticleCollectionSearchResult fallbackResult = BuildSearchResult(BuildFallbackCatalogEntry(), query);
-            if (fallbackResult != null) results.Add(fallbackResult);
-            return results;
-        }
-
         for (int i = 0; i < articleCatalog.CollectionAssets.Count; i++)
         {
             ArticleCollectionAsset entry = articleCatalog.CollectionAssets[i];
@@ -149,24 +250,6 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
             if (result != null) results.Add(result);
         }
         return results;
-    }
-
-    private void RenderRemoteDisplayCollections()
-    {
-        List<MenuArticleCollectionDefinition> definitions = new List<MenuArticleCollectionDefinition>();
-        definitions.Add(BuildRecentCollection());
-        if (remoteCatalog.collections != null)
-        {
-            List<ForwardStrikeRemoteCollectionMetadata> ordered = new List<ForwardStrikeRemoteCollectionMetadata>(remoteCatalog.collections);
-            ordered.Sort((a, b) => (a == null ? int.MaxValue : a.sortOrder).CompareTo(b == null ? int.MaxValue : b.sortOrder));
-            for (int i = 0; i < ordered.Count; i++)
-            {
-                ForwardStrikeRemoteCollectionMetadata collection = ordered[i];
-                if (collection != null && collection.showInMenu && !ContainsCollection(definitions, collection.collectionId))
-                    definitions.Add(ToDefinition(collection, MenuArticleCollectionSource.ServerRecommended));
-            }
-        }
-        RenderDefinitions(definitions);
     }
 
     private List<MenuArticleCollectionSearchResult> SearchRemoteCollections(string query)
@@ -178,87 +261,39 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
             ForwardStrikeRemoteCollectionMetadata collection = remoteCatalog.collections[i];
             if (collection == null) continue;
             bool matched = Contains(collection.collectionId, query) || Contains(collection.title, query) || Contains(collection.description, query) || Contains(collection.category, query) || ContainsAny(collection.tags, query);
-            List<string> titles = new List<string>();
+            List<string> matchedTitles = new List<string>();
             if (collection.articleIds != null)
             {
                 for (int a = 0; a < collection.articleIds.Length; a++)
                 {
                     ForwardStrikeRemoteArticleMetadata article = FindRemoteArticle(collection.articleIds[a]);
-                    if (article != null && (Contains(article.articleId, query) || Contains(article.title, query) || Contains(article.authorName, query) || Contains(article.dynasty, query)))
-                    {
-                        matched = true;
-                        titles.Add(string.IsNullOrWhiteSpace(article.title) ? article.articleId : article.title);
-                    }
+                    if (article != null && MatchesArticle(article, query)) { matched = true; matchedTitles.Add(string.IsNullOrWhiteSpace(article.title) ? article.articleId : article.title); }
                 }
             }
-            if (matched) results.Add(new MenuArticleCollectionSearchResult { collection = ToDefinition(collection, MenuArticleCollectionSource.SearchResult), matchedArticleIds = titles });
+            if (matched) results.Add(new MenuArticleCollectionSearchResult { collection = ToDefinition(collection, MenuArticleCollectionSource.SearchResult), matchedArticleIds = matchedTitles });
         }
         return results;
     }
 
-    private ForwardStrikeRemoteArticleMetadata FindRemoteArticle(string articleId)
+    private void RenderArticleSearchResults(List<MenuArticleCollectionSearchResult> results)
     {
-        if (remoteCatalog == null || remoteCatalog.articles == null) return null;
-        for (int i = 0; i < remoteCatalog.articles.Length; i++)
-            if (remoteCatalog.articles[i] != null && string.Equals(remoteCatalog.articles[i].articleId, articleId, StringComparison.Ordinal)) return remoteCatalog.articles[i];
-        return null;
+        showingSearchResults = true;
+        if (modeLabel != null) modeLabel.text = "单篇文章搜索结果";
+        RenderSearchResults(results);
     }
 
-    private MenuArticleCollectionDefinition ToDefinition(ForwardStrikeRemoteCollectionMetadata collection, MenuArticleCollectionSource source)
+    private void RenderCollectionSearchResults(List<MenuArticleCollectionSearchResult> results)
     {
-        return new MenuArticleCollectionDefinition
-        {
-            collectionId = collection.collectionId,
-            title = collection.title,
-            subtitle = source == MenuArticleCollectionSource.SearchResult ? "搜索结果" : "远程目录",
-            description = collection.description,
-            category = collection.category,
-            difficulty = collection.difficulty,
-            tags = collection.tags == null ? new List<string>() : new List<string>(collection.tags),
-            articleIds = collection.articleIds == null ? new List<string>() : new List<string>(collection.articleIds),
-            source = source,
-            isEmpty = collection.articleIds == null || collection.articleIds.Length == 0
-        };
-    }
-
-    private MenuArticleCollectionSearchResult BuildSearchResult(ArticleCollectionAsset entry, string query)
-    {
-        bool collectionMatched = Contains(entry.collectionId, query) || Contains(entry.title, query) ||
-            Contains(entry.description, query) || Contains(entry.category, query) || ContainsAny(entry.tags, query);
-        List<string> matchedArticleTitles = new List<string>();
-        List<string> matchedArticleIds = new List<string>();
-        if (entry.articleIds != null)
-        {
-            for (int i = 0; i < entry.articleIds.Count; i++)
-            {
-                ArticleCatalogEntry article;
-                if (!articleCatalog.TryGetArticle(entry.articleIds[i], out article) || article == null) continue;
-                if (Contains(article.articleId, query) || Contains(article.title, query) || Contains(article.authorName, query) || Contains(article.dynasty, query))
-                {
-                    matchedArticleIds.Add(article.articleId);
-                    matchedArticleTitles.Add(string.IsNullOrWhiteSpace(article.title) ? article.articleId : article.title);
-                }
-            }
-        }
-        if (!collectionMatched && matchedArticleIds.Count == 0) return null;
-
-        return new MenuArticleCollectionSearchResult
-        {
-            collection = ToDefinition(entry, MenuArticleCollectionSource.SearchResult),
-            matchedArticleIds = matchedArticleTitles
-        };
+        showingSearchResults = true;
+        if (modeLabel != null) modeLabel.text = "文章集合搜索结果";
+        RenderSearchResults(results);
     }
 
     private void RenderSearchResults(List<MenuArticleCollectionSearchResult> results)
     {
-        showingSearchResults = true;
-        if (modeLabel != null) modeLabel.text = "搜索结果";
         ClearCards();
         if (emptySearchState != null) emptySearchState.SetActive(results == null || results.Count == 0);
-        if (results != null)
-        {
-            for (int i = 0; i < results.Count; i++) CreateSearchCard(results[i]);
-        }
+        if (results != null) for (int i = 0; i < results.Count; i++) CreateSearchCard(results[i]);
         SetSearchState(false);
     }
 
@@ -274,7 +309,7 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
     {
         if (cardPrefab == null || listArea == null) return;
         MenuArticleCollectionCard card = Instantiate(cardPrefab, listArea);
-        card.Bind(definition, EnterCollection);
+        card.Bind(definition, AddCollectionToSelection);
         spawnedCards.Add(card.gameObject);
     }
 
@@ -282,147 +317,102 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
     {
         if (cardPrefab == null || listArea == null) return;
         MenuArticleCollectionCard card = Instantiate(cardPrefab, listArea);
-        card.BindSearchResult(result, EnterCollection);
+        card.BindSearchResult(result, AddCollectionToSelection);
         spawnedCards.Add(card.gameObject);
     }
 
-    private void EnterCollection(MenuArticleCollectionDefinition collection)
+    private void AddCollectionToSelection(MenuArticleCollectionDefinition collection)
     {
-        if (collection == null || collection.isEmpty || collection.articleIds == null || collection.articleIds.Count == 0) return;
-        if (ForwardStrikeSessionContext.Instance == null) return;
-
-        ForwardStrikeSessionConfig config = new ForwardStrikeSessionConfig
+        if (collection == null || collection.isEmpty || collection.articleIds == null) return;
+        for (int i = 0; i < collection.articleIds.Count; i++)
         {
-            userId = ForwardStrikeUserProfileStore.Instance == null ? string.Empty : ForwardStrikeUserProfileStore.Instance.CurrentProfile.userId,
-            collectionId = collection.collectionId,
-            articleIds = new List<string>(collection.articleIds),
-            currentArticleIndex = 0,
-            playMode = ForwardStrikeArticlePlayMode.PlaylistLoop
-        };
-        if (ForwardStrikeUserProfileStore.Instance != null)
-        {
-            ForwardStrikeUserProfileStore.Instance.SetLastArticleCollection(
-                collection.collectionId,
-                collection.title,
-                collection.articleIds);
+            if (!string.IsNullOrWhiteSpace(collection.articleIds[i])) selectedArticleIds.Add(collection.articleIds[i]);
         }
-        ForwardStrikeSessionContext.Instance.BeginSession(config);
-        if (!string.IsNullOrWhiteSpace(playSceneName)) SceneManager.LoadScene(playSceneName.Trim());
+        RefreshSelectedArticlesView();
     }
 
-    private MenuArticleCollectionDefinition BuildRecentCollection()
+    private void RefreshSelectedArticlesView()
     {
-        ForwardStrikeUserProfile profile = ForwardStrikeUserProfileStore.Instance == null
-            ? null : ForwardStrikeUserProfileStore.Instance.CurrentProfile;
-        if (profile != null && !string.IsNullOrWhiteSpace(profile.lastCollectionId) &&
-            profile.lastCollectionArticleIds != null && profile.lastCollectionArticleIds.Count > 0)
+        if (selectedArticlesText == null) return;
+        if (selectedArticleIds.Count == 0)
         {
-            return new MenuArticleCollectionDefinition
-            {
-                collectionId = profile.lastCollectionId,
-                title = string.IsNullOrWhiteSpace(profile.lastCollectionTitle) ? "最近使用" : profile.lastCollectionTitle,
-                subtitle = "上次使用的文章集合",
-                category = "最近使用",
-                articleIds = new List<string>(profile.lastCollectionArticleIds),
-                source = MenuArticleCollectionSource.RecentUsed,
-                isEmpty = false
-            };
+            selectedArticlesText.text = "尚未选择文章";
+            return;
         }
-
-        return new MenuArticleCollectionDefinition
+        List<string> lines = new List<string>();
+        for (int i = 0; i < selectedArticleIds.Count; i++)
         {
-            collectionId = "recent-used",
-            title = "最近使用",
-            subtitle = "完成一次练习后会显示在这里",
-            source = MenuArticleCollectionSource.RecentUsed,
-            isEmpty = true
-        };
+            string id = selectedArticleIds[i];
+            string title = id;
+            string author = string.Empty;
+            ForwardStrikeRemoteArticleMetadata remoteArticle = FindRemoteArticle(id);
+            if (remoteArticle != null) { title = string.IsNullOrWhiteSpace(remoteArticle.title) ? id : remoteArticle.title; author = remoteArticle.authorName; }
+            else if (articleCatalog != null && articleCatalog.TryGetArticle(id, out ArticleCatalogEntry localArticle) && localArticle != null)
+            { title = string.IsNullOrWhiteSpace(localArticle.title) ? id : localArticle.title; author = localArticle.authorName; }
+            lines.Add((i + 1) + ". " + title + (string.IsNullOrWhiteSpace(author) ? string.Empty : " - " + author));
+        }
+        selectedArticlesText.text = string.Join("\n", lines);
     }
 
-    private MenuArticleCollectionDefinition BuildFallbackCollection()
+    private ForwardStrikeRemoteArticleMetadata FindRemoteArticle(string articleId)
     {
-        return ToDefinition(BuildFallbackCatalogEntry(), MenuArticleCollectionSource.LocalFixed);
+        if (remoteCatalog == null || remoteCatalog.articles == null) return null;
+        for (int i = 0; i < remoteCatalog.articles.Length; i++) if (remoteCatalog.articles[i] != null && string.Equals(remoteCatalog.articles[i].articleId, articleId, StringComparison.Ordinal)) return remoteCatalog.articles[i];
+        return null;
     }
 
-    private ArticleCollectionAsset BuildFallbackCatalogEntry()
+    private MenuArticleCollectionDefinition ToSingleArticleDefinition(ForwardStrikeRemoteArticleMetadata article)
     {
-        ArticleCollectionAsset entry = ScriptableObject.CreateInstance<ArticleCollectionAsset>();
-        entry.collectionId = "local-all-articles";
-        entry.title = "全部本地文章";
-        if (articleCatalog != null && articleCatalog.Articles != null)
-        {
-            for (int i = 0; i < articleCatalog.Articles.Count; i++)
-            {
-                ArticleCatalogEntry article = articleCatalog.Articles[i];
-                if (article != null && !string.IsNullOrWhiteSpace(article.articleId))
-                    entry.articleIds.Add(article.articleId);
-            }
-        }
-        return entry;
+        return new MenuArticleCollectionDefinition { collectionId = article.articleId, title = article.title, subtitle = string.IsNullOrWhiteSpace(article.authorName) ? "单篇文章" : article.authorName, description = article.dynasty, articleIds = new List<string> { article.articleId }, source = MenuArticleCollectionSource.SearchResult, isEmpty = false };
+    }
+
+    private MenuArticleCollectionDefinition ToSingleArticleDefinition(ArticleCatalogEntry article)
+    {
+        return new MenuArticleCollectionDefinition { collectionId = article.articleId, title = article.title, subtitle = string.IsNullOrWhiteSpace(article.authorName) ? "单篇文章" : article.authorName, description = article.dynasty, articleIds = new List<string> { article.articleId }, source = MenuArticleCollectionSource.SearchResult, isEmpty = false };
+    }
+
+    private static bool MatchesArticle(ForwardStrikeRemoteArticleMetadata article, string query) => Contains(article.articleId, query) || Contains(article.title, query) || Contains(article.authorName, query) || Contains(article.dynasty, query) || ContainsAny(article.tags, query);
+    private static bool MatchesArticle(ArticleCatalogEntry article, string query) => Contains(article.articleId, query) || Contains(article.title, query) || Contains(article.authorName, query) || Contains(article.dynasty, query);
+
+    private MenuArticleCollectionSearchResult BuildSearchResult(ArticleCollectionAsset entry, string query)
+    {
+        bool matched = Contains(entry.collectionId, query) || Contains(entry.title, query) || Contains(entry.description, query) || Contains(entry.category, query) || ContainsAny(entry.tags, query);
+        if (!matched) return null;
+        return new MenuArticleCollectionSearchResult { collection = ToDefinition(entry, MenuArticleCollectionSource.SearchResult), matchedArticleIds = new List<string>() };
+    }
+
+    private MenuArticleCollectionDefinition ToDefinition(ForwardStrikeRemoteCollectionMetadata collection, MenuArticleCollectionSource source)
+    {
+        return new MenuArticleCollectionDefinition { collectionId = collection.collectionId, title = collection.title, subtitle = source == MenuArticleCollectionSource.SearchResult ? "搜索结果" : "推荐文集", description = collection.description, category = collection.category, difficulty = collection.difficulty, tags = collection.tags == null ? new List<string>() : new List<string>(collection.tags), articleIds = collection.articleIds == null ? new List<string>() : new List<string>(collection.articleIds), source = source, isEmpty = collection.articleIds == null || collection.articleIds.Length == 0 };
     }
 
     private MenuArticleCollectionDefinition ToDefinition(ArticleCollectionAsset entry, MenuArticleCollectionSource source)
     {
-        return new MenuArticleCollectionDefinition
-        {
-            collectionId = entry.collectionId,
-            title = entry.title,
-            subtitle = source == MenuArticleCollectionSource.ServerRecommended ? "推荐文集" : "本地文集",
-            description = entry.description,
-            coverSprite = entry.coverSprite,
-            category = entry.category,
-            difficulty = entry.difficulty,
-            tags = entry.tags == null ? new List<string>() : new List<string>(entry.tags),
-            articleIds = entry.articleIds == null ? new List<string>() : new List<string>(entry.articleIds),
-            source = source,
-            isEmpty = entry.articleIds == null || entry.articleIds.Count == 0
-        };
+        return new MenuArticleCollectionDefinition { collectionId = entry.collectionId, title = entry.title, subtitle = source == MenuArticleCollectionSource.ServerRecommended ? "推荐文集" : "本地文集", description = entry.description, coverSprite = entry.coverSprite, category = entry.category, difficulty = entry.difficulty, tags = entry.tags == null ? new List<string>() : new List<string>(entry.tags), articleIds = entry.articleIds == null ? new List<string>() : new List<string>(entry.articleIds), source = source, isEmpty = entry.articleIds == null || entry.articleIds.Count == 0 };
     }
 
-    private static bool ContainsCollection(List<MenuArticleCollectionDefinition> definitions, string id)
+    private MenuArticleCollectionDefinition BuildRecentCollection()
     {
-        for (int i = 0; i < definitions.Count; i++)
-            if (definitions[i] != null && string.Equals(definitions[i].collectionId, id, StringComparison.OrdinalIgnoreCase)) return true;
-        return false;
+        ForwardStrikeUserProfile profile = ForwardStrikeUserProfileStore.Instance == null ? null : ForwardStrikeUserProfileStore.Instance.CurrentProfile;
+        if (profile != null && !string.IsNullOrWhiteSpace(profile.lastCollectionId) && profile.lastCollectionArticleIds != null && profile.lastCollectionArticleIds.Count > 0)
+            return new MenuArticleCollectionDefinition { collectionId = profile.lastCollectionId, title = string.IsNullOrWhiteSpace(profile.lastCollectionTitle) ? "最近使用" : profile.lastCollectionTitle, subtitle = "上次使用的文章集合", category = "最近使用", articleIds = new List<string>(profile.lastCollectionArticleIds), source = MenuArticleCollectionSource.RecentUsed, isEmpty = false };
+        return new MenuArticleCollectionDefinition { collectionId = "recent-used", title = "最近使用", subtitle = "完成一次练习后会显示在这里", source = MenuArticleCollectionSource.RecentUsed, isEmpty = true };
     }
 
-    private static bool Contains(string value, string query)
+    private MenuArticleCollectionDefinition BuildFallbackCollection()
     {
-        return !string.IsNullOrWhiteSpace(value) && value.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0;
+        ArticleCollectionAsset entry = ScriptableObject.CreateInstance<ArticleCollectionAsset>();
+        entry.collectionId = "local-all-articles";
+        entry.title = "全部本地文章";
+        if (articleCatalog != null && articleCatalog.Articles != null) for (int i = 0; i < articleCatalog.Articles.Count; i++) if (articleCatalog.Articles[i] != null && !string.IsNullOrWhiteSpace(articleCatalog.Articles[i].articleId)) entry.articleIds.Add(articleCatalog.Articles[i].articleId);
+        return ToDefinition(entry, MenuArticleCollectionSource.LocalFixed);
     }
 
-    private static bool ContainsAny(List<string> values, string query)
-    {
-        if (values == null) return false;
-        for (int i = 0; i < values.Count; i++)
-            if (Contains(values[i], query)) return true;
-        return false;
-    }
-
-    private static bool ContainsAny(string[] values, string query)
-    {
-        if (values == null) return false;
-        for (int i = 0; i < values.Length; i++)
-            if (Contains(values[i], query)) return true;
-        return false;
-    }
-
-    private void ClearCards()
-    {
-        for (int i = 0; i < spawnedCards.Count; i++)
-            if (spawnedCards[i] != null) Destroy(spawnedCards[i]);
-        spawnedCards.Clear();
-    }
-
-    private void SetSearchLoading(bool loading)
-    {
-        if (searchLoadingState != null) searchLoadingState.SetActive(loading);
-        if (searchButton != null) searchButton.interactable = !loading;
-    }
-
-    private void SetSearchState(bool loading)
-    {
-        if (emptySearchState != null && !showingSearchResults) emptySearchState.SetActive(false);
-        if (searchLoadingState != null) searchLoadingState.SetActive(loading);
-    }
+    private static bool ContainsCollection(List<MenuArticleCollectionDefinition> definitions, string id) { for (int i = 0; i < definitions.Count; i++) if (definitions[i] != null && string.Equals(definitions[i].collectionId, id, StringComparison.OrdinalIgnoreCase)) return true; return false; }
+    private static bool Contains(string value, string query) => !string.IsNullOrWhiteSpace(value) && value.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0;
+    private static bool ContainsAny(List<string> values, string query) { if (values == null) return false; for (int i = 0; i < values.Count; i++) if (Contains(values[i], query)) return true; return false; }
+    private static bool ContainsAny(string[] values, string query) { if (values == null) return false; for (int i = 0; i < values.Length; i++) if (Contains(values[i], query)) return true; return false; }
+    private void ClearCards() { for (int i = 0; i < spawnedCards.Count; i++) if (spawnedCards[i] != null) Destroy(spawnedCards[i]); spawnedCards.Clear(); }
+    private void SetSearchLoading(bool loading) { if (searchLoadingState != null) searchLoadingState.SetActive(loading); if (searchArticleButton != null) searchArticleButton.interactable = !loading; if (searchCollectionButton != null) searchCollectionButton.interactable = !loading; }
+    private void SetSearchState(bool loading) { if (emptySearchState != null && !showingSearchResults) emptySearchState.SetActive(false); if (searchLoadingState != null) searchLoadingState.SetActive(loading); }
 }
