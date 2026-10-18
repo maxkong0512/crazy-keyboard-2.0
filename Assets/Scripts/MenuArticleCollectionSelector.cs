@@ -261,16 +261,7 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
             ForwardStrikeRemoteCollectionMetadata collection = remoteCatalog.collections[i];
             if (collection == null) continue;
             bool matched = Contains(collection.collectionId, query) || Contains(collection.title, query) || Contains(collection.description, query) || Contains(collection.category, query) || ContainsAny(collection.tags, query);
-            List<string> matchedTitles = new List<string>();
-            if (collection.articleIds != null)
-            {
-                for (int a = 0; a < collection.articleIds.Length; a++)
-                {
-                    ForwardStrikeRemoteArticleMetadata article = FindRemoteArticle(collection.articleIds[a]);
-                    if (article != null && MatchesArticle(article, query)) { matched = true; matchedTitles.Add(string.IsNullOrWhiteSpace(article.title) ? article.articleId : article.title); }
-                }
-            }
-            if (matched) results.Add(new MenuArticleCollectionSearchResult { collection = ToDefinition(collection, MenuArticleCollectionSource.SearchResult), matchedArticleIds = matchedTitles });
+            if (matched) results.Add(new MenuArticleCollectionSearchResult { collection = ToDefinition(collection, MenuArticleCollectionSource.SearchResult), matchedArticleIds = new List<string>() });
         }
         return results;
     }
