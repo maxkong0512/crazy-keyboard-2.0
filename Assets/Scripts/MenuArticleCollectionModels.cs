@@ -6,6 +6,7 @@ public enum MenuArticleCollectionSource
 {
     RecentUsed,
     LocalFixed,
+    ServerFeatured,
     ServerRecommended,
     SearchResult
 }

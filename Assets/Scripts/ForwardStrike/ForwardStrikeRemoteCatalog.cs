@@ -28,6 +28,8 @@ public sealed class ForwardStrikeRemoteCollectionMetadata
     public int difficulty = 1;
     public bool showInMenu = true;
     public int sortOrder;
+    public string menuDisplayType = string.Empty;
+    public int menuSlot;
     public string[] articleIds = new string[0];
 }
 

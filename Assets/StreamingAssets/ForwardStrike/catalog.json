@@ -28,6 +28,8 @@
       "difficulty": 4,
       "showInMenu": true,
       "sortOrder": 0,
+      "menuDisplayType": "serverFeatured",
+      "menuSlot": 1,
       "articleIds": ["teng_wang_ge_xu_003", "shui_diao_ge_tou_ming_yue_ji_shi_you_001"]
     }
   ]
