@@ -338,9 +338,17 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
         if (collection == null || collection.isEmpty || collection.articleIds == null) return;
         for (int i = 0; i < collection.articleIds.Count; i++)
         {
-            if (!string.IsNullOrWhiteSpace(collection.articleIds[i])) selectedArticleIds.Add(collection.articleIds[i]);
+            string articleId = collection.articleIds[i];
+            if (!string.IsNullOrWhiteSpace(articleId) && !ContainsSelectedArticle(articleId)) selectedArticleIds.Add(articleId);
         }
         RefreshSelectedArticlesView();
+    }
+
+    private bool ContainsSelectedArticle(string articleId)
+    {
+        for (int i = 0; i < selectedArticleIds.Count; i++)
+            if (string.Equals(selectedArticleIds[i], articleId, StringComparison.OrdinalIgnoreCase)) return true;
+        return false;
     }
 
     private void RefreshSelectedArticlesView()
@@ -418,7 +426,7 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
         for (int i = 0; i < store.CurrentProfile.lastCollectionArticleIds.Count; i++)
         {
             string articleId = store.CurrentProfile.lastCollectionArticleIds[i];
-            if (!string.IsNullOrWhiteSpace(articleId)) selectedArticleIds.Add(articleId);
+            if (!string.IsNullOrWhiteSpace(articleId) && !ContainsSelectedArticle(articleId)) selectedArticleIds.Add(articleId);
         }
     }
 
