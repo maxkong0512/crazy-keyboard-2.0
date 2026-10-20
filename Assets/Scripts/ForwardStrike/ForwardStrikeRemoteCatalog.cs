@@ -30,6 +30,8 @@ public sealed class ForwardStrikeRemoteCollectionMetadata
     public int sortOrder;
     public string menuDisplayType = string.Empty;
     public int menuSlot;
+    public int contentVersion = 1;
+    public string collectionUrl;
     public string[] articleIds = new string[0];
 }
 

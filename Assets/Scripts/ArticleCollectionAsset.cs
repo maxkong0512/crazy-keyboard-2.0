@@ -16,6 +16,8 @@ public sealed class ArticleCollectionAsset : ScriptableObject
     [Range(1, 5)] public int difficulty = 1;
     public bool showInMenu = true;
     public int sortOrder;
+    public string menuDisplayType = "recommended";
+    public int menuSlot;
 
     [Header("集合内容：顺序即播放顺序")]
     public List<string> articleIds = new List<string>();

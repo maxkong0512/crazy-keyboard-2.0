@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.Networking;
 
 /// <summary>
 /// Menu 页文章选择器：展示区和搜索结果均通过鼠标左键追加到已选择区域，只有“开始练习”才进入 PlayScene。
@@ -42,6 +43,7 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
     private bool showingSearchResults;
     private bool searchBusy;
     private ForwardStrikeRemoteCatalogDocument remoteCatalog;
+    private readonly Dictionary<string, Sprite> remoteCoverSprites = new Dictionary<string, Sprite>(StringComparer.OrdinalIgnoreCase);
     private SearchMode currentSearchMode;
 
     private enum SearchMode
@@ -78,8 +80,57 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
             Debug.LogWarning(error, this);
             yield break;
         }
+        yield return LoadCollectionDetails(service);
         RenderDisplayCollections();
         RefreshSelectedArticlesView();
+    }
+
+    private IEnumerator LoadCollectionDetails(ForwardStrikeRemoteCatalogService service)
+    {
+        if (service == null || remoteCatalog == null || remoteCatalog.collections == null) yield break;
+        for (int i = 0; i < remoteCatalog.collections.Length; i++)
+        {
+            ForwardStrikeRemoteCollectionMetadata indexedCollection = remoteCatalog.collections[i];
+            if (indexedCollection == null || string.IsNullOrWhiteSpace(indexedCollection.collectionUrl)) continue;
+            ForwardStrikeRemoteCollectionMetadata detail = null;
+            string error = string.Empty;
+            yield return service.LoadCollection(indexedCollection.collectionUrl, (value, message) => { detail = value; error = message; });
+            if (detail != null)
+            {
+                if (string.IsNullOrWhiteSpace(detail.collectionId)) detail.collectionId = indexedCollection.collectionId;
+                if (string.IsNullOrWhiteSpace(detail.title)) detail.title = indexedCollection.title;
+                if (string.IsNullOrWhiteSpace(detail.coverImageUrl)) detail.coverImageUrl = indexedCollection.coverImageUrl;
+                if (detail.contentVersion <= 0) detail.contentVersion = indexedCollection.contentVersion;
+                remoteCatalog.collections[i] = detail;
+            }
+            else if (!string.IsNullOrWhiteSpace(error))
+            {
+                Debug.LogWarning(error + "，回退使用目录索引：" + indexedCollection.collectionId, this);
+            }
+            yield return LoadCoverSprite(indexedCollection, service);
+        }
+    }
+
+    private IEnumerator LoadCoverSprite(ForwardStrikeRemoteCollectionMetadata collection, ForwardStrikeRemoteCatalogService service)
+    {
+        if (collection == null || string.IsNullOrWhiteSpace(collection.coverImageUrl)) yield break;
+        string url = collection.coverImageUrl;
+        if (!url.Contains("://"))
+        {
+            url = System.IO.Path.Combine(Application.streamingAssetsPath, url).Replace("\\", "/");
+            if (!url.StartsWith("file://", StringComparison.OrdinalIgnoreCase)) url = "file://" + url;
+        }
+        using (UnityWebRequest request = UnityWebRequestTexture.GetTexture(url))
+        {
+            yield return request.SendWebRequest();
+            if (request.result != UnityWebRequest.Result.Success)
+            {
+                Debug.LogWarning("读取集合封面失败：" + collection.collectionId + "，" + request.error, this);
+                yield break;
+            }
+            Texture2D texture = DownloadHandlerTexture.GetContent(request);
+            if (texture != null) remoteCoverSprites[collection.collectionId] = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f));
+        }
     }
 
     public void SearchSingleArticles()
@@ -469,7 +520,14 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
     private MenuArticleCollectionDefinition ToDefinition(ForwardStrikeRemoteCollectionMetadata collection, MenuArticleCollectionSource source)
     {
         string subtitle = source == MenuArticleCollectionSource.SearchResult ? "搜索结果" : source == MenuArticleCollectionSource.ServerFeatured ? "后台精选" : source == MenuArticleCollectionSource.LocalFixed ? "固定文集" : "推荐文集";
-        return new MenuArticleCollectionDefinition { collectionId = collection.collectionId, title = collection.title, subtitle = subtitle, description = collection.description, category = collection.category, difficulty = collection.difficulty, tags = collection.tags == null ? new List<string>() : new List<string>(collection.tags), articleIds = collection.articleIds == null ? new List<string>() : new List<string>(collection.articleIds), source = source, isEmpty = collection.articleIds == null || collection.articleIds.Length == 0 };
+        return new MenuArticleCollectionDefinition { collectionId = collection.collectionId, title = collection.title, subtitle = subtitle, description = collection.description, coverSprite = FindRemoteCover(collection.collectionId), category = collection.category, difficulty = collection.difficulty, tags = collection.tags == null ? new List<string>() : new List<string>(collection.tags), articleIds = collection.articleIds == null ? new List<string>() : new List<string>(collection.articleIds), source = source, isEmpty = collection.articleIds == null || collection.articleIds.Length == 0 };
+    }
+
+    private Sprite FindRemoteCover(string collectionId)
+    {
+        if (string.IsNullOrWhiteSpace(collectionId)) return null;
+        remoteCoverSprites.TryGetValue(collectionId, out Sprite sprite);
+        return sprite;
     }
 
     private MenuArticleCollectionDefinition ToDefinition(ArticleCollectionAsset entry, MenuArticleCollectionSource source)
