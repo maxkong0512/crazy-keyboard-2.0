@@ -185,7 +185,7 @@ public sealed class ForwardStrikeCollectionCreatorWindow : EditorWindow
                 metadata.collectionUrl = "ForwardStrike/collections/" + SanitizeFileName(asset.collectionId) + ".json";
                 metadata.coverImageUrl = ExportCover(asset);
                 File.WriteAllText(detailPath, JsonUtility.ToJson(metadata, true));
-                exported.Add(metadata);
+                exported.Add(ToCatalogIndex(metadata));
             }
 
             ForwardStrikeRemoteCatalogDocument output = LoadCatalogForExport();
@@ -218,7 +218,11 @@ public sealed class ForwardStrikeCollectionCreatorWindow : EditorWindow
     {
         List<ForwardStrikeRemoteCollectionMetadata> result = new List<ForwardStrikeRemoteCollectionMetadata>();
         if (existing != null)
-            for (int i = 0; i < existing.Length; i++) if (existing[i] != null && !ContainsCollectionId(exported, existing[i].collectionId)) result.Add(existing[i]);
+            for (int i = 0; i < existing.Length; i++)
+            {
+                if (existing[i] == null || ContainsCollectionId(exported, existing[i].collectionId) || string.IsNullOrWhiteSpace(existing[i].collectionUrl)) continue;
+                result.Add(ToCatalogIndex(existing[i]));
+            }
         result.AddRange(exported);
         return result;
     }
@@ -245,6 +249,27 @@ public sealed class ForwardStrikeCollectionCreatorWindow : EditorWindow
             menuSlot = asset.menuSlot,
             contentVersion = 1,
             articleIds = asset.articleIds == null ? new string[0] : asset.articleIds.ToArray()
+        };
+    }
+
+    private static ForwardStrikeRemoteCollectionMetadata ToCatalogIndex(ForwardStrikeRemoteCollectionMetadata detail)
+    {
+        return new ForwardStrikeRemoteCollectionMetadata
+        {
+            collectionId = detail.collectionId,
+            title = detail.title,
+            description = detail.description,
+            coverImageUrl = detail.coverImageUrl,
+            category = detail.category,
+            tags = detail.tags,
+            difficulty = detail.difficulty,
+            showInMenu = detail.showInMenu,
+            sortOrder = detail.sortOrder,
+            menuDisplayType = detail.menuDisplayType,
+            menuSlot = detail.menuSlot,
+            contentVersion = detail.contentVersion,
+            collectionUrl = detail.collectionUrl,
+            articleIds = new string[0]
         };
     }
 

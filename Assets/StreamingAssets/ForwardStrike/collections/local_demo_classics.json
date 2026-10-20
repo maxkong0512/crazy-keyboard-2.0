@@ -1,0 +1,22 @@
+{
+  "collectionId": "local_demo_classics",
+  "title": "本地经典文章",
+  "description": "用于无服务器测试的本地模拟文章集合。",
+  "coverImageUrl": "",
+  "category": "本地测试",
+  "tags": [
+    "古文",
+    "测试"
+  ],
+  "difficulty": 4,
+  "showInMenu": true,
+  "sortOrder": 0,
+  "menuDisplayType": "serverFeatured",
+  "menuSlot": 1,
+  "contentVersion": 1,
+  "collectionUrl": "ForwardStrike/collections/local_demo_classics.json",
+  "articleIds": [
+    "teng_wang_ge_xu_003",
+    "shui_diao_ge_tou_ming_yue_ji_shi_you_001"
+  ]
+}
