@@ -31,11 +31,13 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
     [SerializeField] private TMP_Text modeLabel;
 
     [Header("已选择区域")]
-    [SerializeField] private TMP_Text selectedArticlesText;
+    [SerializeField] private Transform selectedArticlesContent;
+    [SerializeField] private MenuSelectedArticleItem selectedArticlePrefab;
     [SerializeField] private Button clearSelectedButton;
     [SerializeField] private Button startPracticeButton;
 
     private readonly List<GameObject> spawnedCards = new List<GameObject>();
+    private readonly List<GameObject> spawnedSelectedArticles = new List<GameObject>();
     private readonly List<string> selectedArticleIds = new List<string>();
     private bool showingSearchResults;
     private bool searchBusy;
@@ -353,13 +355,8 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
 
     private void RefreshSelectedArticlesView()
     {
-        if (selectedArticlesText == null) return;
-        if (selectedArticleIds.Count == 0)
-        {
-            selectedArticlesText.text = "尚未选择文章";
-            return;
-        }
-        List<string> lines = new List<string>();
+        ClearSelectedArticleItems();
+        if (selectedArticlesContent == null || selectedArticlePrefab == null) return;
         for (int i = 0; i < selectedArticleIds.Count; i++)
         {
             string id = selectedArticleIds[i];
@@ -369,9 +366,28 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
             if (remoteArticle != null) { title = string.IsNullOrWhiteSpace(remoteArticle.title) ? id : remoteArticle.title; author = remoteArticle.authorName; }
             else if (articleCatalog != null && articleCatalog.TryGetArticle(id, out ArticleCatalogEntry localArticle) && localArticle != null)
             { title = string.IsNullOrWhiteSpace(localArticle.title) ? id : localArticle.title; author = localArticle.authorName; }
-            lines.Add((i + 1) + ". " + title + (string.IsNullOrWhiteSpace(author) ? string.Empty : " - " + author));
+
+            MenuSelectedArticleItem item = Instantiate(selectedArticlePrefab, selectedArticlesContent);
+            item.Bind(id, title, author, RemoveSelectedArticle);
+            spawnedSelectedArticles.Add(item.gameObject);
         }
-        selectedArticlesText.text = string.Join("\n", lines);
+    }
+
+    private void RemoveSelectedArticle(string articleId)
+    {
+        for (int i = selectedArticleIds.Count - 1; i >= 0; i--)
+        {
+            if (string.Equals(selectedArticleIds[i], articleId, StringComparison.OrdinalIgnoreCase))
+                selectedArticleIds.RemoveAt(i);
+        }
+        RefreshSelectedArticlesView();
+    }
+
+    private void ClearSelectedArticleItems()
+    {
+        for (int i = 0; i < spawnedSelectedArticles.Count; i++)
+            if (spawnedSelectedArticles[i] != null) Destroy(spawnedSelectedArticles[i]);
+        spawnedSelectedArticles.Clear();
     }
 
     private ForwardStrikeRemoteArticleMetadata FindRemoteArticle(string articleId)
