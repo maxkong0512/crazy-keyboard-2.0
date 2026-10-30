@@ -14,14 +14,102 @@ public sealed class ForwardStrikeSentenceController : MonoBehaviour
     [SerializeField] private float characterSpacing = 8f;
     [SerializeField] private float baselineY;
     [SerializeField, Min(0f)] private float leftPadding = 20f;
+    [Header("Attack Impact")]
+    [SerializeField, Min(1f)] private float impactPulseScale = 1.15f;
+    [SerializeField] private bool logImpactEvents = true;
 
     private readonly List<ForwardStrikeTextCharacter> characters = new List<ForwardStrikeTextCharacter>();
     private readonly Dictionary<int, ForwardStrikeTextCharacter> byArticleIndex = new Dictionary<int, ForwardStrikeTextCharacter>();
     private readonly HashSet<int> verifiedIndices = new HashSet<int>();
+    private ForwardStrikeTextCharacter activeImpactTarget;
+    private ForwardStrikeFighterController impactFighter;
 
     public SentenceFocusArticleData ArticleData => articleData;
     public int SentenceIndex => sentenceIndex;
     public IReadOnlyList<ForwardStrikeTextCharacter> Characters => characters;
+
+    /// <summary>
+    /// 由 Fighter 攻击动画挥击帧调用。只让 Fighter 前方最近的一个未隐藏字符受击，
+    /// 不修改验证集合、字符可输入状态或 Fighter 目标。
+    /// </summary>
+    public void PlayAttackImpact(ForwardStrikeFighterController fighter, float fighterWorldX)
+    {
+        ForwardStrikeTextCharacter target = FindAttackTarget(fighterWorldX);
+        if (logImpactEvents)
+        {
+            string targetName = target == null
+                ? "<none>"
+                : $"{target.Text}[{target.ArticleIndex}]";
+            Debug.Log($"[ForwardStrikeImpact] TARGET fighterX={fighterWorldX:F3} target={targetName}", this);
+        }
+
+        if (target != null)
+        {
+            StopAttackImpact();
+            activeImpactTarget = target;
+            impactFighter = fighter;
+            if (impactFighter != null)
+            {
+                impactFighter.BecameIdle += HandleImpactFighterBecameIdle;
+                impactFighter.AnimatorBecameIdle += HandleImpactFighterBecameIdle;
+            }
+            activeImpactTarget.BeginImpactHold(impactPulseScale);
+        }
+    }
+
+    public void StopAttackImpact()
+    {
+        if (impactFighter != null)
+        {
+            impactFighter.BecameIdle -= HandleImpactFighterBecameIdle;
+            impactFighter.AnimatorBecameIdle -= HandleImpactFighterBecameIdle;
+            impactFighter = null;
+        }
+
+        if (activeImpactTarget != null)
+        {
+            activeImpactTarget.EndImpactHold();
+            activeImpactTarget = null;
+        }
+    }
+
+    private void HandleImpactFighterBecameIdle()
+    {
+        StopAttackImpact();
+    }
+
+    private ForwardStrikeTextCharacter FindAttackTarget(float fighterWorldX)
+    {
+        ForwardStrikeTextCharacter forwardTarget = null;
+        ForwardStrikeTextCharacter nearestTarget = null;
+        float nearestForwardDistance = float.MaxValue;
+        float nearestDistance = float.MaxValue;
+
+        for (int i = 0; i < characters.Count; i++)
+        {
+            ForwardStrikeTextCharacter character = characters[i];
+            if (character == null || character.IsHidden || !character.gameObject.activeInHierarchy)
+            {
+                continue;
+            }
+
+            float deltaX = character.transform.position.x - fighterWorldX;
+            float distance = Mathf.Abs(deltaX);
+            if (distance < nearestDistance)
+            {
+                nearestDistance = distance;
+                nearestTarget = character;
+            }
+
+            if (deltaX >= -0.01f && deltaX < nearestForwardDistance)
+            {
+                nearestForwardDistance = deltaX;
+                forwardTarget = character;
+            }
+        }
+
+        return forwardTarget != null ? forwardTarget : nearestTarget;
+    }
 
     private void Awake()
     {
@@ -371,6 +459,7 @@ public sealed class ForwardStrikeSentenceController : MonoBehaviour
 
     private void ClearCharacters()
     {
+        StopAttackImpact();
         for (int i = contentRoot == null ? 0 : contentRoot.childCount - 1; i >= 0; i--)
         {
             Destroy(contentRoot.GetChild(i).gameObject);

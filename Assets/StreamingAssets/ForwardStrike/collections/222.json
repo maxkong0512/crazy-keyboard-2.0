@@ -1,0 +1,19 @@
+{
+    "collectionId": "222",
+    "title": "test2",
+    "description": "",
+    "coverImageUrl": "",
+    "category": "",
+    "tags": [],
+    "difficulty": 1,
+    "showInMenu": true,
+    "sortOrder": 0,
+    "menuDisplayType": "recommended",
+    "menuSlot": 0,
+    "contentVersion": 1,
+    "collectionUrl": "ForwardStrike/collections/222.json",
+    "articleIds": [
+        "teng_wang_ge_xu_003",
+        "shui_diao_ge_tou_ming_yue_ji_shi_you_001"
+    ]
+}

@@ -155,7 +155,7 @@ public sealed class ForwardStrikeCollectionCreatorWindow : EditorWindow
         asset.description = description ?? string.Empty;
         asset.coverSprite = coverSprite;
         asset.category = category ?? string.Empty;
-        asset.tags = ParseTags(tagsText);
+        asset.tags = new List<string>(ParseTags(tagsText));
         asset.difficulty = Mathf.Clamp(difficulty, 1, 5);
         asset.showInMenu = showInMenu;
         asset.sortOrder = sortOrder;

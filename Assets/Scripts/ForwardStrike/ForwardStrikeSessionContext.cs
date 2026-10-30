@@ -15,7 +15,6 @@ public sealed class ForwardStrikeSessionConfig
     public bool attackSoundEnabled = true;
     public bool pinyinEnabled;
     public JudgeDifficulty difficulty = JudgeDifficulty.Normal;
-    public ForwardStrikeArticlePlayMode playMode = ForwardStrikeArticlePlayMode.PlaylistLoop;
 }
 
 public sealed class ForwardStrikeSessionContext : MonoBehaviour
@@ -83,7 +82,6 @@ public sealed class ForwardStrikeSessionContext : MonoBehaviour
         copy.attackSoundEnabled = source.attackSoundEnabled;
         copy.pinyinEnabled = source.pinyinEnabled;
         copy.difficulty = source.difficulty;
-        copy.playMode = source.playMode;
         return copy;
     }
 

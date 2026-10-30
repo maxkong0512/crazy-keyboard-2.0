@@ -91,6 +91,45 @@ public sealed class TypingPageThemeApplier : MonoBehaviour
         return true;
     }
 
+    public bool ApplyNextBackground()
+    {
+        if (themeCatalog == null || themeCatalog.Themes == null || themeCatalog.Themes.Count == 0)
+        {
+            return false;
+        }
+
+        IReadOnlyList<ThemeDefinition> definitions = themeCatalog.Themes;
+        int currentIndex = -1;
+        for (int i = 0; i < definitions.Count; i++)
+        {
+            if (definitions[i] != null && definitions[i].themeId == _appliedThemeId)
+            {
+                currentIndex = i;
+                break;
+            }
+        }
+
+        for (int offset = 1; offset <= definitions.Count; offset++)
+        {
+            int candidateIndex = (currentIndex + offset) % definitions.Count;
+            ThemeDefinition candidate = definitions[candidateIndex];
+            if (candidate != null && !string.IsNullOrWhiteSpace(candidate.themeId))
+            {
+                if (GameSessionContext.Instance != null)
+                {
+                    GameSessionContext.Instance.SetThemeId(candidate.themeId);
+                }
+                else
+                {
+                    ApplyThemeById(candidate.themeId);
+                }
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     /// <summary>
     /// 根据 articleIds[currentArticleIndex] 重新解析背景覆盖。待打列表切换上一篇/下一篇后应调用本方法。
     /// 会安全回退到当前主题默认背景。

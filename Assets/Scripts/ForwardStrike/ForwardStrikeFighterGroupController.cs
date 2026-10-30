@@ -25,6 +25,11 @@ public sealed class ForwardStrikeFighterGroupController : MonoBehaviour
     private int pendingFighterIndex = -1;
     private bool isSwitching;
     private Coroutine localSwitchRoutine;
+    private int switchRequestVersion;
+    private ForwardStrikeFighterController pendingPreviousFighter;
+    private int pendingPreviousFighterIndex = -1;
+    private ForwardStrikeFighterController[] pendingPreviousFighters;
+    private GameObject pendingCreatedFighter;
 
     public int CurrentFighterIndex => currentFighterIndex;
     public int FighterCount => fighters == null ? 0 : fighters.Length;
@@ -168,8 +173,33 @@ public sealed class ForwardStrikeFighterGroupController : MonoBehaviour
     public void CancelPendingSwitch()
     {
         if (!isSwitching || !allowEscCancel) return;
+        switchRequestVersion++;
         if (localSwitchRoutine != null) StopCoroutine(localSwitchRoutine);
         localSwitchRoutine = null;
+        if (pendingCreatedFighter != null)
+        {
+            Destroy(pendingCreatedFighter);
+            pendingCreatedFighter = null;
+        }
+
+        if (pendingPreviousFighter != null)
+        {
+            currentFighterIndex = pendingPreviousFighterIndex >= 0
+                ? pendingPreviousFighterIndex
+                : currentFighterIndex;
+            pendingPreviousFighter.gameObject.SetActive(true);
+            pendingPreviousFighter.ResetToIdle();
+            if (pendingPreviousFighters != null && pendingPreviousFighters.Length > 0)
+            {
+                fighters = pendingPreviousFighters;
+                currentFighterIndex = Mathf.Clamp(
+                    pendingPreviousFighterIndex, 0, fighters.Length - 1);
+            }
+        }
+
+        pendingPreviousFighter = null;
+        pendingPreviousFighterIndex = -1;
+        pendingPreviousFighters = null;
         isSwitching = false;
         Debug.Log("[ForwardStrikeFighterGroupController] 已取消 Fighter 切换，保留当前角色。", this);
         CurrentFighter?.ResetToIdle();
@@ -217,14 +247,25 @@ public sealed class ForwardStrikeFighterGroupController : MonoBehaviour
     private IEnumerator LoadLocalFighterRoutine(ForwardStrikeLocalFighterResource resource)
     {
         isSwitching = true;
+        int requestVersion = ++switchRequestVersion;
         ForwardStrikeFighterController oldFighter = CurrentFighter;
+        pendingPreviousFighter = oldFighter;
+        pendingPreviousFighterIndex = currentFighterIndex;
+        pendingPreviousFighters = fighters;
         float preservedX = oldFighter != null ? oldFighter.WorldPositionX : resource.spawnPoint.position.x;
         oldFighter?.ResetToIdle();
 
         if (simulatedLoadDelay > 0f)
             yield return new WaitForSecondsRealtime(simulatedLoadDelay);
 
+        if (!isSwitching || requestVersion != switchRequestVersion)
+        {
+            localSwitchRoutine = null;
+            yield break;
+        }
+
         GameObject instance = Instantiate(resource.prefab, transform);
+        pendingCreatedFighter = instance;
         instance.name = resource.fighterId;
         instance.SetActive(false);
         ForwardStrikeFighterController nextFighter = instance.GetComponent<ForwardStrikeFighterController>();
@@ -232,11 +273,24 @@ public sealed class ForwardStrikeFighterGroupController : MonoBehaviour
         nextFighter.ConfigureSpawnPoint(resource.spawnPoint);
         nextFighter.ResetToIdle();
         nextFighter.PlaceAtHorizontalPosition(preservedX);
+
+        if (!isSwitching || requestVersion != switchRequestVersion)
+        {
+            Destroy(instance);
+            pendingCreatedFighter = null;
+            localSwitchRoutine = null;
+            yield break;
+        }
+
         instance.SetActive(true);
 
         if (oldFighter != null && hideInactiveFighters) oldFighter.gameObject.SetActive(false);
         fighters = new[] { nextFighter };
         currentFighterIndex = 0;
+        pendingPreviousFighter = null;
+        pendingPreviousFighterIndex = -1;
+        pendingPreviousFighters = null;
+        pendingCreatedFighter = null;
         isSwitching = false;
         localSwitchRoutine = null;
         Debug.Log("[ForwardStrikeFighterGroupController] 本地 Fighter 加载完成：" + resource.fighterId, this);

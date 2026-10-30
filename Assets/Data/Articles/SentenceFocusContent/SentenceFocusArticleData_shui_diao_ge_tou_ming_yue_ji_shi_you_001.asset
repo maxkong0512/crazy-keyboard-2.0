@@ -412,7 +412,7 @@ MonoBehaviour:
     isTypeable: 1
     articleIndex: 97
   - text: "\u957F"
-    standardPinyin: zhang
+    standardPinyin: chang
     isTypeable: 1
     articleIndex: 98
   - text: "\u5411"
@@ -528,7 +528,7 @@ MonoBehaviour:
     isTypeable: 1
     articleIndex: 126
   - text: "\u957F"
-    standardPinyin: zhang
+    standardPinyin: chang
     isTypeable: 1
     articleIndex: 127
   - text: "\u4E45"

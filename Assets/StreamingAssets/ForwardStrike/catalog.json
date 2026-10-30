@@ -1,5 +1,5 @@
 {
-    "catalogVersion": 1,
+    "catalogVersion": 2,
     "articles": [
         {
             "articleId": "teng_wang_ge_xu_003",
@@ -37,26 +37,8 @@
     ],
     "collections": [
         {
-            "collectionId": "local_demo_classics",
-            "title": "本地经典文章",
-            "description": "用于无服务器测试的本地模拟文章集合。",
-            "coverImageUrl": "",
-            "category": "本地测试",
-            "tags": [
-                "古文",
-                "测试"
-            ],
-            "difficulty": 4,
-            "showInMenu": true,
-            "sortOrder": 0,
-            "menuDisplayType": "serverFeatured",
-            "menuSlot": 1,
-            "contentVersion": 1,
-            "collectionUrl": "ForwardStrike/collections/local_demo_classics.json"
-        },
-        {
-            "collectionId": "001",
-            "title": "本地测试",
+            "collectionId": "222",
+            "title": "test2",
             "description": "",
             "coverImageUrl": "",
             "category": "",
@@ -67,7 +49,8 @@
             "menuDisplayType": "recommended",
             "menuSlot": 0,
             "contentVersion": 1,
-            "collectionUrl": "ForwardStrike/collections/001.json"
+            "collectionUrl": "ForwardStrike/collections/222.json",
+            "articleIds": []
         }
     ]
 }

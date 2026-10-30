@@ -5,7 +5,7 @@
   "authorId": "wang_bo",
   "authorName": "王勃",
   "dynasty": "唐",
-  "layout": "qiyan_jueju",
+  "layout": "guwen",
   "source": "《王子安集》；通行本《秋日登洪府滕王阁饯别序》",
   "tags": [
     "骈文",
@@ -3274,7 +3274,7 @@
     },
     {
       "text": "齐",
-      "standardPinyin": "qi",
+      "standardPinyin": "ji",
       "isTypeable": true,
       "articleIndex": 542
     },

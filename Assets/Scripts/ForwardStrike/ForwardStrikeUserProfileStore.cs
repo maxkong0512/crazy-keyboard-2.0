@@ -31,6 +31,7 @@ public sealed class ForwardStrikeUserProfile
     public bool attackSoundEnabled = true;
     public bool pinyinEnabled;
     public JudgeDifficulty difficulty = JudgeDifficulty.Normal;
+    public int practiceRepetitionsPerArticle = 1;
     public ForwardStrikeTypingStatistics statistics = new ForwardStrikeTypingStatistics();
 }
 
@@ -77,6 +78,8 @@ public sealed class ForwardStrikeUserProfileStore : MonoBehaviour
         if (currentProfile == null) currentProfile = new ForwardStrikeUserProfile();
         if (currentProfile.statistics == null) currentProfile.statistics = new ForwardStrikeTypingStatistics();
         if (currentProfile.statistics.articles == null) currentProfile.statistics.articles = new List<ForwardStrikeArticleCompletionStatistic>();
+        currentProfile.practiceRepetitionsPerArticle = Mathf.Clamp(
+            currentProfile.practiceRepetitionsPerArticle, 1, 24);
         if (string.IsNullOrWhiteSpace(currentProfile.userId))
         {
             currentProfile.userId = "user_" + Guid.NewGuid().ToString("N");
@@ -121,6 +124,13 @@ public sealed class ForwardStrikeUserProfileStore : MonoBehaviour
         currentProfile.lastCollectionArticleIds = articleIds == null
             ? new List<string>()
             : new List<string>(articleIds);
+        Save();
+    }
+
+    public void SetPracticeRepetitionsPerArticle(int count)
+    {
+        EnsureLoaded();
+        currentProfile.practiceRepetitionsPerArticle = Mathf.Clamp(count, 1, 24);
         Save();
     }
 

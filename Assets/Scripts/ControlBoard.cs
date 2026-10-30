@@ -13,7 +13,7 @@ public sealed class ControlBoard : MonoBehaviour
 
     [Header("页面控制")]
     [SerializeField] private ForwardStrikeGameplayController forwardStrikeGameplayController;
-    [SerializeField] private ForwardStrikeTypingModeController typingModeController;
+    [SerializeField] private ForwardStrikePracticeCountController practiceCountController;
     [SerializeField] private ForwardStrikePinyinHintController pinyinHintController;
     [SerializeField] private ForwardStrikeInputController forwardStrikeInputController;
 
@@ -40,6 +40,14 @@ public sealed class ControlBoard : MonoBehaviour
     {
         EnsureSessionServices();
         FindMissingReferences();
+        if (practiceCountController == null)
+        {
+            practiceCountController = GetComponent<ForwardStrikePracticeCountController>();
+        }
+        if (practiceCountController == null)
+        {
+            practiceCountController = gameObject.AddComponent<ForwardStrikePracticeCountController>();
+        }
         if (profileStore != null)
         {
             soundEnabled = profileStore.CurrentProfile.attackSoundEnabled;
@@ -75,27 +83,39 @@ public sealed class ControlBoard : MonoBehaviour
         }
     }
 
-    public void ToggleTypingMode()
+    public void OpenPracticeCountEditor()
     {
-        if (typingModeController != null)
+        bool before = practiceCountController != null && practiceCountController.IsEditorOpen;
+        Debug.Log(
+            $"[CK_BUTTON] OpenPracticeCountEditor invoked reference={(practiceCountController != null)} " +
+            $"beforeIsEditorOpen={before}",
+            this);
+        if (practiceCountController != null)
         {
-            typingModeController.CyclePlayMode();
-            SaveUserPreferences();
+            practiceCountController.OpenEditor();
+            Debug.Log(
+                $"[CK_BUTTON] OpenPracticeCountEditor completed afterIsEditorOpen={practiceCountController.IsEditorOpen}",
+                this);
         }
     }
 
     public void TogglePinyin()
     {
+        bool before = pinyinHintController != null && pinyinHintController.IsPinyinVisible;
+        Debug.Log($"[CK_BUTTON] TogglePinyin invoked reference={(pinyinHintController != null)} before={before}", this);
         if (pinyinHintController != null)
         {
             pinyinHintController.TogglePinyin();
             SaveUserPreferences();
+            Debug.Log($"[CK_BUTTON] TogglePinyin completed after={pinyinHintController.IsPinyinVisible}", this);
         }
     }
 
     public void ToggleDifficulty()
     {
+        int beforeIndex = difficultyIndex;
         difficultyIndex = (difficultyIndex + 1) % Difficulties.Length;
+        Debug.Log($"[CK_BUTTON] ToggleDifficulty invoked beforeIndex={beforeIndex} afterIndex={difficultyIndex} coordinator={(forwardStrikeCoordinator != null)}", this);
         if (forwardStrikeCoordinator != null)
         {
             forwardStrikeCoordinator.SetDifficulty(Difficulties[difficultyIndex]);
@@ -105,26 +125,34 @@ public sealed class ControlBoard : MonoBehaviour
 
     public void ToggleNarration()
     {
+        bool before = audioController != null && audioController.IsAudioEnabled;
+        Debug.Log($"[CK_BUTTON] ToggleNarration invoked reference={(audioController != null)} before={before}", this);
         if (audioController != null)
         {
             audioController.ToggleAudio();
             SaveUserPreferences();
+            Debug.Log($"[CK_BUTTON] ToggleNarration completed after={audioController.IsAudioEnabled}", this);
         }
     }
 
     public void ToggleAttackSound()
     {
+        bool before = soundEnabled;
         soundEnabled = !soundEnabled;
+        Debug.Log($"[CK_BUTTON] ToggleAttackSound invoked before={before} after={soundEnabled} fighterGroup={(fighterGroupController != null)} coordinator={(forwardStrikeCoordinator != null)}", this);
         ApplySoundEnabled(soundEnabled);
         SaveUserPreferences();
     }
 
     public void SwitchNextFighter()
     {
+        string before = fighterGroupController != null ? fighterGroupController.CurrentFighterId : "<none>";
+        Debug.Log($"[CK_BUTTON] SwitchNextFighter invoked reference={(fighterGroupController != null)} before={before}", this);
         if (fighterGroupController != null)
         {
             fighterGroupController.SwitchToNextFighter();
             SaveUserPreferences();
+            Debug.Log($"[CK_BUTTON] SwitchNextFighter requested after={fighterGroupController.CurrentFighterId} switching={fighterGroupController.IsSwitching}", this);
         }
     }
 
@@ -166,6 +194,10 @@ public sealed class ControlBoard : MonoBehaviour
         {
             fighterGroupController.SetAttackSoundEnabled(enabled);
         }
+        if (forwardStrikeCoordinator != null)
+        {
+            forwardStrikeCoordinator.SetValidationFeedbackSoundEnabled(enabled);
+        }
     }
 
     private void FindMissingReferences()
@@ -173,7 +205,7 @@ public sealed class ControlBoard : MonoBehaviour
         if (articleQueueController == null) articleQueueController = FindFirstObjectByType<ForwardStrikeArticleQueueController>();
         if (forwardStrikeCoordinator == null) forwardStrikeCoordinator = FindFirstObjectByType<ForwardStrikeRuntimeCoordinator>();
         if (forwardStrikeGameplayController == null) forwardStrikeGameplayController = FindFirstObjectByType<ForwardStrikeGameplayController>();
-        if (typingModeController == null) typingModeController = FindFirstObjectByType<ForwardStrikeTypingModeController>();
+        if (practiceCountController == null) practiceCountController = FindFirstObjectByType<ForwardStrikePracticeCountController>();
         if (pinyinHintController == null) pinyinHintController = FindFirstObjectByType<ForwardStrikePinyinHintController>();
         if (forwardStrikeInputController == null) forwardStrikeInputController = FindFirstObjectByType<ForwardStrikeInputController>();
         if (audioController == null) audioController = FindFirstObjectByType<SentenceFocusAudioController>();

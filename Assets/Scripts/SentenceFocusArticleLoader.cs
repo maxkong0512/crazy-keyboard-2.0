@@ -53,4 +53,16 @@ public sealed class SentenceFocusArticleLoader : MonoBehaviour
         ArticleLoaded?.Invoke(articleData, Layout);
         return true;
     }
+
+    public bool LoadArticle(SentenceFocusArticleData data)
+    {
+        if (data == null)
+        {
+            Debug.LogWarning("SentenceFocusArticleLoader：不能加载空的 ArticleData。", this);
+            return false;
+        }
+
+        articleData = data;
+        return Load();
+    }
 }

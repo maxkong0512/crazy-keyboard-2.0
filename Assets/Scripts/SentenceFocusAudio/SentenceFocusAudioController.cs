@@ -13,6 +13,8 @@ public enum SentenceFocusAudioSourceMode
 
 public sealed class SentenceFocusAudioController : MonoBehaviour
 {
+    public event Action<string, int> SentencePlaybackCompleted;
+
     [Header("音频来源")]
     [SerializeField] private SentenceFocusAudioSourceMode audioSourceMode = SentenceFocusAudioSourceMode.ProjectLocal;
     [Tooltip("StreamingAssets 下的相对目录，例如 ArticleAudio。")]
@@ -40,12 +42,24 @@ public sealed class SentenceFocusAudioController : MonoBehaviour
     private readonly HashSet<int> _playedSentences = new HashSet<int>();
     private Coroutine _catalogCoroutine;
     private Coroutine _playbackCoroutine;
+    private bool _playbackPaused;
 
     public string ArticleId => _articleId;
     public string SelectedVoiceId => selectedVoiceId;
+    public bool IsAudioEnabled => audioEnabled;
+    public bool IsReadyForPlayback => audioEnabled &&
+        !string.IsNullOrEmpty(_articleId) &&
+        _catalog != null &&
+        !string.IsNullOrEmpty(selectedVoiceId) &&
+        _manifest != null;
     public string DefaultVoiceId => _catalog != null && !string.IsNullOrEmpty(_catalog.defaultVoiceId)
         ? _catalog.defaultVoiceId : string.Empty;
     public SentenceFocusAudioVoice[] AvailableVoices => _catalog != null ? _catalog.voices : null;
+
+    public bool IsSentencePlaybackCompleted(int sentenceIndex)
+    {
+        return _playedSentences.Contains(sentenceIndex);
+    }
 
     private void Awake()
     {
@@ -115,6 +129,25 @@ public sealed class SentenceFocusAudioController : MonoBehaviour
         selectedVoiceId = string.Empty;
     }
 
+    public void SetAudioEnabled(bool enabled)
+    {
+        if (audioEnabled == enabled)
+        {
+            return;
+        }
+
+        audioEnabled = enabled;
+        if (!audioEnabled)
+        {
+            StopAudioAndClearQueue();
+        }
+    }
+
+    public void ToggleAudio()
+    {
+        SetAudioEnabled(!audioEnabled);
+    }
+
     public bool SelectVoice(string voiceId)
     {
         if (string.IsNullOrWhiteSpace(voiceId) || _catalog == null ||
@@ -175,17 +208,23 @@ public sealed class SentenceFocusAudioController : MonoBehaviour
             {
                 SentenceFocusDataFlowLogger.LogFlow("AUDIO_SKIP sentence=" + sentenceIndex + " reason=missing");
                 _playedSentences.Add(sentenceIndex);
+                SentencePlaybackCompleted?.Invoke(_articleId, sentenceIndex);
                 continue;
             }
 
             audioSource.clip = clip;
+            while (_playbackPaused)
+            {
+                yield return null;
+            }
             audioSource.Play();
             SentenceFocusDataFlowLogger.LogFlow("AUDIO_PLAY voice=" + selectedVoiceId + " sentence=" + sentenceIndex);
-            while (audioSource != null && audioSource.isPlaying)
+            while (_playbackPaused || audioSource != null && audioSource.isPlaying)
             {
                 yield return null;
             }
             _playedSentences.Add(sentenceIndex);
+            SentencePlaybackCompleted?.Invoke(_articleId, sentenceIndex);
             Destroy(clip);
             audioSource.clip = null;
         }
@@ -409,6 +448,8 @@ public sealed class SentenceFocusAudioController : MonoBehaviour
 
     public void StopAudioAndClearQueue()
     {
+        // 清理音频时保留当前暂停状态。文章在 ControlBoard 暂停期间切换时，
+        // 新文章的开场音频必须等 ResumeAudio()（Esc）后才能开始播放。
         if (_playbackCoroutine != null)
         {
             StopCoroutine(_playbackCoroutine);
@@ -421,6 +462,38 @@ public sealed class SentenceFocusAudioController : MonoBehaviour
         {
             audioSource.Stop();
             audioSource.clip = null;
+        }
+    }
+
+    public void PauseAudio()
+    {
+        if (!audioEnabled)
+        {
+            return;
+        }
+
+        _playbackPaused = true;
+        if (audioSource != null && audioSource.isPlaying)
+        {
+            audioSource.Pause();
+        }
+    }
+
+    public void ResumeAudio()
+    {
+        if (!_playbackPaused)
+        {
+            return;
+        }
+
+        _playbackPaused = false;
+        if (audioSource != null && audioSource.clip != null)
+        {
+            audioSource.UnPause();
+        }
+        else if (_playbackCoroutine == null && _pendingSentences.Count > 0)
+        {
+            _playbackCoroutine = StartCoroutine(ProcessQueue());
         }
     }
 }

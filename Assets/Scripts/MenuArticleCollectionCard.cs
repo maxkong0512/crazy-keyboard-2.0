@@ -13,6 +13,7 @@ public sealed class MenuArticleCollectionCard : MonoBehaviour
     [SerializeField] private TMP_Text metadataText;
     [SerializeField] private TMP_Text matchedArticlesText;
     [SerializeField] private GameObject emptyState;
+    [SerializeField] private bool verboseLogging = true;
 
     private MenuArticleCollectionDefinition collection;
     private MenuArticleCollectionSearchResult searchResult;
@@ -25,6 +26,10 @@ public sealed class MenuArticleCollectionCard : MonoBehaviour
         collection = definition;
         searchResult = null;
         activate = onActivate;
+        Log("Bind。id=" + (collection == null ? "NULL" : collection.collectionId)
+            + ", articleCount=" + (collection == null || collection.articleIds == null ? 0 : collection.articleIds.Count)
+            + ", isEmpty=" + (collection == null || collection.isEmpty)
+            + ", activate=" + (activate == null ? "NULL" : "OK"));
         RefreshView();
         BindButton();
     }
@@ -34,6 +39,10 @@ public sealed class MenuArticleCollectionCard : MonoBehaviour
         collection = result == null || result.collection == null ? null : result.collection;
         searchResult = result;
         activate = onActivate;
+        Log("BindSearchResult。id=" + (collection == null ? "NULL" : collection.collectionId)
+            + ", articleCount=" + (collection == null || collection.articleIds == null ? 0 : collection.articleIds.Count)
+            + ", isEmpty=" + (collection == null || collection.isEmpty)
+            + ", activate=" + (activate == null ? "NULL" : "OK"));
         RefreshView();
         BindButton();
     }
@@ -41,16 +50,35 @@ public sealed class MenuArticleCollectionCard : MonoBehaviour
     private void BindButton()
     {
         if (button == null) button = GetComponent<Button>();
-        if (button == null) return;
+        if (button == null)
+        {
+            Debug.LogError("[CollectionCard] Button 为空。object=" + gameObject.name, this);
+            return;
+        }
         button.onClick.RemoveListener(HandleClick);
         button.onClick.AddListener(HandleClick);
         button.interactable = collection != null && !collection.isEmpty;
+        Log("Button 监听绑定完成。object=" + gameObject.name + ", interactable=" + button.interactable);
     }
 
     private void HandleClick()
     {
-        if (collection == null || collection.isEmpty) return;
+        Log("点击 Card。id=" + (collection == null ? "NULL" : collection.collectionId)
+            + ", articleCount=" + (collection == null || collection.articleIds == null ? 0 : collection.articleIds.Count)
+            + ", isEmpty=" + (collection == null || collection.isEmpty)
+            + ", activate=" + (activate == null ? "NULL" : "OK"));
+        if (collection == null || collection.isEmpty)
+        {
+            Debug.LogWarning("[CollectionCard] 点击被忽略：集合为空", this);
+            return;
+        }
         activate?.Invoke(collection);
+        Log("已调用 activate 回调。id=" + collection.collectionId);
+    }
+
+    private void Log(string message)
+    {
+        if (verboseLogging) Debug.Log("[CollectionCard] " + message, this);
     }
 
     private void RefreshView()

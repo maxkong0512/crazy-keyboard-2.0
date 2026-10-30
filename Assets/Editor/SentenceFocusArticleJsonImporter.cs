@@ -7,9 +7,9 @@ using UnityEngine;
 
 public static class SentenceFocusArticleJsonImporter
 {
-    private const string JsonFolder = "Assets/Data/Articles/Json";
     private const string ContentFolder = "Assets/Data/Articles/SentenceFocusContent";
     private const string RuntimeArticleFolder = "Assets/StreamingAssets/ForwardStrike/articles";
+    private const string JsonFolder = RuntimeArticleFolder;
     private const string CatalogPath = "Assets/StreamingAssets/ForwardStrike/catalog.json";
 
     [Serializable]
@@ -50,12 +50,14 @@ public static class SentenceFocusArticleJsonImporter
     [MenuItem("ForwardStrike/Articles/Import Single Article JSON", priority = 10)]
     private static void ImportSelectedJson()
     {
-        string absolutePath = EditorUtility.OpenFilePanel("选择单篇文章 JSON", Application.dataPath, "json");
+        string absolutePath = EditorUtility.OpenFilePanel("选择 StreamingAssets 中的单篇文章 JSON", Path.Combine(ProjectRoot(), RuntimeArticleFolder), "json");
         if (string.IsNullOrEmpty(absolutePath)) return;
         string projectRoot = Directory.GetParent(Application.dataPath).FullName;
-        if (!absolutePath.StartsWith(projectRoot, StringComparison.OrdinalIgnoreCase))
+        string runtimeFolder = Path.Combine(projectRoot, RuntimeArticleFolder).Replace('\\', '/').TrimEnd('/');
+        string normalizedPath = absolutePath.Replace('\\', '/');
+        if (!normalizedPath.StartsWith(runtimeFolder + "/", StringComparison.OrdinalIgnoreCase))
         {
-            EditorUtility.DisplayDialog("导入失败", "请先将 JSON 放入当前 Unity 项目的 Assets 文件夹内。", "确定");
+            EditorUtility.DisplayDialog("导入失败", "请先将 JSON 放入 Assets/StreamingAssets/ForwardStrike/articles 文件夹内。", "确定");
             return;
         }
         string assetPath = ToAssetPath(absolutePath, projectRoot);
@@ -223,7 +225,7 @@ public static class SentenceFocusArticleJsonImporter
 
     private static void EnsureFolders()
     {
-        EnsureFolder("Assets/Data", "Articles"); EnsureFolder("Assets/Data/Articles", "Json"); EnsureFolder("Assets/Data/Articles", "SentenceFocusContent");
+        EnsureFolder("Assets/Data", "Articles"); EnsureFolder("Assets/Data/Articles", "SentenceFocusContent");
         Directory.CreateDirectory(Path.Combine(ProjectRoot(), RuntimeArticleFolder));
         Directory.CreateDirectory(Path.Combine(ProjectRoot(), "Assets/StreamingAssets/ForwardStrike"));
     }

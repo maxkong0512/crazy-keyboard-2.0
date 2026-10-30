@@ -8,10 +8,13 @@ public sealed class ForwardStrikeTextCharacter : MonoBehaviour
     [SerializeField, Min(0f)] private float fadeDuration = 0.2f;
     [SerializeField, Min(0.01f)] private float failurePulseDuration = 0.16f;
     [SerializeField, Min(1f)] private float failurePulseScale = 1.18f;
+    [SerializeField, Min(0.01f)] private float impactPulseCycleDuration = 0.16f;
 
     private CanvasGroup canvasGroup;
     private Vector3 originalScale;
     private Coroutine visualRoutine;
+    private bool isFadingOut;
+    private bool impactHeld;
 
     public int ArticleIndex { get; private set; } = -1;
     public bool IsTypeable { get; private set; }
@@ -29,6 +32,8 @@ public sealed class ForwardStrikeTextCharacter : MonoBehaviour
         ArticleIndex = articleIndex;
         IsTypeable = isTypeable;
         IsHidden = false;
+        isFadingOut = false;
+        impactHeld = false;
         originalScale = transform.localScale;
         canvasGroup = GetComponent<CanvasGroup>();
         if (canvasGroup == null)
@@ -41,22 +46,47 @@ public sealed class ForwardStrikeTextCharacter : MonoBehaviour
 
     public void FadeOut()
     {
-        if (IsHidden)
+        if (IsHidden || isFadingOut)
         {
             return;
         }
+        isFadingOut = true;
         StopVisualRoutine();
         visualRoutine = StartCoroutine(FadeRoutine());
     }
 
     public void PulseFailure()
     {
-        if (IsHidden)
+        if (IsHidden || isFadingOut)
         {
             return;
         }
+        impactHeld = false;
         StopVisualRoutine();
         visualRoutine = StartCoroutine(PulseRoutine());
+    }
+
+    public void BeginImpactHold(float scale)
+    {
+        if (IsHidden || isFadingOut)
+        {
+            return;
+        }
+
+        impactHeld = true;
+        StopVisualRoutine();
+        visualRoutine = StartCoroutine(ImpactPulseRoutine(scale));
+    }
+
+    public void EndImpactHold()
+    {
+        if (!impactHeld)
+        {
+            return;
+        }
+
+        impactHeld = false;
+        StopVisualRoutine();
     }
 
     private IEnumerator FadeRoutine()
@@ -83,8 +113,27 @@ public sealed class ForwardStrikeTextCharacter : MonoBehaviour
 
     private IEnumerator PulseRoutine()
     {
-        float half = Mathf.Max(0.005f, failurePulseDuration * 0.5f);
-        Vector3 enlarged = originalScale * Mathf.Max(1f, failurePulseScale);
+        yield return PulseRoutine(failurePulseDuration, failurePulseScale);
+    }
+
+    private IEnumerator ImpactPulseRoutine(float scale)
+    {
+        while (impactHeld && !IsHidden && !isFadingOut)
+        {
+            yield return PulseRoutine(impactPulseCycleDuration, scale);
+        }
+
+        if (!IsHidden)
+        {
+            transform.localScale = originalScale;
+        }
+        visualRoutine = null;
+    }
+
+    private IEnumerator PulseRoutine(float duration, float scale)
+    {
+        float half = Mathf.Max(0.005f, duration * 0.5f);
+        Vector3 enlarged = originalScale * Mathf.Max(1f, scale);
         float elapsed = 0f;
         while (elapsed < half)
         {

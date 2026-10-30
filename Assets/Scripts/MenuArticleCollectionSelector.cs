@@ -21,6 +21,7 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
     [Header("List Area")]
     [SerializeField] private Transform listArea;
     [SerializeField] private MenuArticleCollectionCard cardPrefab;
+    [SerializeField] private MenuArticleSearchCard articleSearchCardPrefab;
     [SerializeField] private GameObject emptySearchState;
     [SerializeField] private GameObject searchLoadingState;
 
@@ -37,11 +38,15 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
     [SerializeField] private Button clearSelectedButton;
     [SerializeField] private Button startPracticeButton;
 
+    [Header("诊断日志")]
+    [SerializeField] private bool verboseLogging = true;
+
     private readonly List<GameObject> spawnedCards = new List<GameObject>();
     private readonly List<GameObject> spawnedSelectedArticles = new List<GameObject>();
     private readonly List<string> selectedArticleIds = new List<string>();
     private bool showingSearchResults;
     private bool searchBusy;
+    private bool initializationStarted;
     private ForwardStrikeRemoteCatalogDocument remoteCatalog;
     private readonly Dictionary<string, Sprite> remoteCoverSprites = new Dictionary<string, Sprite>(StringComparer.OrdinalIgnoreCase);
     private SearchMode currentSearchMode;
@@ -58,29 +63,70 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
 
     private void Awake()
     {
+        Log("Awake 开始。articleCatalog=" + (articleCatalog == null ? "NULL" : "OK")
+            + ", listArea=" + (listArea == null ? "NULL" : "OK")
+            + ", cardPrefab=" + (cardPrefab == null ? "NULL" : "OK")
+            + ", selectedArticlesContent=" + (selectedArticlesContent == null ? "NULL" : selectedArticlesContent.name)
+            + ", selectedArticlePrefab=" + (selectedArticlePrefab == null ? "NULL" : selectedArticlePrefab.name));
         if (searchArticleButton != null) searchArticleButton.onClick.AddListener(SearchSingleArticles);
         if (searchCollectionButton != null) searchCollectionButton.onClick.AddListener(SearchArticleCollections);
         if (clearSearchButton != null) clearSearchButton.onClick.AddListener(ClearSearchAndShowDisplay);
         if (clearSelectedButton != null) clearSelectedButton.onClick.AddListener(ClearSelectedArticles);
         if (startPracticeButton != null) startPracticeButton.onClick.AddListener(StartPractice);
+        Log("按钮监听绑定完成。searchArticle=" + (searchArticleButton == null ? "NULL" : "OK")
+            + ", searchCollection=" + (searchCollectionButton == null ? "NULL" : "OK")
+            + ", clearSelected=" + (clearSelectedButton == null ? "NULL" : "OK")
+            + ", startPractice=" + (startPracticeButton == null ? "NULL" : "OK"));
+        Log("等待认证通过后初始化文章选择器。");
+    }
+
+    public void InitializeAfterAuthentication()
+    {
+        if (initializationStarted)
+        {
+            Log("文章选择器已经初始化，忽略重复调用。");
+            return;
+        }
+
+        initializationStarted = true;
         RestoreLastSelectedArticles();
+        Log("认证通过，恢复上次选择完成，文章数量=" + selectedArticleIds.Count);
         ShowDisplayArea();
         RefreshSelectedArticlesView();
         StartCoroutine(LoadRemoteCatalog());
+    }
+
+    private void Log(string message)
+    {
+        if (verboseLogging) Debug.Log("[MenuSelector] " + message, this);
+    }
+
+    private void LogWarning(string message)
+    {
+        Debug.LogWarning("[MenuSelector] " + message, this);
+    }
+
+    private void LogError(string message)
+    {
+        Debug.LogError("[MenuSelector] " + message, this);
     }
 
     private IEnumerator LoadRemoteCatalog()
     {
         ForwardStrikeRemoteCatalogService service = FindFirstObjectByType<ForwardStrikeRemoteCatalogService>();
         if (service == null) service = new GameObject("ForwardStrikeRemoteCatalogService").AddComponent<ForwardStrikeRemoteCatalogService>();
+        Log("开始加载 Menu 首页集合数据。service=" + service.name + ", mode=" + service.SourceMode);
         string error = string.Empty;
-        yield return service.LoadCatalog((value, message) => { remoteCatalog = value; error = message; });
+        yield return service.LoadMenuCollections((value, message) => { remoteCatalog = value; error = message; });
         if (remoteCatalog == null)
         {
-            Debug.LogWarning(error, this);
+            LogWarning("Menu 首页集合数据加载失败：" + error);
             yield break;
         }
+        Log("Menu 首页集合数据加载成功。articles=" + (remoteCatalog.articles == null ? 0 : remoteCatalog.articles.Length)
+            + ", collections=" + (remoteCatalog.collections == null ? 0 : remoteCatalog.collections.Length));
         yield return LoadCollectionDetails(service);
+        Log("集合详情加载流程完成，开始刷新展示区");
         RenderDisplayCollections();
         RefreshSelectedArticlesView();
     }
@@ -91,7 +137,17 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
         for (int i = 0; i < remoteCatalog.collections.Length; i++)
         {
             ForwardStrikeRemoteCollectionMetadata indexedCollection = remoteCatalog.collections[i];
-            if (indexedCollection == null || string.IsNullOrWhiteSpace(indexedCollection.collectionUrl)) continue;
+            if (indexedCollection == null)
+            {
+                LogWarning("集合索引第 " + i + " 项为空，跳过");
+                continue;
+            }
+            if (string.IsNullOrWhiteSpace(indexedCollection.collectionUrl))
+            {
+                LogWarning("集合详情地址为空，collectionId=" + indexedCollection.collectionId);
+                continue;
+            }
+            Log("开始加载集合详情。id=" + indexedCollection.collectionId + ", url=" + indexedCollection.collectionUrl);
             ForwardStrikeRemoteCollectionMetadata detail = null;
             string error = string.Empty;
             yield return service.LoadCollection(indexedCollection.collectionUrl, (value, message) => { detail = value; error = message; });
@@ -102,10 +158,12 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
                 if (string.IsNullOrWhiteSpace(detail.coverImageUrl)) detail.coverImageUrl = indexedCollection.coverImageUrl;
                 if (detail.contentVersion <= 0) detail.contentVersion = indexedCollection.contentVersion;
                 remoteCatalog.collections[i] = detail;
+                Log("集合详情加载成功。id=" + detail.collectionId + ", articleCount=" + (detail.articleIds == null ? 0 : detail.articleIds.Length)
+                    + ", articleIds=" + (detail.articleIds == null ? "" : string.Join(",", detail.articleIds)));
             }
             else if (!string.IsNullOrWhiteSpace(error))
             {
-                Debug.LogWarning(error + "，回退使用目录索引：" + indexedCollection.collectionId, this);
+                LogWarning(error + "，回退使用目录索引：" + indexedCollection.collectionId);
             }
             yield return LoadCoverSprite(indexedCollection, service);
         }
@@ -145,8 +203,13 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
 
     private void SubmitSearch(SearchMode mode)
     {
-        if (searchBusy) return;
+        if (searchBusy)
+        {
+            Log("搜索正在进行，忽略重复请求");
+            return;
+        }
         string query = searchInput == null ? string.Empty : searchInput.text.Trim();
+        Log("提交搜索。mode=" + mode + ", query=" + (string.IsNullOrWhiteSpace(query) ? "<空>" : query));
         if (string.IsNullOrWhiteSpace(query))
         {
             ShowDisplayArea();
@@ -156,8 +219,45 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
         currentSearchMode = mode;
         searchBusy = true;
         SetSearchLoading(true);
-        if (mode == SearchMode.Articles) RenderArticleSearchResults(SearchArticles(query));
-        else RenderCollectionSearchResults(SearchCollections(query));
+        StartCoroutine(SubmitSearchRoutine(mode, query));
+    }
+
+    private IEnumerator SubmitSearchRoutine(SearchMode mode, string query)
+    {
+        ForwardStrikeRemoteCatalogService service = FindFirstObjectByType<ForwardStrikeRemoteCatalogService>();
+        if (service == null) service = new GameObject("ForwardStrikeRemoteCatalogService").AddComponent<ForwardStrikeRemoteCatalogService>();
+
+        ForwardStrikeRemoteCatalogDocument resultCatalog = null;
+        string error = string.Empty;
+        if (mode == SearchMode.Articles)
+        {
+            yield return service.SearchArticles(query, (value, message) => { resultCatalog = value; error = message; });
+        }
+        else
+        {
+            yield return service.SearchCollections(query, (value, message) => { resultCatalog = value; error = message; });
+        }
+
+        if (resultCatalog == null)
+        {
+            LogWarning("搜索请求失败：" + error);
+            resultCatalog = new ForwardStrikeRemoteCatalogDocument();
+        }
+
+        remoteCatalog = resultCatalog;
+        if (mode == SearchMode.Articles)
+        {
+            List<MenuArticleCollectionSearchResult> results = SearchArticles(query);
+            Log("单篇文章搜索完成，结果数量=" + results.Count);
+            RenderArticleSearchResults(results);
+        }
+        else
+        {
+            yield return LoadCollectionDetails(service);
+            List<MenuArticleCollectionSearchResult> results = SearchCollections(query);
+            Log("文章集合搜索完成，结果数量=" + results.Count);
+            RenderCollectionSearchResults(results);
+        }
         SetSearchLoading(false);
         searchBusy = false;
     }
@@ -171,20 +271,22 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
 
     public void ClearSelectedArticles()
     {
+        Log("清空已选择文章，清空前数量=" + selectedArticleIds.Count);
         selectedArticleIds.Clear();
         RefreshSelectedArticlesView();
     }
 
     public void StartPractice()
     {
+        Log("点击开始练习，当前已选择文章数量=" + selectedArticleIds.Count);
         if (selectedArticleIds.Count == 0)
         {
-            Debug.LogWarning("Menu：请至少选择一篇文章后再开始练习。", this);
+            LogWarning("请至少选择一篇文章后再开始练习");
             return;
         }
         if (ForwardStrikeSessionContext.Instance == null)
         {
-            Debug.LogError("Menu：找不到 ForwardStrikeSessionContext。", this);
+            LogError("找不到 ForwardStrikeSessionContext");
             return;
         }
 
@@ -195,13 +297,13 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
             userId = ForwardStrikeUserProfileStore.Instance == null ? string.Empty : ForwardStrikeUserProfileStore.Instance.CurrentProfile.userId,
             collectionId = collectionId,
             articleIds = new List<string>(selectedArticleIds),
-            currentArticleIndex = 0,
-            playMode = ForwardStrikeArticlePlayMode.PlaylistLoop
+            currentArticleIndex = 0
         };
         if (ForwardStrikeUserProfileStore.Instance != null)
         {
             ForwardStrikeUserProfileStore.Instance.SetLastArticleCollection(collectionId, title, selectedArticleIds);
         }
+        Log("开始练习会话已创建。collectionId=" + collectionId + ", articleIds=" + string.Join(",", selectedArticleIds));
         ForwardStrikeSessionContext.Instance.BeginSession(config);
         if (!string.IsNullOrWhiteSpace(playSceneName)) SceneManager.LoadScene(playSceneName.Trim());
     }
@@ -344,7 +446,11 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
     {
         showingSearchResults = true;
         if (modeLabel != null) modeLabel.text = "单篇文章搜索结果";
-        RenderSearchResults(results);
+        ClearCards();
+        if (emptySearchState != null) emptySearchState.SetActive(results == null || results.Count == 0);
+        if (results != null) for (int i = 0; i < results.Count; i++) CreateArticleSearchCard(results[i]);
+        Log("单篇文章搜索 Card 刷新完成，生成数量=" + (results == null ? 0 : results.Count));
+        SetSearchState(false);
     }
 
     private void RenderCollectionSearchResults(List<MenuArticleCollectionSearchResult> results)
@@ -364,36 +470,109 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
 
     private void RenderDefinitions(List<MenuArticleCollectionDefinition> definitions)
     {
+        Log("刷新展示 Card。definitionCount=" + (definitions == null ? 0 : definitions.Count));
         ClearCards();
         if (emptySearchState != null) emptySearchState.SetActive(false);
         if (definitions == null) return;
-        for (int i = 0; i < definitions.Count; i++) CreateCard(definitions[i]);
+        for (int i = 0; i < definitions.Count; i++)
+        {
+            MenuArticleCollectionDefinition definition = definitions[i];
+            Log("准备生成 Card。id=" + (definition == null ? "NULL" : definition.collectionId)
+                + ", articleCount=" + (definition == null || definition.articleIds == null ? 0 : definition.articleIds.Count)
+                + ", isEmpty=" + (definition == null || definition.isEmpty));
+            CreateCard(definition);
+        }
     }
 
     private void CreateCard(MenuArticleCollectionDefinition definition)
     {
-        if (cardPrefab == null || listArea == null) return;
+        if (cardPrefab == null || listArea == null)
+        {
+            LogError("无法生成 Card。cardPrefab=" + (cardPrefab == null ? "NULL" : "OK") + ", listArea=" + (listArea == null ? "NULL" : "OK"));
+            return;
+        }
         MenuArticleCollectionCard card = Instantiate(cardPrefab, listArea);
         card.Bind(definition, AddCollectionToSelection);
         spawnedCards.Add(card.gameObject);
+        Log("Card 生成完成。object=" + card.gameObject.name + ", id=" + (definition == null ? "NULL" : definition.collectionId));
     }
 
     private void CreateSearchCard(MenuArticleCollectionSearchResult result)
     {
-        if (cardPrefab == null || listArea == null) return;
+        if (cardPrefab == null || listArea == null)
+        {
+            LogError("无法生成搜索结果 Card。cardPrefab=" + (cardPrefab == null ? "NULL" : "OK") + ", listArea=" + (listArea == null ? "NULL" : "OK"));
+            return;
+        }
         MenuArticleCollectionCard card = Instantiate(cardPrefab, listArea);
         card.BindSearchResult(result, AddCollectionToSelection);
         spawnedCards.Add(card.gameObject);
+        Log("搜索结果 Card 生成完成。object=" + card.gameObject.name);
+    }
+
+    private void CreateArticleSearchCard(MenuArticleCollectionSearchResult result)
+    {
+        if (articleSearchCardPrefab == null || listArea == null)
+        {
+            LogError("无法生成单篇文章搜索 Card。articleSearchCardPrefab=" + (articleSearchCardPrefab == null ? "NULL" : "OK") + ", listArea=" + (listArea == null ? "NULL" : "OK"));
+            return;
+        }
+        if (result == null || result.collection == null)
+        {
+            LogWarning("单篇文章搜索结果为空，跳过生成 Card");
+            return;
+        }
+        MenuArticleSearchCard card = Instantiate(articleSearchCardPrefab, listArea);
+        card.Bind(result.collection, AddArticleToSelection);
+        spawnedCards.Add(card.gameObject);
+        Log("单篇文章搜索 Card 生成完成。object=" + card.gameObject.name + ", articleId=" + card.ArticleId);
     }
 
     private void AddCollectionToSelection(MenuArticleCollectionDefinition collection)
     {
-        if (collection == null || collection.isEmpty || collection.articleIds == null) return;
+        Log("收到集合点击回调。id=" + (collection == null ? "NULL" : collection.collectionId)
+            + ", isEmpty=" + (collection == null || collection.isEmpty)
+            + ", articleCount=" + (collection == null || collection.articleIds == null ? 0 : collection.articleIds.Count));
+        if (collection == null || collection.isEmpty || collection.articleIds == null)
+        {
+            LogWarning("集合点击回调未添加文章：集合为空或 articleIds 为空");
+            return;
+        }
         for (int i = 0; i < collection.articleIds.Count; i++)
         {
             string articleId = collection.articleIds[i];
-            if (!string.IsNullOrWhiteSpace(articleId) && !ContainsSelectedArticle(articleId)) selectedArticleIds.Add(articleId);
+            if (string.IsNullOrWhiteSpace(articleId))
+            {
+                LogWarning("集合中存在空 articleId，跳过");
+                continue;
+            }
+            if (ContainsSelectedArticle(articleId))
+            {
+                Log("文章已存在，跳过重复项：" + articleId);
+                continue;
+            }
+            selectedArticleIds.Add(articleId);
+            Log("添加文章：" + articleId);
         }
+        Log("集合添加完成，selectedArticleIds 数量=" + selectedArticleIds.Count);
+        RefreshSelectedArticlesView();
+    }
+
+    private void AddArticleToSelection(string articleId)
+    {
+        Log("收到单篇文章点击回调。articleId=" + articleId + ", selectedCountBefore=" + selectedArticleIds.Count);
+        if (string.IsNullOrWhiteSpace(articleId))
+        {
+            LogWarning("单篇文章点击回调未添加文章：articleId 为空");
+            return;
+        }
+        if (ContainsSelectedArticle(articleId))
+        {
+            Log("单篇文章已存在，跳过重复项：" + articleId);
+            return;
+        }
+        selectedArticleIds.Add(articleId);
+        Log("单篇文章添加完成，selectedArticleIds 数量=" + selectedArticleIds.Count);
         RefreshSelectedArticlesView();
     }
 
@@ -406,8 +585,15 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
 
     private void RefreshSelectedArticlesView()
     {
+        Log("刷新已选择文章区域。selectedCount=" + selectedArticleIds.Count
+            + ", content=" + (selectedArticlesContent == null ? "NULL" : selectedArticlesContent.name)
+            + ", prefab=" + (selectedArticlePrefab == null ? "NULL" : selectedArticlePrefab.name));
         ClearSelectedArticleItems();
-        if (selectedArticlesContent == null || selectedArticlePrefab == null) return;
+        if (selectedArticlesContent == null || selectedArticlePrefab == null)
+        {
+            LogError("无法刷新已选择文章区域：selectedArticlesContent 或 selectedArticlePrefab 为空");
+            return;
+        }
         for (int i = 0; i < selectedArticleIds.Count; i++)
         {
             string id = selectedArticleIds[i];
@@ -421,21 +607,27 @@ public sealed class MenuArticleCollectionSelector : MonoBehaviour
             MenuSelectedArticleItem item = Instantiate(selectedArticlePrefab, selectedArticlesContent);
             item.Bind(id, title, author, RemoveSelectedArticle);
             spawnedSelectedArticles.Add(item.gameObject);
+            Log("已选择文章条目生成。id=" + id + ", title=" + title + ", object=" + item.gameObject.name
+                + ", active=" + item.gameObject.activeSelf + ", parent=" + item.transform.parent.name);
         }
+        Log("已选择文章区域刷新完成，生成数量=" + spawnedSelectedArticles.Count);
     }
 
     private void RemoveSelectedArticle(string articleId)
     {
+        Log("请求删除已选择文章：" + articleId);
         for (int i = selectedArticleIds.Count - 1; i >= 0; i--)
         {
             if (string.Equals(selectedArticleIds[i], articleId, StringComparison.OrdinalIgnoreCase))
                 selectedArticleIds.RemoveAt(i);
         }
+        Log("删除完成，剩余文章数量=" + selectedArticleIds.Count);
         RefreshSelectedArticlesView();
     }
 
     private void ClearSelectedArticleItems()
     {
+        Log("清理旧的已选择文章条目，数量=" + spawnedSelectedArticles.Count);
         for (int i = 0; i < spawnedSelectedArticles.Count; i++)
             if (spawnedSelectedArticles[i] != null) Destroy(spawnedSelectedArticles[i]);
         spawnedSelectedArticles.Clear();

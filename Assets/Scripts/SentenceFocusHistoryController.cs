@@ -151,6 +151,26 @@ public sealed class SentenceFocusHistoryController : MonoBehaviour
         ShowPage(_currentPage + 1);
     }
 
+    /// <summary>
+    /// 键盘输入使用的上一页入口，行为等价于点击当前可见的上一页按钮。
+    /// </summary>
+    public void RequestPreviousPage()
+    {
+        if (previousPageButton != null &&
+            (!previousPageButton.gameObject.activeInHierarchy || !previousPageButton.interactable)) return;
+        ShowPreviousPage();
+    }
+
+    /// <summary>
+    /// 键盘输入使用的下一页入口，行为等价于点击当前可见的下一页按钮。
+    /// </summary>
+    public void RequestNextPage()
+    {
+        if (nextPageButton != null &&
+            (!nextPageButton.gameObject.activeInHierarchy || !nextPageButton.interactable)) return;
+        ShowNextPage();
+    }
+
     public void ShowPageForArticleIndex(int articleIndex)
     {
         if (_articleIndexToPage.TryGetValue(articleIndex, out int pageIndex))

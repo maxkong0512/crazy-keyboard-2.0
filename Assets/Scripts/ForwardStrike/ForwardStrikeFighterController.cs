@@ -20,11 +20,12 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
     [SerializeField, Min(0f)] private float moveSpeed = 7f;
     [Tooltip("Fighter 返回 SpawnPoint 时使用的速度。")]
     [SerializeField, Min(0f)] private float returnSpeed = 7f;
-    [SerializeField, Min(0f)] private float arrivalDistance = 0.02f;
     [Tooltip("目标为最后一个已验证文字的中心，并沿X轴向左偏移的距离。")]
     [SerializeField, Min(0f)] private float targetLeftOffset = 0f;
     [SerializeField] private string attackBool = "Attack";
     [SerializeField] private string runBool = "MoveForward";
+    [Header("Animator 状态检测")]
+    [SerializeField] private string animatorIdleStateName = "Idle";
     [Header("位置诊断")]
     [Tooltip("输出 SpawnPoint、Transform 和 Rigidbody2D 的世界/局部坐标。仅用于排查定位问题。")]
     [SerializeField] private bool logPositionDiagnostics = true;
@@ -41,6 +42,9 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
     private bool deferredTargetIsSentenceComplete;
     private bool hasDeferredTarget;
     private float lockedWorldY;
+    private ForwardStrikeFighterAttackAudio attackAudio;
+    private bool animatorIdleSnapshot;
+    private bool animatorIdleSnapshotInitialized;
 
     public ForwardStrikeState State { get; private set; } = ForwardStrikeState.Idle;
     public bool IsMoving => State == ForwardStrikeState.MovingToDynamicTarget || State == ForwardStrikeState.ReturningToSpawnPoint;
@@ -48,6 +52,8 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
     public bool HasPendingTarget => hasDynamicTarget;
     public int CurrentTargetArticleIndex => dynamicTargetArticle;
     public event Action ReturnedToSpawnPoint;
+    public event Action BecameIdle;
+    public event Action AnimatorBecameIdle;
 
     private void Awake()
     {
@@ -59,6 +65,7 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
         {
             body = GetComponent<Rigidbody2D>();
         }
+        attackAudio = GetComponentInChildren<ForwardStrikeFighterAttackAudio>(true);
         ResolveVisualAnchor();
         if (body != null)
         {
@@ -75,7 +82,50 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
         LogPositionDiagnostics("AWAKE_BEFORE_SNAP");
         SnapToSpawnPointIfConfigured();
         LogPositionDiagnostics("AWAKE_AFTER_SNAP");
+        animatorIdleSnapshot = IsAnimatorIdleOrEnteringIdle();
+        animatorIdleSnapshotInitialized = true;
         StopAttackAndReturnToIdle();
+    }
+
+    private void OnEnable()
+    {
+        animatorIdleSnapshot = IsAnimatorIdleOrEnteringIdle();
+        animatorIdleSnapshotInitialized = true;
+    }
+
+    private void Update()
+    {
+        bool animatorIsIdle = IsAnimatorIdleOrEnteringIdle();
+        if (!animatorIdleSnapshotInitialized)
+        {
+            animatorIdleSnapshot = animatorIsIdle;
+            animatorIdleSnapshotInitialized = true;
+            return;
+        }
+
+        if (!animatorIdleSnapshot && animatorIsIdle)
+        {
+            AnimatorBecameIdle?.Invoke();
+        }
+
+        animatorIdleSnapshot = animatorIsIdle;
+    }
+
+    private bool IsAnimatorIdleOrEnteringIdle()
+    {
+        if (animator == null || string.IsNullOrWhiteSpace(animatorIdleStateName))
+        {
+            return false;
+        }
+
+        AnimatorStateInfo current = animator.GetCurrentAnimatorStateInfo(0);
+        if (current.IsName(animatorIdleStateName))
+        {
+            return true;
+        }
+
+        return animator.IsInTransition(0) &&
+            animator.GetNextAnimatorStateInfo(0).IsName(animatorIdleStateName);
     }
 
     public void LogPositionDiagnostics(string phase)
@@ -226,8 +276,17 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
         SetAttack(true);
         if (!IsMoving)
         {
-            State = ForwardStrikeState.ContinuousAttacking;
+            SetState(ForwardStrikeState.ContinuousAttacking);
         }
+    }
+
+    public void PlayInputAttackSound()
+    {
+        if (attackAudio == null)
+        {
+            attackAudio = GetComponentInChildren<ForwardStrikeFighterAttackAudio>(true);
+        }
+        attackAudio?.PlayInputAttackSound();
     }
 
     public void StopAttackAndReturnToIdle()
@@ -240,7 +299,7 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
             {
                 animator.Play("Idle", 0, 0f);
             }
-            State = ForwardStrikeState.Idle;
+            SetState(ForwardStrikeState.Idle);
         }
     }
 
@@ -273,7 +332,7 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
         deferredTargetArticle = -1;
         SetAttack(false);
         SetRun(false);
-        State = ForwardStrikeState.Idle;
+        SetState(ForwardStrikeState.Idle);
     }
 
     /// <summary>
@@ -335,7 +394,7 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
         lockedWorldY = transform.position.y;
         StopRigidbodyMotion();
         SetAttack(false);
-        State = ForwardStrikeState.MovingToDynamicTarget;
+        SetState(ForwardStrikeState.MovingToDynamicTarget);
         SetRun(true);
 
         while (hasDynamicTarget)
@@ -344,17 +403,18 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
             int targetSentence = dynamicTargetSentence;
             int targetArticle = dynamicTargetArticle;
 
-            while (hasDynamicTarget && !dynamicTargetIsSentenceComplete &&
-                Mathf.Abs(transform.position.x - dynamicTargetPosition.x) > arrivalDistance)
+            while (hasDynamicTarget && !dynamicTargetIsSentenceComplete)
             {
-                float nextX = Mathf.MoveTowards(transform.position.x, dynamicTargetPosition.x, moveSpeed * Time.deltaTime);
-                if (body != null)
+                float currentX = body != null ? body.position.x : transform.position.x;
+                float nextX = Mathf.MoveTowards(currentX, dynamicTargetPosition.x, moveSpeed * Time.deltaTime);
+                SetSynchronizedWorldPosition(new Vector3(nextX, lockedWorldY, transform.position.z));
+                if (Mathf.Approximately(nextX, dynamicTargetPosition.x))
                 {
-                    body.MovePosition(new Vector2(nextX, lockedWorldY));
-                }
-                else
-                {
-                    transform.position = new Vector3(nextX, lockedWorldY, transform.position.z);
+                    SetSynchronizedWorldPosition(new Vector3(
+                        dynamicTargetPosition.x,
+                        lockedWorldY,
+                        transform.position.z));
+                    break;
                 }
                 yield return null;
             }
@@ -379,7 +439,7 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
             yield break;
         }
 
-        State = ForwardStrikeState.Idle;
+        SetState(ForwardStrikeState.Idle);
         movementRoutine = null;
 
         if (!hasDynamicTarget && dynamicTargetIsSentenceComplete && spawnPoint != null)
@@ -390,7 +450,7 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
 
     private IEnumerator ReturnToSpawnRoutine()
     {
-        State = ForwardStrikeState.ReturningToSpawnPoint;
+        SetState(ForwardStrikeState.ReturningToSpawnPoint);
 
         // VisualAnchor 完成初始化/切换对齐后，lockedWorldY 就是本 Fighter 的固定根节点 Y。
         // 返回阶段只重新计算 X，不能再次使用 SpawnPoint 的原始 Y 覆盖已锁定的 Y。
@@ -415,7 +475,7 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
 
         SetRun(false);
         movementRoutine = null;
-        State = ForwardStrikeState.Idle;
+        SetState(ForwardStrikeState.Idle);
         ReturnedToSpawnPoint?.Invoke();
 
         // 将返回期间缓存的下一句目标转为活动目标，再开始向右移动。
@@ -450,7 +510,17 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
             body.linearVelocity = Vector2.zero;
         }
         SetRun(false);
-        State = ForwardStrikeState.Idle;
+        SetState(ForwardStrikeState.Idle);
+    }
+
+    private void SetState(ForwardStrikeState nextState)
+    {
+        ForwardStrikeState previousState = State;
+        State = nextState;
+        if (previousState != ForwardStrikeState.Idle && nextState == ForwardStrikeState.Idle)
+        {
+            BecameIdle?.Invoke();
+        }
     }
 
     private void StopRigidbodyMotion()
