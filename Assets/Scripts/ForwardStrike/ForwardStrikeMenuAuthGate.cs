@@ -22,9 +22,6 @@ public enum ForwardStrikeSubscriptionTestMode
 public sealed class ForwardStrikeMenuAuthGate : MonoBehaviour
 {
     private const string ExpiredMessage = "订阅已过期，请续订后继续使用。";
-    private const string LocalAccountPhoneKey = "forward-strike.auth.local-test-phone";
-    private const string LocalAccountEmailKey = "forward-strike.auth.local-test-email";
-    private const string LocalAccountPasswordKey = "forward-strike.auth.local-test-password";
 
     [Header("认证 UI")]
     [SerializeField] private GameObject signUpList;
@@ -34,6 +31,12 @@ public sealed class ForwardStrikeMenuAuthGate : MonoBehaviour
     [SerializeField] private GameObject mainMenu;
     [Tooltip("认证成功后才开始加载文章集合和搜索数据的文章选择器。")]
     [SerializeField] private MenuArticleCollectionSelector menuArticleCollectionSelector;
+    [Tooltip("认证成功进入主菜单时刷新 Logout 用户统计。")]
+    [SerializeField] private ForwardStrikeUserStatisticsPresenter userStatisticsPresenter;
+    [Tooltip("认证成功进入主菜单时后台检查菜单背景。")]
+    [SerializeField] private ForwardStrikeMenuBackgroundPresenter menuBackgroundPresenter;
+    [Tooltip("预先制作的注册、登录和订阅反馈 UI 控制器。")]
+    [SerializeField] private ForwardStrikeAuthFeedbackPresenter authFeedbackPresenter;
 
     [Header("界面切换按钮")]
     [Tooltip("注册界面左侧‘登录’按钮上实际带有 Button 组件的对象。")]
@@ -63,8 +66,11 @@ public sealed class ForwardStrikeMenuAuthGate : MonoBehaviour
     [SerializeField] private Button loginSubscriptionButton;
     [Tooltip("登录表单中的‘忘记密码’按钮。")]
     [SerializeField] private Button forgotPasswordButton;
+    [Tooltip("主菜单中的退出登录按钮。")]
+    [SerializeField] private Button logoutButton;
 
     [Header("订阅等待")]
+    [SerializeField] private string apiBaseUrl = "https://api.crazykeyboard.cn";
     [Tooltip("注册成功后打开的服务器订阅网页地址。")]
     [SerializeField] private string checkoutUrl;
     [Tooltip("服务器查询订阅状态的接口地址。")]
@@ -83,20 +89,58 @@ public sealed class ForwardStrikeMenuAuthGate : MonoBehaviour
     [SerializeField] private string forgotPasswordUrl;
 
     private bool bound;
-    private TMP_Text statusText;
     private Coroutine subscriptionFlowCoroutine;
+    private Coroutine authenticationCoroutine;
     private bool subscriptionWaiting;
+    private bool authenticationWaiting;
 
     [Serializable]
     private sealed class SubscriptionStatusResponse
     {
-        public bool success;
-        public bool subscriptionActive;
+        public bool isActive;
+        public string status;
+    }
+
+    [Serializable]
+    private sealed class AuthRequest
+    {
+        public string phone;
+        public string email;
+        public string password;
+        public string account;
+    }
+
+    [Serializable]
+    private sealed class AuthResponse
+    {
+        public string token;
+        public string expiresAt;
+        public AuthUserResponse user;
+        public SubscriptionResponse subscription;
+    }
+
+    [Serializable]
+    private sealed class AuthUserResponse
+    {
+        public string id;
+        public string username;
+        public string phone;
+        public string email;
+    }
+
+    [Serializable]
+    private sealed class SubscriptionResponse
+    {
+        public bool isActive;
+        public string status;
+        public string startAt;
+        public string expireAt;
     }
 
     private void Awake()
     {
         BindMenuObjects();
+        SetPanelState(registerVisible: false, loginVisible: false, mainVisible: false);
     }
 
     private void Start()
@@ -173,6 +217,12 @@ public sealed class ForwardStrikeMenuAuthGate : MonoBehaviour
             Debug.Log("[AuthGate] 已绑定 Inspector 槽位：Forgot Password Button → OpenForgotPasswordPage()。", this);
         }
         else Debug.LogWarning("[AuthGate] Forgot Password Button 槽位为空。", this);
+
+        if (logoutButton != null)
+        {
+            logoutButton.onClick.RemoveListener(Logout);
+            logoutButton.onClick.AddListener(Logout);
+        }
         bound = true;
     }
 
@@ -187,18 +237,7 @@ public sealed class ForwardStrikeMenuAuthGate : MonoBehaviour
             return;
         }
 
-        // 当前尚未接入服务器 API。Token 是否有效由服务器验证后写回本地状态；
-        // 本地存在凭证时先按“Token 有效”处理，再严格检查订阅状态。
-        if (ForwardStrikeAuthSessionStore.SubscriptionActive)
-        {
-            Debug.Log("[AuthGate] Token 有效且订阅有效，显示 Menu 主界面。", this);
-            ShowMainMenu();
-        }
-        else
-        {
-            Debug.Log("[AuthGate] Token 有效但订阅已过期，显示登录 UI 和过期提示。", this);
-            ShowSubscriptionExpired();
-        }
+        authenticationCoroutine = StartCoroutine(ValidateSavedSession());
     }
 
     /// <summary>
@@ -231,25 +270,38 @@ public sealed class ForwardStrikeMenuAuthGate : MonoBehaviour
     public void ShowRegister()
     {
         SetPanelState(registerVisible: true, loginVisible: false, mainVisible: false);
-        SetStatusMessage(string.Empty);
+        authFeedbackPresenter?.HideAll();
     }
 
     public void ShowLogin()
     {
         SetPanelState(registerVisible: false, loginVisible: true, mainVisible: false);
-        SetStatusMessage(string.Empty);
+        authFeedbackPresenter?.HideAll();
     }
 
     public void ShowSubscriptionExpired()
     {
         SetPanelState(registerVisible: false, loginVisible: true, mainVisible: false);
-        SetStatusMessage(ExpiredMessage);
+        authFeedbackPresenter?.ShowSubscriptionError();
+        Debug.LogWarning("[AuthGate] " + ExpiredMessage, this);
     }
 
     public void ShowMainMenu()
     {
         SetPanelState(registerVisible: false, loginVisible: false, mainVisible: true);
-        SetStatusMessage(string.Empty);
+        authFeedbackPresenter?.HideAll();
+        ForwardStrikeUserStatisticsService.EnsureInstance().ConfigureApiBaseUrl(apiBaseUrl);
+        if (menuBackgroundPresenter == null)
+            menuBackgroundPresenter = FindFirstObjectByType<ForwardStrikeMenuBackgroundPresenter>();
+        if (menuBackgroundPresenter != null)
+        {
+            menuBackgroundPresenter.ConfigureApiBaseUrl(apiBaseUrl);
+            menuBackgroundPresenter.CheckInBackground();
+        }
+        if (userStatisticsPresenter == null)
+            userStatisticsPresenter = FindFirstObjectByType<ForwardStrikeUserStatisticsPresenter>();
+        if (userStatisticsPresenter != null)
+            userStatisticsPresenter.RefreshFromServer();
         if (menuArticleCollectionSelector != null)
         {
             menuArticleCollectionSelector.InitializeAfterAuthentication();
@@ -271,7 +323,8 @@ public sealed class ForwardStrikeMenuAuthGate : MonoBehaviour
     {
         if (!ForwardStrikeAuthSessionStore.HasCredentials)
         {
-            SetStatusMessage("请先完成注册或登录。");
+            authFeedbackPresenter?.ShowLoginError();
+            Debug.LogWarning("[AuthGate] 请先完成注册或登录。", this);
             return;
         }
         BeginSubscriptionFlow();
@@ -282,7 +335,7 @@ public sealed class ForwardStrikeMenuAuthGate : MonoBehaviour
         if (string.IsNullOrWhiteSpace(forgotPasswordUrl))
         {
             Debug.LogWarning("[AuthGate] Forgot Password Url 尚未配置，暂不打开网页。", this);
-            SetStatusMessage("忘记密码功能尚未配置，请稍后重试。");
+            authFeedbackPresenter?.ShowLoginError();
             return;
         }
 
@@ -290,9 +343,6 @@ public sealed class ForwardStrikeMenuAuthGate : MonoBehaviour
         Debug.Log("[AuthGate] 已打开忘记密码网页。", this);
     }
 
-    /// <summary>
-    /// 本地测试用注册流程。正式版本应改为调用服务器注册接口，不应在本地保存明文密码。
-    /// </summary>
     public void SubmitRegistration()
     {
         string phone = registrationPhoneInput == null ? string.Empty : registrationPhoneInput.text.Trim();
@@ -300,58 +350,33 @@ public sealed class ForwardStrikeMenuAuthGate : MonoBehaviour
         string password = registrationPasswordInput == null ? string.Empty : registrationPasswordInput.text;
         if (string.IsNullOrWhiteSpace(phone) || string.IsNullOrWhiteSpace(email) || string.IsNullOrEmpty(password))
         {
-            SetStatusMessage("请输入手机号、邮箱和密码。");
+            authFeedbackPresenter?.ShowSetPasswordFailed();
             Debug.LogWarning("[AuthGate] 注册失败：手机号、邮箱或密码为空。", this);
             return;
         }
 
-        PlayerPrefs.SetString(LocalAccountPhoneKey, phone);
-        PlayerPrefs.SetString(LocalAccountEmailKey, email);
-        PlayerPrefs.SetString(LocalAccountPasswordKey, password);
-        PlayerPrefs.Save();
-        ForwardStrikeAuthSessionStore.SaveSession(phone, email, "local-test-token", string.Empty, false);
-        Debug.Log("[AuthGate] 本地测试注册成功，当前订阅状态为未订阅。", this);
-        BeginSubscriptionFlow();
+        if (password.Length < 8)
+        {
+            authFeedbackPresenter?.ShowSetPasswordFailed();
+            Debug.LogWarning("[AuthGate] 注册失败：密码至少需要 8 个字符。", this);
+            return;
+        }
+        if (authenticationWaiting) return;
+        authenticationCoroutine = StartCoroutine(RegisterOnServer(phone, email, password));
     }
 
-    /// <summary>
-    /// 本地测试用登录流程。正式版本应改为调用服务器登录和订阅验证接口。
-    /// </summary>
     public void SubmitLogin()
     {
         string account = loginAccountInput == null ? string.Empty : loginAccountInput.text.Trim();
         string password = loginPasswordInput == null ? string.Empty : loginPasswordInput.text;
-        string savedPhone = PlayerPrefs.GetString(LocalAccountPhoneKey, string.Empty);
-        string savedEmail = PlayerPrefs.GetString(LocalAccountEmailKey, string.Empty);
-        string savedPassword = PlayerPrefs.GetString(LocalAccountPasswordKey, string.Empty);
         if (string.IsNullOrWhiteSpace(account) || string.IsNullOrEmpty(password))
         {
-            SetStatusMessage("请输入会员名或邮箱和密码。");
+            authFeedbackPresenter?.ShowLoginError();
             Debug.LogWarning("[AuthGate] 登录失败：账号或密码为空。", this);
             return;
         }
-
-        bool accountMatches = string.Equals(account, savedPhone, System.StringComparison.OrdinalIgnoreCase) ||
-                              string.Equals(account, savedEmail, System.StringComparison.OrdinalIgnoreCase);
-        if (!accountMatches || password != savedPassword)
-        {
-            SetStatusMessage("账号或密码不正确。");
-            Debug.LogWarning("[AuthGate] 本地测试登录失败：账号或密码不匹配。", this);
-            return;
-        }
-
-        ForwardStrikeAuthSessionStore.SaveSession(savedPhone, savedEmail, "local-test-token", string.Empty,
-            ForwardStrikeAuthSessionStore.SubscriptionActive);
-        Debug.Log("[AuthGate] 本地测试登录成功。", this);
-        if (ForwardStrikeAuthSessionStore.SubscriptionActive)
-        {
-            ShowMainMenu();
-        }
-        else
-        {
-            ShowSubscriptionExpired();
-            SetStatusMessage("登录成功，但当前订阅已过期，请先订阅。");
-        }
+        if (authenticationWaiting) return;
+        authenticationCoroutine = StartCoroutine(LoginOnServer(account, password));
     }
 
     private void SetPanelState(bool registerVisible, bool loginVisible, bool mainVisible)
@@ -359,6 +384,170 @@ public sealed class ForwardStrikeMenuAuthGate : MonoBehaviour
         if (signUpList != null) signUpList.SetActive(registerVisible);
         if (signInList != null) signInList.SetActive(loginVisible);
         if (mainMenu != null) mainMenu.SetActive(mainVisible);
+    }
+
+    private IEnumerator ValidateSavedSession()
+    {
+        string token = ForwardStrikeAuthSessionStore.AccessToken;
+        if (string.IsNullOrWhiteSpace(token))
+        {
+            ShowRegister();
+            yield break;
+        }
+
+        string url = BuildApiUrl("/api/auth/me");
+        using (UnityWebRequest request = UnityWebRequest.Get(url))
+        {
+            request.timeout = 15;
+            request.SetRequestHeader("Authorization", "Bearer " + token);
+            yield return request.SendWebRequest();
+
+            if (request.result != UnityWebRequest.Result.Success || request.responseCode < 200 || request.responseCode >= 300)
+            {
+                ForwardStrikeAuthSessionStore.ClearSession();
+                Debug.LogWarning("[AuthGate] 已保存的服务器 Token 无效，HTTP=" + request.responseCode + "，error=" + request.error, this);
+                ShowLogin();
+                yield break;
+            }
+
+            AuthResponse response = ParseAuthResponse(request.downloadHandler.text);
+            if (response == null || string.IsNullOrWhiteSpace(response.token))
+            {
+                ForwardStrikeAuthSessionStore.ClearSession();
+                Debug.LogWarning("[AuthGate] /api/auth/me 响应缺少有效 Token。", this);
+                ShowLogin();
+                yield break;
+            }
+
+            SaveServerSession(response);
+            if (IsSubscriptionActive(response.subscription)) ShowMainMenu();
+            else ShowSubscriptionExpired();
+        }
+    }
+
+    private IEnumerator RegisterOnServer(string phone, string email, string password)
+    {
+        authenticationWaiting = true;
+        SetAuthenticationInteractable(false);
+        authFeedbackPresenter?.HideAll();
+
+        AuthRequest payload = new AuthRequest { phone = phone, email = email, password = password };
+        using (UnityWebRequest request = CreateJsonPost("/api/auth/register", payload))
+        {
+            yield return request.SendWebRequest();
+            AuthResponse response = ParseAuthResponse(request.downloadHandler == null ? string.Empty : request.downloadHandler.text);
+            if (IsSuccessful(request) && response != null && !string.IsNullOrWhiteSpace(response.token))
+            {
+                SaveServerSession(response);
+                authFeedbackPresenter?.ShowSignUpSucceed();
+                Debug.Log("[AuthGate] 服务器注册成功。", this);
+                authenticationWaiting = false;
+                SetAuthenticationInteractable(true);
+                BeginSubscriptionFlow();
+                yield break;
+            }
+
+            authenticationWaiting = false;
+            SetAuthenticationInteractable(true);
+            ShowRegistrationError(request, response);
+        }
+    }
+
+    private IEnumerator LoginOnServer(string account, string password)
+    {
+        authenticationWaiting = true;
+        SetAuthenticationInteractable(false);
+        authFeedbackPresenter?.HideAll();
+
+        AuthRequest payload = new AuthRequest { account = account, password = password };
+        using (UnityWebRequest request = CreateJsonPost("/api/auth/login", payload))
+        {
+            yield return request.SendWebRequest();
+            AuthResponse response = ParseAuthResponse(request.downloadHandler == null ? string.Empty : request.downloadHandler.text);
+            authenticationWaiting = false;
+            SetAuthenticationInteractable(true);
+
+            if (!IsSuccessful(request) || response == null || string.IsNullOrWhiteSpace(response.token))
+            {
+                authFeedbackPresenter?.ShowLoginError();
+                Debug.LogWarning("[AuthGate] 服务器登录失败，HTTP=" + request.responseCode + "，error=" + ExtractServerError(request), this);
+                yield break;
+            }
+
+            SaveServerSession(response);
+            if (IsSubscriptionActive(response.subscription))
+            {
+                Debug.Log("[AuthGate] 服务器登录成功且订阅有效。", this);
+                ShowMainMenu();
+            }
+            else
+            {
+                Debug.Log("[AuthGate] 服务器登录成功，但订阅无效。", this);
+                ShowSubscriptionExpired();
+            }
+        }
+    }
+
+    private UnityWebRequest CreateJsonPost(string path, AuthRequest payload)
+    {
+        string json = JsonUtility.ToJson(payload);
+        UnityWebRequest request = new UnityWebRequest(BuildApiUrl(path), UnityWebRequest.kHttpVerbPOST);
+        request.uploadHandler = new UploadHandlerRaw(System.Text.Encoding.UTF8.GetBytes(json));
+        request.downloadHandler = new DownloadHandlerBuffer();
+        request.SetRequestHeader("Content-Type", "application/json");
+        request.timeout = 20;
+        return request;
+    }
+
+    private void SaveServerSession(AuthResponse response)
+    {
+        string userId = response.user == null ? string.Empty : response.user.id;
+        string userName = response.user == null ? string.Empty : response.user.username;
+        bool subscriptionActive = IsSubscriptionActive(response.subscription);
+        ForwardStrikeAuthSessionStore.SaveSession(userId, userName, response.token, string.Empty, subscriptionActive);
+    }
+
+    private static bool IsSubscriptionActive(SubscriptionResponse subscription)
+    {
+        return subscription != null && subscription.isActive;
+    }
+
+    private static AuthResponse ParseAuthResponse(string json)
+    {
+        if (string.IsNullOrWhiteSpace(json)) return null;
+        try { return JsonUtility.FromJson<AuthResponse>(json); }
+        catch (Exception) { return null; }
+    }
+
+    private static bool IsSuccessful(UnityWebRequest request)
+    {
+        return request.result == UnityWebRequest.Result.Success && request.responseCode >= 200 && request.responseCode < 300;
+    }
+
+    private static string ExtractServerError(UnityWebRequest request)
+    {
+        string body = request.downloadHandler == null ? string.Empty : request.downloadHandler.text;
+        return string.IsNullOrWhiteSpace(body) ? request.error : body;
+    }
+
+    private void ShowRegistrationError(UnityWebRequest request, AuthResponse unusedResponse)
+    {
+        string body = request.downloadHandler == null ? string.Empty : request.downloadHandler.text;
+        if (body.IndexOf("password_must_be_at_least_8_characters", StringComparison.OrdinalIgnoreCase) >= 0 ||
+            body.IndexOf("invalid_password", StringComparison.OrdinalIgnoreCase) >= 0)
+        {
+            authFeedbackPresenter?.ShowSetPasswordFailed();
+        }
+        else
+        {
+            authFeedbackPresenter?.ShowSignUpFailed();
+        }
+        Debug.LogWarning("[AuthGate] 服务器注册失败，HTTP=" + request.responseCode + "，error=" + ExtractServerError(request), this);
+    }
+
+    private string BuildApiUrl(string path)
+    {
+        return (apiBaseUrl ?? string.Empty).TrimEnd('/') + "/" + (path ?? string.Empty).TrimStart('/');
     }
 
     private void BeginSubscriptionFlow()
@@ -414,20 +603,16 @@ public sealed class ForwardStrikeMenuAuthGate : MonoBehaviour
         subscriptionFlowCoroutine = null;
         SetSubscriptionWaiting(false, string.Empty);
         ShowLogin();
-        SetStatusMessage("订阅确认超时，请登录后重试。");
+        authFeedbackPresenter?.ShowSubscriptionError();
         Debug.LogWarning("[AuthGate] 订阅确认在限定时间内未返回成功，已切换到登录界面。", this);
     }
 
     private IEnumerator QuerySubscriptionStatus(Action<bool> completed)
     {
-        if (string.IsNullOrWhiteSpace(subscriptionStatusUrl))
-        {
-            Debug.LogWarning("[AuthGate] Server 模式未配置 subscriptionStatusUrl。", this);
-            completed?.Invoke(false);
-            yield break;
-        }
-
-        using (UnityWebRequest request = UnityWebRequest.Get(subscriptionStatusUrl.Trim()))
+        string url = string.IsNullOrWhiteSpace(subscriptionStatusUrl)
+            ? BuildApiUrl("/api/subscription/status")
+            : subscriptionStatusUrl.Trim();
+        using (UnityWebRequest request = UnityWebRequest.Get(url))
         {
             request.timeout = Mathf.Max(1, Mathf.CeilToInt(subscriptionCheckIntervalSeconds));
             if (!string.IsNullOrWhiteSpace(ForwardStrikeAuthSessionStore.AccessToken))
@@ -448,7 +633,7 @@ public sealed class ForwardStrikeMenuAuthGate : MonoBehaviour
             {
                 Debug.LogWarning("[AuthGate] 订阅状态响应解析失败：" + exception.Message, this);
             }
-            completed?.Invoke(response != null && response.success && response.subscriptionActive);
+            completed?.Invoke(response != null && response.isActive);
         }
     }
 
@@ -476,43 +661,29 @@ public sealed class ForwardStrikeMenuAuthGate : MonoBehaviour
         }
         if (registerAndSubscribeButton != null) registerAndSubscribeButton.interactable = !waiting;
         if (openLoginButton != null) openLoginButton.interactable = !waiting;
+        if (loginButton != null) loginButton.interactable = !waiting;
+        if (loginSubscriptionButton != null) loginSubscriptionButton.interactable = !waiting;
         if (registrationPhoneInput != null) registrationPhoneInput.interactable = !waiting;
         if (registrationEmailInput != null) registrationEmailInput.interactable = !waiting;
         if (registrationPasswordInput != null) registrationPasswordInput.interactable = !waiting;
     }
 
-    private void SetStatusMessage(string message)
+    private void SetAuthenticationInteractable(bool interactable)
     {
-        if (statusText == null)
-        {
-            GameObject host = signInList != null ? signInList : signUpList;
-            if (host != null)
-            {
-                GameObject messageObject = new GameObject("AuthStatusMessage");
-                messageObject.transform.SetParent(host.transform, false);
-                RectTransform rect = messageObject.AddComponent<RectTransform>();
-                rect.anchorMin = new Vector2(0.5f, 0f);
-                rect.anchorMax = new Vector2(0.5f, 0f);
-                rect.pivot = new Vector2(0.5f, 0.5f);
-                rect.anchoredPosition = new Vector2(0f, 80f);
-                rect.sizeDelta = new Vector2(800f, 70f);
-                statusText = messageObject.AddComponent<TextMeshProUGUI>();
-                statusText.alignment = TextAlignmentOptions.Center;
-                statusText.fontSize = 28f;
-                statusText.color = new Color(0.85f, 0.2f, 0.2f, 1f);
-                statusText.raycastTarget = false;
-            }
-        }
-        if (statusText != null)
-        {
-            statusText.text = message ?? string.Empty;
-            statusText.gameObject.SetActive(!string.IsNullOrWhiteSpace(message));
-        }
+        if (registerAndSubscribeButton != null) registerAndSubscribeButton.interactable = interactable;
+        if (loginButton != null) loginButton.interactable = interactable;
+        if (openLoginButton != null) openLoginButton.interactable = interactable;
+        if (openRegisterButton != null) openRegisterButton.interactable = interactable;
+        if (registrationPhoneInput != null) registrationPhoneInput.interactable = interactable;
+        if (registrationEmailInput != null) registrationEmailInput.interactable = interactable;
+        if (registrationPasswordInput != null) registrationPasswordInput.interactable = interactable;
+        if (loginAccountInput != null) loginAccountInput.interactable = interactable;
+        if (loginPasswordInput != null) loginPasswordInput.interactable = interactable;
     }
 
     private void OnDestroy()
     {
         if (subscriptionFlowCoroutine != null) StopCoroutine(subscriptionFlowCoroutine);
-        if (statusText != null) statusText = null;
+        if (authenticationCoroutine != null) StopCoroutine(authenticationCoroutine);
     }
 }

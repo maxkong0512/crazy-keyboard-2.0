@@ -24,6 +24,7 @@ public sealed class MenuArticleCollectionDefinition
     public int difficulty = 1;
     public List<string> tags = new List<string>();
     public List<string> articleIds = new List<string>();
+    public int practiceCount = 8;
     public MenuArticleCollectionSource source;
     public bool isEmpty;
 
@@ -41,6 +42,7 @@ public sealed class MenuArticleCollectionDefinition
             difficulty = difficulty,
             tags = tags == null ? new List<string>() : new List<string>(tags),
             articleIds = articleIds == null ? new List<string>() : new List<string>(articleIds),
+            practiceCount = practiceCount,
             source = source,
             isEmpty = isEmpty
         };

@@ -149,6 +149,7 @@ public sealed class ForwardStrikeFighterController : MonoBehaviour
     /// <summary>
     /// 当前 Fighter 的独立 SpawnPoint 的世界 Y。未配置时回退到自身位置。
     /// </summary>
+    public Transform ConfiguredSpawnPoint => spawnPoint;
     public float SpawnPointWorldY => spawnPoint != null ? spawnPoint.position.y : transform.position.y;
 
     /// <summary>

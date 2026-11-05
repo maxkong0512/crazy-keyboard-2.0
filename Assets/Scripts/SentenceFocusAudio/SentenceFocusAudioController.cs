@@ -233,7 +233,7 @@ public sealed class SentenceFocusAudioController : MonoBehaviour
 
     private IEnumerator LoadCatalog()
     {
-        string url = BuildContentUrl(_articleId + "/audio-catalog.json");
+        string url = BuildContentUrl("audio/catalog");
         yield return GetJson(url, json =>
         {
             _catalog = string.IsNullOrEmpty(json) ? null : JsonUtility.FromJson<SentenceFocusAudioCatalog>(json);
@@ -264,7 +264,7 @@ public sealed class SentenceFocusAudioController : MonoBehaviour
         }
         string manifestPath = string.IsNullOrEmpty(voice.manifestUrl)
             ? voiceId + "/manifest.json" : voice.manifestUrl;
-        string url = BuildContentUrl(_articleId + "/" + manifestPath);
+        string url = BuildContentUrl("audio/" + voiceId + "/manifest");
         yield return GetJson(url, json =>
         {
             _manifest = string.IsNullOrEmpty(json) ? null : JsonUtility.FromJson<SentenceFocusAudioManifest>(json);
@@ -293,7 +293,7 @@ public sealed class SentenceFocusAudioController : MonoBehaviour
         }
 
         string cachePath = GetCachePath(entry.audioFile);
-        string url = BuildContentUrl(_articleId + "/" + selectedVoiceId + "/" + entry.audioFile);
+        string url = BuildContentUrl("audio/" + selectedVoiceId + "/" + entry.audioFile);
         AudioType audioType = GetAudioType(_manifest.audioFormat);
         AudioClip clip = null;
         if (File.Exists(cachePath))
@@ -315,7 +315,14 @@ public sealed class SentenceFocusAudioController : MonoBehaviour
     {
         using (UnityWebRequest request = UnityWebRequest.Get(url))
         {
+            ApplyAuthorization(request);
             yield return request.SendWebRequest();
+            if (IsSubscriptionRejected(request))
+            {
+                ForwardStrikeAuthSessionStore.HandleSubscriptionRejected("朗读音频目录");
+                completed(null);
+                yield break;
+            }
             if (request.result != UnityWebRequest.Result.Success)
             {
                 Debug.LogWarning("SentenceFocusAudioController：请求失败 " + url + " error=" + request.error, this);
@@ -333,7 +340,13 @@ public sealed class SentenceFocusAudioController : MonoBehaviour
         completed(null);
         using (UnityWebRequest request = UnityWebRequestMultimedia.GetAudioClip(url, audioType))
         {
+            ApplyAuthorization(request);
             yield return request.SendWebRequest();
+            if (IsSubscriptionRejected(request))
+            {
+                ForwardStrikeAuthSessionStore.HandleSubscriptionRejected("朗读单句音频");
+                yield break;
+            }
             if (request.result != UnityWebRequest.Result.Success)
             {
                 Debug.LogWarning("SentenceFocusAudioController：音频下载失败 " + url + " error=" + request.error, this);
@@ -416,12 +429,17 @@ public sealed class SentenceFocusAudioController : MonoBehaviour
     {
         if (audioSourceMode == SentenceFocusAudioSourceMode.Server)
         {
-            return JoinUrl(audioBaseUrl, relative);
+            return JoinUrl(audioBaseUrl, _articleId + "/" + relative);
         }
 
+        string localRelative = relative;
+        if (string.Equals(relative, "audio/catalog", StringComparison.OrdinalIgnoreCase))
+            localRelative = _articleId + "/audio-catalog.json";
+        else if (relative.StartsWith("audio/", StringComparison.OrdinalIgnoreCase))
+            localRelative = _articleId + "/" + relative.Substring("audio/".Length);
         string root = Application.streamingAssetsPath.TrimEnd('/', '\\') + "/" +
             localAudioRoot.Trim('/', '\\');
-        string path = JoinUrl(root, relative);
+        string path = JoinUrl(root, localRelative);
         if (path.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
             path.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ||
             path.StartsWith("jar:", StringComparison.OrdinalIgnoreCase) ||
@@ -430,6 +448,20 @@ public sealed class SentenceFocusAudioController : MonoBehaviour
             return path;
         }
         return "file://" + path;
+    }
+
+    private static void ApplyAuthorization(UnityWebRequest request)
+    {
+        string token = ForwardStrikeAuthSessionStore.AccessToken;
+        if (request != null && !string.IsNullOrWhiteSpace(token))
+            request.SetRequestHeader("Authorization", "Bearer " + token);
+    }
+
+    private static bool IsSubscriptionRejected(UnityWebRequest request)
+    {
+        return request != null && request.responseCode == 403 &&
+            !string.IsNullOrWhiteSpace(request.downloadHandler?.text) &&
+            request.downloadHandler.text.IndexOf("subscription_required", StringComparison.OrdinalIgnoreCase) >= 0;
     }
 
     private static AudioType GetAudioType(string format)

@@ -21,6 +21,7 @@ public sealed class ForwardStrikeSessionApplier : MonoBehaviour
     [SerializeField] private Button retryButton;
     [SerializeField] private Button returnToMenuButton;
     [SerializeField] private string returnMenuSceneName = "Menu";
+    [SerializeField] private string remoteApiBaseUrl = "https://api.crazykeyboard.cn";
     private bool applied;
     private Coroutine prepareCoroutine;
     private int prepareRequestVersion;
@@ -98,6 +99,12 @@ public sealed class ForwardStrikeSessionApplier : MonoBehaviour
 
         ForwardStrikeRemoteCatalogService catalogService = FindFirstObjectByType<ForwardStrikeRemoteCatalogService>();
         if (catalogService == null) catalogService = new GameObject("ForwardStrikeRemoteCatalogService").AddComponent<ForwardStrikeRemoteCatalogService>();
+        catalogService.ConfigureRemoteServer(remoteApiBaseUrl);
+        catalogService.SetAuthorizationToken(ForwardStrikeAuthSessionStore.AccessToken);
+        if (FindFirstObjectByType<ForwardStrikeRollingCacheManager>() == null)
+        {
+            new GameObject("ForwardStrikeRollingCacheManager").AddComponent<ForwardStrikeRollingCacheManager>();
+        }
         ForwardStrikeArticleCache cache = ForwardStrikeArticleCache.Instance;
         if (cache == null) cache = new GameObject("ForwardStrikeArticleCache").AddComponent<ForwardStrikeArticleCache>();
 
@@ -120,7 +127,13 @@ public sealed class ForwardStrikeSessionApplier : MonoBehaviour
             FailPreparation("文章内容加载失败，请重试。", articleError);
             yield break;
         }
-        if (articleQueueController != null) articleQueueController.LoadRuntimeArticles(articles, session.currentArticleIndex);
+        if (articleQueueController != null)
+        {
+            List<int> practiceCounts = new List<int>();
+            if (session.selectedArticles != null)
+                for (int i = 0; i < session.selectedArticles.Count; i++) practiceCounts.Add(session.selectedArticles[i] == null ? 8 : session.selectedArticles[i].practiceCount);
+            articleQueueController.LoadRuntimeArticles(articles, session.currentArticleIndex, practiceCounts);
+        }
         ApplyNonArticleSettings(session);
         FinishPreparation(requestVersion);
     }
@@ -222,7 +235,8 @@ public sealed class ForwardStrikeSessionApplier : MonoBehaviour
         if (fighterGroupController != null)
         {
             fighterGroupController.SetAttackSoundEnabled(session.attackSoundEnabled);
-            if (!string.IsNullOrWhiteSpace(session.fighterId)) fighterGroupController.SelectFighterById(session.fighterId);
+            string fighterId = ResolveFighterId(session.fighterId);
+            if (!string.IsNullOrWhiteSpace(fighterId)) fighterGroupController.SelectFighterById(fighterId);
         }
         if (backgroundController != null && !string.IsNullOrWhiteSpace(session.backgroundId)) backgroundController.ApplyBackgroundById(session.backgroundId);
     }
@@ -235,9 +249,22 @@ public sealed class ForwardStrikeSessionApplier : MonoBehaviour
         if (fighterGroupController != null)
         {
             fighterGroupController.SetAttackSoundEnabled(profile.attackSoundEnabled);
-            if (!string.IsNullOrWhiteSpace(profile.lastFighterId)) fighterGroupController.SelectFighterById(profile.lastFighterId);
+            string fighterId = ResolveFighterId(profile.lastFighterId);
+            if (!string.IsNullOrWhiteSpace(fighterId)) fighterGroupController.SelectFighterById(fighterId);
         }
         if (backgroundController != null && !string.IsNullOrWhiteSpace(profile.lastBackgroundId)) backgroundController.ApplyBackgroundById(profile.lastBackgroundId);
+    }
+
+    private string ResolveFighterId(string requestedFighterId)
+    {
+        if (!string.IsNullOrWhiteSpace(requestedFighterId)) return requestedFighterId.Trim();
+        ForwardStrikeUserProfile profile = ForwardStrikeUserProfileStore.Instance == null
+            ? null : ForwardStrikeUserProfileStore.Instance.CurrentProfile;
+        if (profile != null && !string.IsNullOrWhiteSpace(profile.lastFighterId))
+            return profile.lastFighterId.Trim();
+        return fighterGroupController == null
+            ? ForwardStrikeFighterGroupController.BuiltInDefaultFighterId
+            : fighterGroupController.DefaultFighterId;
     }
 
     private void FindMissingReferences()

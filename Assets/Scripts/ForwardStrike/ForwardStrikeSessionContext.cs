@@ -3,11 +3,23 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [Serializable]
+public sealed class ForwardStrikeSelectedArticleEntry
+{
+    public string entryId = string.Empty;
+    public string articleId = string.Empty;
+    public int practiceCount = 8;
+    public string sourceType = string.Empty;
+    public string sourceCollectionId = string.Empty;
+    public string sourceCollectionTitle = string.Empty;
+}
+
+[Serializable]
 public sealed class ForwardStrikeSessionConfig
 {
     public string userId = string.Empty;
     public string collectionId = string.Empty;
     public List<string> articleIds = new List<string>();
+    public List<ForwardStrikeSelectedArticleEntry> selectedArticles = new List<ForwardStrikeSelectedArticleEntry>();
     public int currentArticleIndex;
     public string backgroundId = string.Empty;
     public string fighterId = string.Empty;
@@ -75,6 +87,24 @@ public sealed class ForwardStrikeSessionContext : MonoBehaviour
         copy.userId = source.userId ?? string.Empty;
         copy.collectionId = source.collectionId ?? string.Empty;
         copy.articleIds = source.articleIds == null ? new List<string>() : new List<string>(source.articleIds);
+        copy.selectedArticles = new List<ForwardStrikeSelectedArticleEntry>();
+        if (source.selectedArticles != null)
+        {
+            for (int i = 0; i < source.selectedArticles.Count; i++)
+            {
+                ForwardStrikeSelectedArticleEntry entry = source.selectedArticles[i];
+                if (entry == null) continue;
+                copy.selectedArticles.Add(new ForwardStrikeSelectedArticleEntry
+                {
+                    entryId = entry.entryId ?? string.Empty,
+                    articleId = entry.articleId ?? string.Empty,
+                    practiceCount = Mathf.Clamp(entry.practiceCount <= 0 ? 8 : entry.practiceCount, 1, 24),
+                    sourceType = entry.sourceType ?? string.Empty,
+                    sourceCollectionId = entry.sourceCollectionId ?? string.Empty,
+                    sourceCollectionTitle = entry.sourceCollectionTitle ?? string.Empty
+                });
+            }
+        }
         copy.currentArticleIndex = Mathf.Max(0, source.currentArticleIndex);
         copy.backgroundId = source.backgroundId ?? string.Empty;
         copy.fighterId = source.fighterId ?? string.Empty;

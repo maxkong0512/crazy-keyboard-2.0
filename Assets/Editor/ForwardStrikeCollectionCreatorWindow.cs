@@ -23,6 +23,7 @@ public sealed class ForwardStrikeCollectionCreatorWindow : EditorWindow
     private int sortOrder;
     private int menuTypeIndex;
     private int menuSlot;
+    private int practiceCount = 8;
     private readonly string[] menuTypes = { "recommended", "fixed", "serverFeatured" };
     private Vector2 scrollPosition;
     private ForwardStrikeRemoteCatalogDocument catalog;
@@ -72,6 +73,7 @@ public sealed class ForwardStrikeCollectionCreatorWindow : EditorWindow
         sortOrder = EditorGUILayout.IntField("推荐排序", sortOrder);
         menuTypeIndex = EditorGUILayout.Popup("菜单展示类型", menuTypeIndex, menuTypes);
         menuSlot = EditorGUILayout.IntField(new GUIContent("菜单槽位", "Album1 可使用 serverFeatured 或槽位 1"), menuSlot);
+        practiceCount = EditorGUILayout.IntSlider(new GUIContent("每篇文章练习次数", "未设置时客户端使用 8 次"), practiceCount, 1, 24);
 
         EditorGUILayout.Space(8f);
         EditorGUILayout.LabelField("选择文章", EditorStyles.boldLabel);
@@ -161,6 +163,7 @@ public sealed class ForwardStrikeCollectionCreatorWindow : EditorWindow
         asset.sortOrder = sortOrder;
         asset.menuDisplayType = menuTypes[Mathf.Clamp(menuTypeIndex, 0, menuTypes.Length - 1)];
         asset.menuSlot = menuSlot;
+        asset.practiceCount = Mathf.Clamp(practiceCount, 1, 24);
         asset.articleIds = articleIds;
         EditorUtility.SetDirty(asset);
         AssetDatabase.SaveAssets();
@@ -247,6 +250,7 @@ public sealed class ForwardStrikeCollectionCreatorWindow : EditorWindow
             sortOrder = asset.sortOrder,
             menuDisplayType = string.IsNullOrWhiteSpace(asset.menuDisplayType) ? "recommended" : asset.menuDisplayType,
             menuSlot = asset.menuSlot,
+            practiceCount = Mathf.Clamp(asset.practiceCount <= 0 ? 8 : asset.practiceCount, 1, 24),
             contentVersion = 1,
             articleIds = asset.articleIds == null ? new string[0] : asset.articleIds.ToArray()
         };
@@ -268,6 +272,7 @@ public sealed class ForwardStrikeCollectionCreatorWindow : EditorWindow
             menuDisplayType = detail.menuDisplayType,
             menuSlot = detail.menuSlot,
             contentVersion = detail.contentVersion,
+            practiceCount = detail.practiceCount <= 0 ? 8 : detail.practiceCount,
             collectionUrl = detail.collectionUrl,
             articleIds = new string[0]
         };
@@ -324,7 +329,7 @@ public sealed class ForwardStrikeCollectionCreatorWindow : EditorWindow
         ArticleCollectionAsset asset = AssetDatabase.LoadAssetAtPath<ArticleCollectionAsset>(path);
         if (asset == null) return;
         title = asset.title; description = asset.description; coverSprite = asset.coverSprite; category = asset.category;
-        tagsText = asset.tags == null ? string.Empty : string.Join(",", asset.tags); difficulty = asset.difficulty; showInMenu = asset.showInMenu; sortOrder = asset.sortOrder; menuSlot = asset.menuSlot;
+        tagsText = asset.tags == null ? string.Empty : string.Join(",", asset.tags); difficulty = asset.difficulty; showInMenu = asset.showInMenu; sortOrder = asset.sortOrder; menuSlot = asset.menuSlot; practiceCount = asset.practiceCount <= 0 ? 8 : asset.practiceCount;
         menuTypeIndex = Array.IndexOf(menuTypes, asset.menuDisplayType); if (menuTypeIndex < 0) menuTypeIndex = 0;
         selectedArticles = new bool[catalog.articles.Length];
         for (int i = 0; i < catalog.articles.Length; i++) if (catalog.articles[i] != null && ContainsArticleId(asset.articleIds, catalog.articles[i].articleId)) selectedArticles[i] = true;
@@ -333,7 +338,7 @@ public sealed class ForwardStrikeCollectionCreatorWindow : EditorWindow
 
     private void ClearForm()
     {
-        collectionId = string.Empty; title = string.Empty; description = string.Empty; category = string.Empty; tagsText = string.Empty; coverSprite = null; difficulty = 1; showInMenu = true; sortOrder = 0; menuTypeIndex = 0; menuSlot = 0;
+        collectionId = string.Empty; title = string.Empty; description = string.Empty; category = string.Empty; tagsText = string.Empty; coverSprite = null; difficulty = 1; showInMenu = true; sortOrder = 0; menuTypeIndex = 0; menuSlot = 0; practiceCount = 8;
         selectedArticles = new bool[catalog == null || catalog.articles == null ? 0 : catalog.articles.Length];
         SetStatus("表单已清空。", MessageType.Info);
     }

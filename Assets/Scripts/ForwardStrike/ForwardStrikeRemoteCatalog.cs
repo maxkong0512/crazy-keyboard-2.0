@@ -31,6 +31,7 @@ public sealed class ForwardStrikeRemoteCollectionMetadata
     public string menuDisplayType = string.Empty;
     public int menuSlot;
     public int contentVersion = 1;
+    public int practiceCount = 8;
     public string collectionUrl;
     public string[] articleIds = new string[0];
 }

@@ -78,7 +78,16 @@ public sealed class ForwardStrikeArticleCache : MonoBehaviour
         }
         using (UnityWebRequest request = UnityWebRequest.Get(url))
         {
+            string token = ForwardStrikeAuthSessionStore.AccessToken;
+            if (!string.IsNullOrWhiteSpace(token)) request.SetRequestHeader("Authorization", "Bearer " + token);
             yield return request.SendWebRequest();
+            if (request.responseCode == 403 && request.downloadHandler != null &&
+                request.downloadHandler.text.IndexOf("subscription_required", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                ForwardStrikeAuthSessionStore.HandleSubscriptionRejected("文章正文");
+                completed(string.Empty);
+                yield break;
+            }
             if (request.result != UnityWebRequest.Result.Success)
             {
                 completed(string.Empty);

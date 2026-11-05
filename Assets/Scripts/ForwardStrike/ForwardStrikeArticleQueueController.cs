@@ -9,6 +9,7 @@ public sealed class ForwardStrikeArticlePlaylist
     public string playlistId;
     public string displayName;
     public List<SentenceFocusArticleData> articles = new List<SentenceFocusArticleData>();
+    public List<int> practiceCounts = new List<int>();
 }
 
 /// <summary>
@@ -48,6 +49,16 @@ public sealed class ForwardStrikeArticleQueueController : MonoBehaviour
         {
             EnsureInitialized();
             return GetArticle(currentPlaylistIndex, currentArticleIndex);
+        }
+    }
+    public int CurrentPracticeCount
+    {
+        get
+        {
+            EnsureInitialized();
+            ForwardStrikeArticlePlaylist playlist = GetPlaylist(currentPlaylistIndex);
+            if (playlist == null || playlist.practiceCounts == null || currentArticleIndex < 0 || currentArticleIndex >= playlist.practiceCounts.Count) return 8;
+            return Mathf.Clamp(playlist.practiceCounts[currentArticleIndex] <= 0 ? 8 : playlist.practiceCounts[currentArticleIndex], 1, 24);
         }
     }
     public string CurrentPlaylistId
@@ -107,7 +118,8 @@ public sealed class ForwardStrikeArticleQueueController : MonoBehaviour
             {
                 playlistId = "session",
                 displayName = "当前会话",
-                articles = matches
+                articles = matches,
+                practiceCounts = BuildPracticeCounts(matches.Count, null)
             }
         };
         initialized = false;
@@ -120,6 +132,11 @@ public sealed class ForwardStrikeArticleQueueController : MonoBehaviour
 
     public bool LoadRuntimeArticles(IReadOnlyList<SentenceFocusArticleData> articles, int selectedIndex)
     {
+        return LoadRuntimeArticles(articles, selectedIndex, null);
+    }
+
+    public bool LoadRuntimeArticles(IReadOnlyList<SentenceFocusArticleData> articles, int selectedIndex, IReadOnlyList<int> practiceCounts)
+    {
         if (articles == null || articles.Count == 0) return false;
         List<SentenceFocusArticleData> matches = new List<SentenceFocusArticleData>();
         for (int i = 0; i < articles.Count; i++)
@@ -131,7 +148,8 @@ public sealed class ForwardStrikeArticleQueueController : MonoBehaviour
             {
                 playlistId = "session",
                 displayName = "当前会话",
-                articles = matches
+                articles = matches,
+                practiceCounts = BuildPracticeCounts(matches.Count, practiceCounts)
             }
         };
         initialized = false;
@@ -140,6 +158,17 @@ public sealed class ForwardStrikeArticleQueueController : MonoBehaviour
         initialized = true;
         NotifyPlaylistChanged();
         return LoadCurrentArticle();
+    }
+
+    private static List<int> BuildPracticeCounts(int count, IReadOnlyList<int> values)
+    {
+        List<int> result = new List<int>(count);
+        for (int i = 0; i < count; i++)
+        {
+            int value = values != null && i < values.Count ? values[i] : 8;
+            result.Add(Mathf.Clamp(value <= 0 ? 8 : value, 1, 24));
+        }
+        return result;
     }
 
     public bool SelectPlaylist(int playlistIndex)
@@ -252,7 +281,48 @@ public sealed class ForwardStrikeArticleQueueController : MonoBehaviour
             ? runtimeCoordinator.LoadArticle(article)
             : articleLoader != null && articleLoader.LoadArticle(article);
         if (ArticleSelected != null) ArticleSelected(article);
+        RefreshRollingCacheWindow();
         return loaded;
+    }
+
+    private void RefreshRollingCacheWindow()
+    {
+        ForwardStrikeRollingCacheManager cacheManager = FindFirstObjectByType<ForwardStrikeRollingCacheManager>();
+        if (cacheManager == null || !HasArticles(currentPlaylistIndex))
+        {
+            return;
+        }
+
+        List<SentenceFocusArticleData> articles = ActivePlaylists[currentPlaylistIndex].articles;
+        HashSet<string> window = new HashSet<string>(StringComparer.Ordinal);
+        AddArticleIdToWindow(window, GetArticle(currentPlaylistIndex, currentArticleIndex));
+
+        int previousIndex = GetAdjacentArticleIndex(currentArticleIndex, -1, articles.Count);
+        int nextIndex = GetAdjacentArticleIndex(currentArticleIndex, 1, articles.Count);
+        if (previousIndex >= 0) AddArticleIdToWindow(window, articles[previousIndex]);
+        if (nextIndex >= 0) AddArticleIdToWindow(window, articles[nextIndex]);
+
+        cacheManager.SetWindow(window);
+    }
+
+    private int GetAdjacentArticleIndex(int index, int offset, int count)
+    {
+        if (count <= 1) return -1;
+        int target = index + offset;
+        if (target < 0 || target >= count)
+        {
+            if (!wrapManualNavigation) return -1;
+            target = (target % count + count) % count;
+        }
+        return target;
+    }
+
+    private static void AddArticleIdToWindow(HashSet<string> window, SentenceFocusArticleData article)
+    {
+        if (article != null && !string.IsNullOrWhiteSpace(article.ArticleId))
+        {
+            window.Add(article.ArticleId);
+        }
     }
 
     private SentenceFocusArticleData FindConfiguredArticle(string articleId)

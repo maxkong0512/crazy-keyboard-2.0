@@ -3,9 +3,8 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
-/// ControlPanel 按钮的鼠标悬停选择桥接器。
-/// 鼠标进入按钮时同步 EventSystem 当前选中对象；鼠标离开时不清除选中状态，
-/// 因此最后一个按钮会继续显示 Selected Color。
+/// ControlPanel 原有 Button 的鼠标悬停选择桥接器。
+/// UISwitcher 只是 Button 的视觉子对象，不参与菜单导航。
 /// </summary>
 [RequireComponent(typeof(Button))]
 public sealed class ForwardStrikeMenuButtonPointerSelection : MonoBehaviour, IPointerEnterHandler

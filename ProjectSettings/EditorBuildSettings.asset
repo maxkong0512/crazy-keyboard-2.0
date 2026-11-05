@@ -15,5 +15,6 @@ EditorBuildSettings:
     path: Assets/PlayScene.unity
     guid: ea5998732035e4c1fab0c15c954ecf64
   m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: 2c8612e7af10649a083d8d92737a5323, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

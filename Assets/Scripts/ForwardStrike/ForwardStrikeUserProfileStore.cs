@@ -25,6 +25,7 @@ public sealed class ForwardStrikeUserProfile
     public string lastCollectionId = string.Empty;
     public string lastCollectionTitle = string.Empty;
     public List<string> lastCollectionArticleIds = new List<string>();
+    public List<ForwardStrikeSelectedArticleEntry> lastSelectedArticles = new List<ForwardStrikeSelectedArticleEntry>();
     public string lastBackgroundId = string.Empty;
     public string lastFighterId = string.Empty;
     public bool narrationEnabled = true;
@@ -116,6 +117,14 @@ public sealed class ForwardStrikeUserProfileStore : MonoBehaviour
         Save();
     }
 
+    public void SetLastFighterId(string fighterId)
+    {
+        EnsureLoaded();
+        if (string.IsNullOrWhiteSpace(fighterId)) return;
+        currentProfile.lastFighterId = fighterId.Trim();
+        Save();
+    }
+
     public void SetLastArticleCollection(string collectionId, string collectionTitle, IList<string> articleIds)
     {
         EnsureLoaded();
@@ -124,6 +133,32 @@ public sealed class ForwardStrikeUserProfileStore : MonoBehaviour
         currentProfile.lastCollectionArticleIds = articleIds == null
             ? new List<string>()
             : new List<string>(articleIds);
+        Save();
+    }
+
+    public void SetLastSelectedArticles(string collectionId, string collectionTitle, IList<ForwardStrikeSelectedArticleEntry> entries)
+    {
+        EnsureLoaded();
+        currentProfile.lastCollectionId = collectionId ?? string.Empty;
+        currentProfile.lastCollectionTitle = collectionTitle ?? string.Empty;
+        currentProfile.lastSelectedArticles = new List<ForwardStrikeSelectedArticleEntry>();
+        if (entries != null)
+            for (int i = 0; i < entries.Count; i++)
+            {
+                ForwardStrikeSelectedArticleEntry entry = entries[i];
+                if (entry == null || string.IsNullOrWhiteSpace(entry.articleId)) continue;
+                currentProfile.lastSelectedArticles.Add(new ForwardStrikeSelectedArticleEntry
+                {
+                    entryId = string.IsNullOrWhiteSpace(entry.entryId) ? Guid.NewGuid().ToString("N") : entry.entryId,
+                    articleId = entry.articleId,
+                    practiceCount = Mathf.Clamp(entry.practiceCount <= 0 ? 8 : entry.practiceCount, 1, 24),
+                    sourceType = entry.sourceType ?? string.Empty,
+                    sourceCollectionId = entry.sourceCollectionId ?? string.Empty,
+                    sourceCollectionTitle = entry.sourceCollectionTitle ?? string.Empty
+                });
+            }
+        currentProfile.lastCollectionArticleIds = new List<string>();
+        for (int i = 0; i < currentProfile.lastSelectedArticles.Count; i++) currentProfile.lastCollectionArticleIds.Add(currentProfile.lastSelectedArticles[i].articleId);
         Save();
     }
 

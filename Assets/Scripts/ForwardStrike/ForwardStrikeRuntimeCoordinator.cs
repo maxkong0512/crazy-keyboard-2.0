@@ -245,6 +245,13 @@ public sealed class ForwardStrikeRuntimeCoordinator : MonoBehaviour
         }
         ForwardStrikeUserProfileStore profileStore = FindFirstObjectByType<ForwardStrikeUserProfileStore>();
         if (profileStore != null) profileStore.RecordTypedCharacters(articleData == null ? string.Empty : articleData.ArticleId, acceptedCharacterCount);
+        if (acceptedCharacterCount > 0)
+        {
+            ForwardStrikeUserStatisticsService.Instance.UploadEvent(
+                articleData == null ? string.Empty : articleData.ArticleId,
+                acceptedCharacterCount,
+                false);
+        }
         bool hasFailure = false;
         for (int i = 0; i < result.characterResults.Count; i++)
         {
@@ -291,6 +298,10 @@ public sealed class ForwardStrikeRuntimeCoordinator : MonoBehaviour
             {
                 articleCompletionRecorded = true;
                 if (profileStore != null && articleData != null) profileStore.RecordArticleCompleted(articleData.ArticleId);
+                ForwardStrikeUserStatisticsService.Instance.UploadEvent(
+                    articleData == null ? string.Empty : articleData.ArticleId,
+                    0,
+                    true);
             }
             finalSentenceAudioCompleted = audioController == null ||
                 !audioController.IsAudioEnabled ||
@@ -354,9 +365,9 @@ public sealed class ForwardStrikeRuntimeCoordinator : MonoBehaviour
     private void AdvanceAfterPracticeRepetition()
     {
         ForwardStrikeUserProfileStore profileStore = FindFirstObjectByType<ForwardStrikeUserProfileStore>();
-        int target = profileStore == null
-            ? 1
-            : Mathf.Clamp(profileStore.CurrentProfile.practiceRepetitionsPerArticle, 1, 24);
+        int target = articleQueueController != null
+            ? articleQueueController.CurrentPracticeCount
+            : (profileStore == null ? 8 : Mathf.Clamp(profileStore.CurrentProfile.practiceRepetitionsPerArticle, 1, 24));
         completedPracticeRepetitions++;
         if (completedPracticeRepetitions < target)
         {

@@ -1,0 +1,147 @@
+openapi: 3.1.0
+info:
+  title: Crazy Keyboard ForwardStrike Remote Fighters API
+  version: 1.0.0
+  description: >-
+    Returns the authenticated user's Fighter catalog. The server is authoritative
+    for subscription entitlements; clients must not infer access from local state.
+servers:
+  - url: https://api.crazykeyboard.cn
+paths:
+  /api/v1/fighters/catalog:
+    get:
+      operationId: getForwardStrikeFighterCatalog
+      summary: Get the current user's visible Fighter catalog and entitlements
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Authorized catalog snapshot. Locked Fighters may be included with isEntitled=false.
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              description: Server should use private, no-store or a very short private max-age.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FighterCatalog'
+              example:
+                schemaVersion: 1
+                catalogRevision: 42
+                expiresAtUtc: '2026-11-04T08:30:00Z'
+                fighters:
+                  - fighterId: kiro
+                    displayName: Kiro
+                    contentVersion: 3
+                    minimumClientVersion: 1.0.0
+                    addressKey: fighter/kiro/v3
+                    requiresSubscription: true
+                    isEntitled: true
+                    sortOrder: 10
+                  - fighterId: novice
+                    displayName: Novice
+                    contentVersion: 1
+                    minimumClientVersion: 1.0.0
+                    addressKey: fighter/novice/v1
+                    requiresSubscription: false
+                    isEntitled: true
+                    sortOrder: 0
+        '401':
+          description: Missing or invalid access token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Subscription or account entitlement rejected.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: subscription_required
+                message: An active subscription is required.
+        '429':
+          description: Rate limit exceeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '5XX':
+          description: Server or upstream authorization failure.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    FighterCatalog:
+      type: object
+      required: [schemaVersion, catalogRevision, expiresAtUtc, fighters]
+      properties:
+        schemaVersion:
+          type: integer
+          const: 1
+        catalogRevision:
+          type: integer
+          minimum: 1
+          description: Monotonically increasing server catalog revision; increment for additions, removals, and emergency rollbacks.
+        expiresAtUtc:
+          type: string
+          format: date-time
+          description: UTC expiry of the entitlement snapshot. Recommended lifetime is 1–5 minutes.
+        fighters:
+          type: array
+          items:
+            $ref: '#/components/schemas/Fighter'
+    Fighter:
+      type: object
+      required:
+        - fighterId
+        - displayName
+        - contentVersion
+        - addressKey
+        - requiresSubscription
+        - isEntitled
+        - sortOrder
+      properties:
+        fighterId:
+          type: string
+          pattern: '^[A-Za-z0-9_-]{1,64}$'
+        displayName:
+          type: string
+          minLength: 1
+          maxLength: 80
+        contentVersion:
+          type: integer
+          minimum: 1
+          description: Monotonically increasing per Fighter; rollback content must still use a new version.
+        minimumClientVersion:
+          type: string
+          description: Optional System.Version-compatible value, e.g. 1.2.0.
+        addressKey:
+          type: string
+          minLength: 1
+          description: Exact Address key in the published remote catalog; key must end in /v{contentVersion}, for example fighter/kiro/v3.
+        requiresSubscription:
+          type: boolean
+        isEntitled:
+          type: boolean
+          description: Computed by the server for the authenticated user. False means the client must not load the Fighter.
+        sortOrder:
+          type: integer
+    Error:
+      type: object
+      required: [code]
+      properties:
+        code:
+          type: string
+          enum: [unauthorized, subscription_required, forbidden, rate_limited, internal_error]
+        message:
+          type: string
+          description: Safe user-facing summary; do not include tokens, stack traces, or internal entitlement data.

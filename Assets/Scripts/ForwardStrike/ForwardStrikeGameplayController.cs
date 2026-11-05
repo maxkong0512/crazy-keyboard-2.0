@@ -40,6 +40,8 @@ public sealed class ForwardStrikeGameplayController : MonoBehaviour
     private float timeScaleBeforePause = 1f;
     private CursorLockMode previousCursorLockMode;
     private bool previousCursorVisible;
+    private EventSystem eventSystem;
+    private bool previousSendNavigationEvents;
 
     public bool IsOpen => isOpen;
     public int SelectedButtonIndex => selectedButtonIndex;
@@ -55,6 +57,13 @@ public sealed class ForwardStrikeGameplayController : MonoBehaviour
         ConfigureMenuButtons();
         previousCursorLockMode = Cursor.lockState;
         previousCursorVisible = Cursor.visible;
+        eventSystem = EventSystem.current;
+        if (eventSystem != null)
+        {
+            // Enter 由本控制器统一提交，避免 InputSystemUIInputModule 与本控制器重复触发 OnClick。
+            previousSendNavigationEvents = eventSystem.sendNavigationEvents;
+            eventSystem.sendNavigationEvents = false;
+        }
     }
 
     private void Start()
@@ -119,7 +128,7 @@ public sealed class ForwardStrikeGameplayController : MonoBehaviour
             practiceCountController != null && practiceCountController.IsEditorOpen &&
             !practiceCountController.IsPointerInsideEditor(mouse.position.ReadValue()))
         {
-            practiceCountController.ConfirmAndCloseEditor();
+            ConfirmPracticeCountEditorAndRestoreSelection();
             return;
         }
 
@@ -142,7 +151,7 @@ public sealed class ForwardStrikeGameplayController : MonoBehaviour
             {
                 if (!fighterSwitching && practiceCountController != null && practiceCountController.IsEditorOpen)
                 {
-                    practiceCountController.ConfirmAndCloseEditor();
+                    ConfirmPracticeCountEditorAndRestoreSelection();
                     return;
                 }
                 if (fighterSwitching)
@@ -164,7 +173,7 @@ public sealed class ForwardStrikeGameplayController : MonoBehaviour
         {
             if (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame)
             {
-                practiceCountController.ConfirmAndCloseEditor();
+                ConfirmPracticeCountEditorAndRestoreSelection();
             }
             return;
         }
@@ -215,14 +224,34 @@ public sealed class ForwardStrikeGameplayController : MonoBehaviour
             return;
         }
 
-        // Enter 由 Unity EventSystem/InputSystemUIInputModule 统一提交当前选中的 Button。
-        // 此处不再手动调用 button.onClick，避免同一次 Enter 触发两次 OnClick。
         if (enterPressed)
         {
             Debug.Log(
-                $"[CK_ENTER] panel submit delegated to EventSystem selectedIndex={selectedButtonIndex}",
+                $"[CK_ENTER] panel submit activating selected button index={selectedButtonIndex}",
                 this);
+            ActivateSelectedButton();
         }
+    }
+
+    private void ConfirmPracticeCountEditorAndRestoreSelection()
+    {
+        if (practiceCountController == null || !practiceCountController.IsEditorOpen)
+        {
+            return;
+        }
+
+        practiceCountController.ConfirmAndCloseEditor();
+
+        // TMP_InputField 打开时会接管 EventSystem 选中对象；关闭后恢复原来的 ControlPanel 按钮。
+        if (isOpen && !fighterGroupControllerIsSwitching())
+        {
+            SelectButton(selectedButtonIndex);
+        }
+    }
+
+    private bool fighterGroupControllerIsSwitching()
+    {
+        return fighterGroupController != null && fighterGroupController.IsSwitching;
     }
 
     public void SetGameplayReady(bool ready)
@@ -460,6 +489,14 @@ public sealed class ForwardStrikeGameplayController : MonoBehaviour
 
         if (button.interactable)
         {
+            ForwardStrikeButtonPressFeedback feedback =
+                button.GetComponent<ForwardStrikeButtonPressFeedback>();
+            if (feedback == null)
+            {
+                feedback = button.gameObject.AddComponent<ForwardStrikeButtonPressFeedback>();
+            }
+            feedback.PlayPressedEffect();
+
             button.onClick.Invoke();
             Debug.Log($"[CK_ENTER] onClick invoked button={button.name}", button);
 
@@ -598,11 +635,23 @@ public sealed class ForwardStrikeGameplayController : MonoBehaviour
                 pointerSelection = button.gameObject.AddComponent<ForwardStrikeMenuButtonPointerSelection>();
             }
             pointerSelection.Initialize(this);
+
+            ForwardStrikeButtonPressFeedback feedback =
+                button.GetComponent<ForwardStrikeButtonPressFeedback>();
+            if (feedback == null)
+            {
+                feedback = button.gameObject.AddComponent<ForwardStrikeButtonPressFeedback>();
+            }
+            feedback.Initialize();
         }
     }
 
     private void OnDestroy()
     {
+        if (eventSystem != null)
+        {
+            eventSystem.sendNavigationEvents = previousSendNavigationEvents;
+        }
         if (hideMouse)
         {
             Cursor.lockState = previousCursorLockMode;

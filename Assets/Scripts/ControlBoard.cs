@@ -29,6 +29,10 @@ public sealed class ControlBoard : MonoBehaviour
     private bool soundEnabled = true;
     private int difficultyIndex;
 
+    public bool IsPinyinEnabled => pinyinHintController != null && pinyinHintController.IsPinyinVisible;
+    public bool IsNarrationEnabled => audioController != null && audioController.IsAudioEnabled;
+    public bool IsAttackSoundEnabled => soundEnabled;
+
     private static readonly JudgeDifficulty[] Difficulties =
     {
         JudgeDifficulty.Easy,
@@ -101,11 +105,16 @@ public sealed class ControlBoard : MonoBehaviour
 
     public void TogglePinyin()
     {
-        bool before = pinyinHintController != null && pinyinHintController.IsPinyinVisible;
+        SetPinyinEnabled(!IsPinyinEnabled);
+    }
+
+    public void SetPinyinEnabled(bool enabled)
+    {
+        bool before = IsPinyinEnabled;
         Debug.Log($"[CK_BUTTON] TogglePinyin invoked reference={(pinyinHintController != null)} before={before}", this);
         if (pinyinHintController != null)
         {
-            pinyinHintController.TogglePinyin();
+            pinyinHintController.SetPinyinVisible(enabled);
             SaveUserPreferences();
             Debug.Log($"[CK_BUTTON] TogglePinyin completed after={pinyinHintController.IsPinyinVisible}", this);
         }
@@ -125,11 +134,16 @@ public sealed class ControlBoard : MonoBehaviour
 
     public void ToggleNarration()
     {
-        bool before = audioController != null && audioController.IsAudioEnabled;
+        SetNarrationEnabled(!IsNarrationEnabled);
+    }
+
+    public void SetNarrationEnabled(bool enabled)
+    {
+        bool before = IsNarrationEnabled;
         Debug.Log($"[CK_BUTTON] ToggleNarration invoked reference={(audioController != null)} before={before}", this);
         if (audioController != null)
         {
-            audioController.ToggleAudio();
+            audioController.SetAudioEnabled(enabled);
             SaveUserPreferences();
             Debug.Log($"[CK_BUTTON] ToggleNarration completed after={audioController.IsAudioEnabled}", this);
         }
@@ -137,10 +151,15 @@ public sealed class ControlBoard : MonoBehaviour
 
     public void ToggleAttackSound()
     {
+        SetAttackSoundEnabled(!soundEnabled);
+    }
+
+    public void SetAttackSoundEnabled(bool enabled)
+    {
         bool before = soundEnabled;
-        soundEnabled = !soundEnabled;
-        Debug.Log($"[CK_BUTTON] ToggleAttackSound invoked before={before} after={soundEnabled} fighterGroup={(fighterGroupController != null)} coordinator={(forwardStrikeCoordinator != null)}", this);
-        ApplySoundEnabled(soundEnabled);
+        soundEnabled = enabled;
+        Debug.Log($"[CK_BUTTON] SetAttackSoundEnabled invoked before={before} after={soundEnabled} fighterGroup={(fighterGroupController != null)} coordinator={(forwardStrikeCoordinator != null)}", this);
+        ApplySoundEnabled(enabled);
         SaveUserPreferences();
     }
 

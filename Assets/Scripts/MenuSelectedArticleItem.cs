@@ -4,14 +4,16 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// 已选择文章列表中的单个条目。每个 articleId 在选择器中只出现一次。
+/// 已选择文章列表中的单个独立条目。同一 articleId 可以出现多次。
 /// </summary>
 public sealed class MenuSelectedArticleItem : MonoBehaviour
 {
     [SerializeField] private TMP_Text titleText;
     [SerializeField] private TMP_Text authorText;
+    [SerializeField] private TMP_Text practiceCountText;
     [SerializeField] private Button removeButton;
 
+    private string entryId;
     private string articleId;
     private Action<string> removeRequested;
 
@@ -19,6 +21,12 @@ public sealed class MenuSelectedArticleItem : MonoBehaviour
 
     public void Bind(string id, string title, string author, Action<string> onRemoveRequested)
     {
+        Bind(Guid.NewGuid().ToString("N"), id, title, author, 8, onRemoveRequested);
+    }
+
+    public void Bind(string uniqueEntryId, string id, string title, string author, int practiceCount, Action<string> onRemoveRequested)
+    {
+        entryId = string.IsNullOrWhiteSpace(uniqueEntryId) ? Guid.NewGuid().ToString("N") : uniqueEntryId;
         articleId = id ?? string.Empty;
         removeRequested = onRemoveRequested;
         ResolveReferences();
@@ -29,6 +37,7 @@ public sealed class MenuSelectedArticleItem : MonoBehaviour
             authorText.text = author ?? string.Empty;
             authorText.gameObject.SetActive(!string.IsNullOrWhiteSpace(author));
         }
+        if (practiceCountText != null) practiceCountText.text = "练习 " + Mathf.Clamp(practiceCount <= 0 ? 8 : practiceCount, 1, 24) + " 次";
 
         if (removeButton != null)
         {
@@ -45,6 +54,6 @@ public sealed class MenuSelectedArticleItem : MonoBehaviour
 
     private void HandleRemoveClicked()
     {
-        removeRequested?.Invoke(articleId);
+        removeRequested?.Invoke(entryId);
     }
 }

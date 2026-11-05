@@ -32,6 +32,13 @@ public sealed class ForwardStrikeRemoteCatalogService : MonoBehaviour
         authorizationToken = token ?? string.Empty;
     }
 
+    public void ConfigureRemoteServer(string baseUrl)
+    {
+        sourceMode = ForwardStrikeCatalogSourceMode.RemoteServer;
+        apiBaseUrl = baseUrl == null ? string.Empty : baseUrl.Trim();
+        Log("已配置 RemoteServer。apiBaseUrl=" + apiBaseUrl);
+    }
+
     public IEnumerator LoadMenuCollections(Action<ForwardStrikeRemoteCatalogDocument, string> completed)
     {
         if (sourceMode == ForwardStrikeCatalogSourceMode.LocalStreamingAssets)
@@ -216,6 +223,13 @@ public sealed class ForwardStrikeRemoteCatalogService : MonoBehaviour
         {
             if (!string.IsNullOrWhiteSpace(authorizationToken)) request.SetRequestHeader("Authorization", "Bearer " + authorizationToken);
             yield return request.SendWebRequest();
+            if (request.responseCode == 403 && request.downloadHandler != null &&
+                request.downloadHandler.text.IndexOf("subscription_required", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                ForwardStrikeAuthSessionStore.HandleSubscriptionRejected(operation);
+                completed?.Invoke(null, operation + "订阅无效");
+                yield break;
+            }
             if (request.result != UnityWebRequest.Result.Success)
             {
                 LogWarning(operation + " 请求失败：" + request.error);

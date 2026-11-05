@@ -9,17 +9,27 @@ using UnityEngine;
 /// </summary>
 public sealed class ForwardStrikeFighterGroupController : MonoBehaviour
 {
+    public const string BuiltInDefaultFighterId = "Hero_Kiro";
+
     [Header("场景内角色（兼容模式）")]
     [SerializeField] private ForwardStrikeFighterController[] fighters;
     [SerializeField, Min(0)] private int currentFighterIndex;
     [SerializeField] private bool autoDiscoverChildFighters = true;
     [SerializeField] private bool hideInactiveFighters = true;
 
+    [Header("默认角色")]
+    [SerializeField] private string defaultFighterId = BuiltInDefaultFighterId;
+
     [Header("本地动态加载（开发阶段）")]
     [SerializeField] private bool useLocalRuntimeLoading;
     [SerializeField] private ForwardStrikeLocalFighterResource[] localFighterResources;
     [SerializeField, Min(0f)] private float simulatedLoadDelay = 0.5f;
     [SerializeField] private bool allowEscCancel = true;
+
+    [Header("远程 Addressables（服务器）")]
+    [SerializeField] private bool useAddressablesRuntimeLoading;
+    [SerializeField] private ForwardStrikeAddressablesFighterService addressablesFighterService;
+    [SerializeField] private Transform remoteFighterSpawnPoint;
 
     private bool switchPending;
     private int pendingFighterIndex = -1;
@@ -34,8 +44,10 @@ public sealed class ForwardStrikeFighterGroupController : MonoBehaviour
     public int CurrentFighterIndex => currentFighterIndex;
     public int FighterCount => fighters == null ? 0 : fighters.Length;
     public bool IsSwitching => isSwitching;
-    public bool CanCancelSwitch => isSwitching && allowEscCancel;
+    public bool CanCancelSwitch => isSwitching && allowEscCancel && !useAddressablesRuntimeLoading;
     public string CurrentFighterId => CurrentFighter == null ? string.Empty : CurrentFighter.gameObject.name;
+    public string DefaultFighterId => string.IsNullOrWhiteSpace(defaultFighterId)
+        ? BuiltInDefaultFighterId : defaultFighterId.Trim();
 
     public ForwardStrikeFighterController CurrentFighter
     {
@@ -51,6 +63,12 @@ public sealed class ForwardStrikeFighterGroupController : MonoBehaviour
     {
         DiscoverFightersIfNeeded();
         NormalizeCurrentFighterIndex();
+        if (useAddressablesRuntimeLoading && addressablesFighterService == null)
+        {
+            addressablesFighterService = FindFirstObjectByType<ForwardStrikeAddressablesFighterService>();
+            if (addressablesFighterService == null)
+                addressablesFighterService = gameObject.AddComponent<ForwardStrikeAddressablesFighterService>();
+        }
         ApplyInitialVisibility();
     }
 
@@ -100,8 +118,65 @@ public sealed class ForwardStrikeFighterGroupController : MonoBehaviour
         CurrentFighter.State == ForwardStrikeFighterController.ForwardStrikeState.Idle &&
         !CurrentFighter.IsMoving && !CurrentFighter.HasPendingTarget;
 
+    public bool TryBeginRemoteSwitch()
+    {
+        if (!useAddressablesRuntimeLoading || !CanSwitch)
+            return false;
+
+        isSwitching = true;
+        CurrentFighter.ResetToIdle();
+        return true;
+    }
+
+    public ForwardStrikeFighterController CommitRemoteFighter(
+        ForwardStrikeFighterController nextFighter,
+        Transform sharedSpawnPoint)
+    {
+        if (!isSwitching || nextFighter == null)
+            return null;
+
+        ForwardStrikeFighterController oldFighter = CurrentFighter;
+        float preservedWorldX = oldFighter != null ? oldFighter.WorldPositionX : transform.position.x;
+        Transform spawnPoint = sharedSpawnPoint != null ? sharedSpawnPoint : remoteFighterSpawnPoint;
+        if (spawnPoint == null && nextFighter.ConfiguredSpawnPoint == null && oldFighter != null)
+            spawnPoint = oldFighter.ConfiguredSpawnPoint;
+
+        if (spawnPoint != null)
+            nextFighter.ConfigureSpawnPoint(spawnPoint);
+        nextFighter.ResetToIdle();
+        nextFighter.PlaceAtHorizontalPosition(preservedWorldX);
+
+        if (oldFighter != null)
+            oldFighter.gameObject.SetActive(false);
+        nextFighter.gameObject.SetActive(true);
+        fighters = new[] { nextFighter };
+        currentFighterIndex = 0;
+        isSwitching = false;
+        return oldFighter;
+    }
+
+    public void AbortRemoteSwitch()
+    {
+        if (!isSwitching)
+            return;
+
+        isSwitching = false;
+        CurrentFighter?.ResetToIdle();
+    }
+
     public void SwitchToNextFighter()
     {
+        if (useAddressablesRuntimeLoading)
+        {
+            if (addressablesFighterService == null)
+            {
+                Debug.LogWarning("[ForwardStrikeFighterGroupController] 未配置 Addressables Fighter Service。", this);
+                return;
+            }
+            addressablesFighterService.LoadNextFighter(this, remoteFighterSpawnPoint);
+            return;
+        }
+
         if (useLocalRuntimeLoading)
         {
             RequestLocalNextFighter();
@@ -122,6 +197,7 @@ public sealed class ForwardStrikeFighterGroupController : MonoBehaviour
 
     public bool SwitchTo(int index)
     {
+        if (useAddressablesRuntimeLoading) return false;
         if (useLocalRuntimeLoading) return RequestLocalFighterByIndex(index);
         if (fighters == null || index < 0 || index >= fighters.Length || index == currentFighterIndex) return false;
         if (!CanSwitch)
@@ -146,6 +222,17 @@ public sealed class ForwardStrikeFighterGroupController : MonoBehaviour
     public bool SelectFighterById(string fighterId)
     {
         if (string.IsNullOrWhiteSpace(fighterId)) return false;
+        if (useAddressablesRuntimeLoading)
+        {
+            if (string.Equals(CurrentFighterId, fighterId, StringComparison.OrdinalIgnoreCase))
+                return true;
+            if (addressablesFighterService == null)
+            {
+                Debug.LogWarning("[ForwardStrikeFighterGroupController] 未配置 Addressables Fighter Service。", this);
+                return false;
+            }
+            return addressablesFighterService.LoadAndSwitchById(fighterId, this, remoteFighterSpawnPoint);
+        }
         if (useLocalRuntimeLoading)
         {
             for (int i = 0; i < LocalResourceCount; i++)
@@ -170,9 +257,15 @@ public sealed class ForwardStrikeFighterGroupController : MonoBehaviour
             if (component != null) component.SetSoundEnabled(enabled);
     }
 
+    public void RememberCurrentFighter()
+    {
+        if (string.IsNullOrWhiteSpace(CurrentFighterId)) return;
+        ForwardStrikeUserProfileStore.Instance?.SetLastFighterId(CurrentFighterId);
+    }
+
     public void CancelPendingSwitch()
     {
-        if (!isSwitching || !allowEscCancel) return;
+        if (!isSwitching || !allowEscCancel || useAddressablesRuntimeLoading) return;
         switchRequestVersion++;
         if (localSwitchRoutine != null) StopCoroutine(localSwitchRoutine);
         localSwitchRoutine = null;
@@ -293,6 +386,7 @@ public sealed class ForwardStrikeFighterGroupController : MonoBehaviour
         pendingCreatedFighter = null;
         isSwitching = false;
         localSwitchRoutine = null;
+        RememberCurrentFighter();
         Debug.Log("[ForwardStrikeFighterGroupController] 本地 Fighter 加载完成：" + resource.fighterId, this);
     }
 }

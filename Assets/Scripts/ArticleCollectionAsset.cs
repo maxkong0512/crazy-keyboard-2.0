@@ -19,6 +19,9 @@ public sealed class ArticleCollectionAsset : ScriptableObject
     public string menuDisplayType = "recommended";
     public int menuSlot;
 
+    [Header("集合练习设置")]
+    [Range(1, 24)] public int practiceCount = 8;
+
     [Header("集合内容：顺序即播放顺序")]
     public List<string> articleIds = new List<string>();
 }

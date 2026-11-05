@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// 认证会话的最小本地缓存。
@@ -11,6 +12,7 @@ public static class ForwardStrikeAuthSessionStore
     private const string UserIdKey = "forward-strike.auth.user-id";
     private const string UserNameKey = "forward-strike.auth.user-name";
     private const string SubscriptionActiveKey = "forward-strike.auth.subscription-active";
+    private static bool subscriptionRedirecting;
 
     public static bool HasCredentials => !string.IsNullOrWhiteSpace(PlayerPrefs.GetString(AccessTokenKey, string.Empty));
     public static string AccessToken => PlayerPrefs.GetString(AccessTokenKey, string.Empty);
@@ -33,6 +35,29 @@ public static class ForwardStrikeAuthSessionStore
     {
         PlayerPrefs.SetInt(SubscriptionActiveKey, active ? 1 : 0);
         PlayerPrefs.Save();
+    }
+
+    public static void HandleSubscriptionRejected(string operation)
+    {
+        SetSubscriptionActive(false);
+        Debug.LogWarning("[AuthSession] 服务器拒绝请求，订阅无效。operation=" + operation);
+        if (subscriptionRedirecting) return;
+        subscriptionRedirecting = true;
+        SceneManager.LoadScene("Menu");
+    }
+
+    public static void HandleNetworkUnavailable(string operation)
+    {
+        Debug.LogWarning("[AuthSession] 网络不可用，不能继续练习。operation=" + operation);
+        ClearSession();
+        if (subscriptionRedirecting) return;
+        subscriptionRedirecting = true;
+        SceneManager.LoadScene("Menu");
+    }
+
+    public static void ResetSubscriptionRedirectState()
+    {
+        subscriptionRedirecting = false;
     }
 
     public static void ClearSession()

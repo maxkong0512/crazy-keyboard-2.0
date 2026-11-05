@@ -2,7 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// 播放当前 Fighter 的攻击音效。
-/// 输入音效由每个字母输入独立触发；每个 Fighter 可在 Inspector 中配置自己的 AudioClip 和延迟。
+/// 输入音效由每个字母输入独立触发；每个 Fighter 可在 Inspector 中配置自己的 AudioClip、播放次数和延迟。
 /// OnAttackImpact 仍由攻击动画事件调用，用于视觉受击反馈。
 /// </summary>
 [DisallowMultipleComponent]
@@ -12,6 +12,11 @@ public sealed class ForwardStrikeFighterAttackAudio : MonoBehaviour
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip[] attackClips;
     [SerializeField, Range(0f, 1f)] private float volume = 1f;
+    [Header("Fixed Playback")]
+    [Tooltip("一次字母输入最多连续播放攻击音效的次数。收到新字母时会打断当前播放并重新计数。")]
+    [SerializeField, Min(1)] private int attackSoundPlayCount = 1;
+    [Tooltip("每次攻击音效播放结束后，距离下一次播放的间隔，单位为秒。")]
+    [SerializeField, Min(0f)] private float attackSoundInterval;
     [Tooltip("每个字母输入触发当前 Fighter 音效前的延迟，单位为秒。")]
     [SerializeField, Min(0f)] private float inputSoundDelay;
     [SerializeField] private bool logImpactEvents = true;
@@ -19,7 +24,6 @@ public sealed class ForwardStrikeFighterAttackAudio : MonoBehaviour
 
     private System.Collections.IEnumerator attackLoopRoutine;
     private System.Collections.IEnumerator delayedAttackRoutine;
-    private ForwardStrikeFighterController fighterController;
     private int attackRequestVersion;
 
     public bool IsSoundEnabled => soundEnabled;
@@ -41,7 +45,6 @@ public sealed class ForwardStrikeFighterAttackAudio : MonoBehaviour
     private void Awake()
     {
         EnsureAudioSource();
-        BindFighterAnimatorIdleEvent();
     }
 
     private void OnValidate()
@@ -49,14 +52,8 @@ public sealed class ForwardStrikeFighterAttackAudio : MonoBehaviour
         volume = Mathf.Clamp01(volume);
     }
 
-    private void OnEnable()
-    {
-        BindFighterAnimatorIdleEvent();
-    }
-
     private void OnDisable()
     {
-        UnbindFighterAnimatorIdleEvent();
         StopAttackSound();
     }
 
@@ -67,7 +64,7 @@ public sealed class ForwardStrikeFighterAttackAudio : MonoBehaviour
     }
 
     /// <summary>
-    /// 由每个字母输入调用。每次调用都创建独立的延迟播放请求，不会被后续输入覆盖。
+    /// 由每个字母输入调用。新输入会取消旧请求，并从第 1 次重新播放。
     /// </summary>
     public void PlayInputAttackSound()
     {
@@ -76,10 +73,13 @@ public sealed class ForwardStrikeFighterAttackAudio : MonoBehaviour
 
     private void StartAttackSoundLoop(float delay)
     {
-        if (!soundEnabled || IsAttackSoundLoopRunning())
+        if (!soundEnabled)
         {
             return;
         }
+
+        // 新字母会打断旧播放，并从第 1 次重新计数。
+        StopAttackSound();
 
         EnsureAudioSource();
         if (audioSource == null || attackClips == null || attackClips.Length == 0)
@@ -122,7 +122,7 @@ public sealed class ForwardStrikeFighterAttackAudio : MonoBehaviour
 
     private void StartAttackSoundLoopNow(int requestVersion)
     {
-        if (!soundEnabled || requestVersion != attackRequestVersion || IsAttackSoundLoopRunning())
+        if (!soundEnabled || requestVersion != attackRequestVersion)
         {
             return;
         }
@@ -134,11 +134,22 @@ public sealed class ForwardStrikeFighterAttackAudio : MonoBehaviour
     private System.Collections.IEnumerator AttackSoundLoop(int requestVersion)
     {
         AudioClip clip = SelectClip();
-        while (soundEnabled && requestVersion == attackRequestVersion && clip != null)
+        int playCount = Mathf.Max(1, attackSoundPlayCount);
+        for (int i = 0; i < playCount; i++)
         {
+            if (!soundEnabled || requestVersion != attackRequestVersion || clip == null)
+            {
+                break;
+            }
+
             audioSource.pitch = 1f;
             audioSource.PlayOneShot(clip, volume);
             yield return new WaitForSeconds(Mathf.Max(0.01f, clip.length));
+
+            if (i < playCount - 1 && attackSoundInterval > 0f)
+            {
+                yield return new WaitForSeconds(attackSoundInterval);
+            }
         }
 
         attackLoopRoutine = null;
@@ -161,37 +172,6 @@ public sealed class ForwardStrikeFighterAttackAudio : MonoBehaviour
         {
             audioSource.Stop();
         }
-    }
-
-    private bool IsAttackSoundLoopRunning()
-    {
-        return attackLoopRoutine != null || delayedAttackRoutine != null;
-    }
-
-    private void BindFighterAnimatorIdleEvent()
-    {
-        if (fighterController == null)
-        {
-            fighterController = GetComponentInParent<ForwardStrikeFighterController>();
-        }
-        if (fighterController != null)
-        {
-            fighterController.AnimatorBecameIdle -= HandleFighterAnimatorBecameIdle;
-            fighterController.AnimatorBecameIdle += HandleFighterAnimatorBecameIdle;
-        }
-    }
-
-    private void UnbindFighterAnimatorIdleEvent()
-    {
-        if (fighterController != null)
-        {
-            fighterController.AnimatorBecameIdle -= HandleFighterAnimatorBecameIdle;
-        }
-    }
-
-    private void HandleFighterAnimatorBecameIdle()
-    {
-        StopAttackSound();
     }
 
     /// <summary>
