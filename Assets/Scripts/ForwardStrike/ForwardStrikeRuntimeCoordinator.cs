@@ -247,10 +247,9 @@ public sealed class ForwardStrikeRuntimeCoordinator : MonoBehaviour
         if (profileStore != null) profileStore.RecordTypedCharacters(articleData == null ? string.Empty : articleData.ArticleId, acceptedCharacterCount);
         if (acceptedCharacterCount > 0)
         {
-            ForwardStrikeUserStatisticsService.Instance.UploadEvent(
+            ForwardStrikeUserStatisticsService.Instance.AccumulateAcceptedCharacters(
                 articleData == null ? string.Empty : articleData.ArticleId,
-                acceptedCharacterCount,
-                false);
+                acceptedCharacterCount);
         }
         bool hasFailure = false;
         for (int i = 0; i < result.characterResults.Count; i++)
@@ -298,10 +297,8 @@ public sealed class ForwardStrikeRuntimeCoordinator : MonoBehaviour
             {
                 articleCompletionRecorded = true;
                 if (profileStore != null && articleData != null) profileStore.RecordArticleCompleted(articleData.ArticleId);
-                ForwardStrikeUserStatisticsService.Instance.UploadEvent(
-                    articleData == null ? string.Empty : articleData.ArticleId,
-                    0,
-                    true);
+                ForwardStrikeUserStatisticsService.Instance.CompleteArticleAndUpload(
+                    articleData == null ? string.Empty : articleData.ArticleId);
             }
             finalSentenceAudioCompleted = audioController == null ||
                 !audioController.IsAudioEnabled ||
